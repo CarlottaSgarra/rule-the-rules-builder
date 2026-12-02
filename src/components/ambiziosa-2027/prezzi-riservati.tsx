@@ -8,7 +8,7 @@ import { cercaAccesso } from "@/lib/ambiziosa-2027-accesso";
 
 // Testi del popup (copywriter, controllati dal verificatore).
 export const COPY_PREZZI = {
-  pill: "Hai prezzi riservati?",
+  pill: "Sei iscritta in lista d'attesa o sei già stata mia cliente?",
   title: "Già cliente o in lista d'attesa?",
   body: "Scrivi l'email con cui sei entrata in lista d'attesa o hai acquistato da me: se ci sono prezzi riservati a te, te li mostro qui.",
   placeholder: "La tua email",
@@ -184,7 +184,7 @@ export function PrezziRiservatiPopup() {
           type="button"
           onClick={apri}
           tabIndex={pillShown ? undefined : -1}
-          className={`h-12 rounded-full border-2 border-primary bg-background px-5 font-condensed text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground shadow-lg transition-opacity duration-200 ${
+          className={`min-h-12 w-[15.5rem] cursor-pointer rounded-3xl border-2 border-primary bg-background px-5 py-2.5 text-left font-condensed text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-foreground shadow-lg transition-opacity duration-200 sm:w-[17rem] sm:text-[12px] ${
             pillShown ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >

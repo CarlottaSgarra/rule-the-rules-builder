@@ -640,3 +640,11 @@
   }
 }
 
+
+/* Ambiziosa 2027: la manina su tutti i bottoni cliccabili. */
+.theme-ambiziosa-2027 button:not(:disabled),
+.theme-ambiziosa-2027 [role="button"],
+.theme-ambiziosa-2027 summary,
+.theme-ambiziosa-2027 label[for] {
+  cursor: pointer;
+}
