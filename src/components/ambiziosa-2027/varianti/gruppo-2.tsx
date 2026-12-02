@@ -623,9 +623,28 @@ export function VideoFeatured() {
   );
 }
 
-// B: rullino di fotografie istantanee appese, ognuna un po' storta, su fondo carta.
+// B: filo continuo di fotografie istantanee appese, ognuna un po' storta, che escono dallo schermo
+// da entrambi i lati e scorrono piano (si fermano passandoci sopra).
 export function VideoPolaroid() {
-  const tilts = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2"];
+  const tilts = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2", "rotate-1", "-rotate-3", "rotate-2"];
+  const strip = (copy: number) =>
+    tilts.map((t, i) => (
+      <div key={`${copy}-${i}`} className={`relative w-44 shrink-0 pr-6 pt-4 sm:w-56 ${t}`}>
+        <span
+          className="absolute left-[calc(50%-0.75rem)] top-0 z-10 h-6 w-14 -translate-x-1/2 rounded-sm opacity-80"
+          style={{ backgroundImage: "var(--gradient-gold)" }}
+        />
+        <div className="relative rounded-md bg-background p-2.5 pb-10 shadow-xl">
+          <div className="flex aspect-[9/14] items-center justify-center rounded-sm bg-secondary">
+            <PlayCircle small />
+          </div>
+          <div className="absolute inset-x-5 bottom-3 space-y-1.5">
+            <div className="h-2 w-2/3 rounded-full bg-border" />
+            <div className="h-1.5 w-1/2 rounded-full bg-border/70" />
+          </div>
+        </div>
+      </div>
+    ));
   return (
     <section className="overflow-hidden bg-card py-20 sm:py-28">
       <div className="px-5">
@@ -634,32 +653,14 @@ export function VideoPolaroid() {
         </Appear>
       </div>
       <Appear className="mt-14">
-        <div className="relative">
-          <div className="absolute inset-x-0 top-3 h-px bg-[#b8914a]/60" aria-hidden />
+        <div className="relative" aria-hidden>
+          <div className="absolute inset-x-0 top-3 h-px bg-[#b8914a]/60" />
           <div
-            className="flex gap-6 overflow-x-auto px-5 pb-6 pt-1 [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden"
-            aria-hidden
+            className="flex w-max animate-marquee-rtl pb-6 pt-1 hover:[animation-play-state:paused] motion-reduce:animate-none"
+            style={{ animationDuration: "70s" }}
           >
-            {tilts.map((t, i) => (
-              <div
-                key={i}
-                className={`relative w-44 shrink-0 pt-4 sm:w-52 ${t} ${i > 3 ? "max-lg:hidden" : ""}`}
-              >
-                <span
-                  className="absolute left-1/2 top-0 z-10 h-6 w-14 -translate-x-1/2 rounded-sm opacity-80"
-                  style={{ backgroundImage: "var(--gradient-gold)" }}
-                />
-                <div className="rounded-md bg-background p-2.5 pb-10 shadow-xl">
-                  <div className="flex aspect-[9/14] items-center justify-center rounded-sm bg-secondary">
-                    <PlayCircle small />
-                  </div>
-                  <div className="absolute inset-x-5 bottom-3 space-y-1.5">
-                    <div className="h-2 w-2/3 rounded-full bg-border" />
-                    <div className="h-1.5 w-1/2 rounded-full bg-border/70" />
-                  </div>
-                </div>
-              </div>
-            ))}
+            {strip(0)}
+            {strip(1)}
           </div>
         </div>
       </Appear>
