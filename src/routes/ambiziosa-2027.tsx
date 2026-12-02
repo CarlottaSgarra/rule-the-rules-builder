@@ -102,7 +102,7 @@ function Header() {
       <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-primary bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#top" className="min-w-0">
-            <span className="block whitespace-nowrap text-lg leading-none sm:text-2xl">
+            <span className="block whitespace-nowrap text-[15px] leading-none sm:text-2xl">
               <LogoGradini />
             </span>
             <span className="mt-1 block whitespace-nowrap font-condensed text-[10px] uppercase tracking-[0.14em] text-foreground/60 sm:text-xs sm:tracking-[0.18em]">

@@ -300,7 +300,7 @@ export function LogoGradini({ dark = false, year = true, className = "" }: { dar
         style={{ backgroundImage: text, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
       >
         Ambiziosa
-        {year && <span className="ml-[0.25em] font-condensed font-normal tracking-[0.08em]">2027</span>}
+        {year && <span className="ml-[0.25em]">2027</span>}
       </span>
     </span>
   );
