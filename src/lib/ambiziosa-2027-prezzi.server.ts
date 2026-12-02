@@ -10,8 +10,8 @@ type Biglietto = "standard" | "vip" | "premium";
 // Prezzo pieno dei biglietti (lo stesso della pagina pubblica).
 const PIENO: Record<Biglietto, number> = { standard: 357, vip: 427, premium: 857 };
 
-// Tag su Systeme per ogni gruppo, letti dall'account di Carlotta il 02/12/2026
-// (si confrontano senza maiuscole). [DA CONFERMARE con Andrea]
+// Tag su Systeme per ogni gruppo, letti dall'account di Carlotta e confermati da Andrea il 02/12/2026
+// (si confrontano senza maiuscole). Conta come cliente chiunque abbia comprato qualcosa.
 const TAG_GRUPPO: Record<Gruppo, string[]> = {
   lista: ["AMBIZIOSA - LISTA ATTESA OPTIN"],
   clienti: [
@@ -41,13 +41,14 @@ const TAG_GRUPPO: Record<Gruppo, string[]> = {
 // Se un contatto ha più tag vale il gruppo con lo sconto più forte.
 const PRIORITA: Gruppo[] = ["clienti", "lista"];
 
-// [DA CONFERMARE] Sconti: base di calcolo = prezzo pieno (non il prezzo early), arrotondati all'euro.
-// Lista d'attesa: -20% su tutti. Clienti e partecipanti 2026: -50% su Standard e VIP, -250 € sul Premium.
+// Sconti decisi da Andrea il 02/12/2026: base di calcolo = prezzo pieno, arrotondati all'euro.
+// Lista d'attesa: -20%. Clienti e partecipanti 2026: -50%. Sul Premium lo sconto è al massimo 200 € per tutti.
+const SCONTO: Record<Gruppo, number> = { lista: 0.2, clienti: 0.5 };
+const TETTO_PREMIUM = 200;
 function prezzoScontato(g: Gruppo, b: Biglietto): number {
   const p = PIENO[b];
-  if (g === "lista") return Math.round(p * 0.8);
-  if (b === "premium") return p - 250;
-  return Math.round(p * 0.5);
+  const scontato = Math.round(p * (1 - SCONTO[g]));
+  return b === "premium" ? Math.max(scontato, p - TETTO_PREMIUM) : scontato;
 }
 
 // [DA CONFERMARE] Link di checkout scontati per gruppo e biglietto.
