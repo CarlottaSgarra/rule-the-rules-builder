@@ -1,0 +1,133 @@
+/* SOLO SERVER. Prezzi riservati di Ambiziosa 2027: gruppi, sconti, link di checkout,
+   ricerca del contatto su Systeme e token firmato per il link ?accesso=...
+   Questo file viene importato solo dentro gli handler di ambiziosa-2027-accesso.ts,
+   così i prezzi scontati e i link non finiscono mai nel codice della pagina pubblica. */
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export type Gruppo = "lista" | "clienti";
+type Biglietto = "standard" | "vip" | "premium";
+
+// Prezzo pieno dei biglietti (lo stesso della pagina pubblica).
+const PIENO: Record<Biglietto, number> = { standard: 357, vip: 427, premium: 857 };
+
+// [DA CONFERMARE] Nomi dei tag su Systeme per ogni gruppo (si confrontano senza maiuscole).
+const TAG_GRUPPO: Record<Gruppo, string[]> = {
+  lista: ["DA-CONFERMARE-tag-lista-attesa-ambiziosa-2027"],
+  clienti: ["DA-CONFERMARE-tag-clienti", "DA-CONFERMARE-tag-partecipanti-ambiziosa-2026"],
+};
+
+// Se un contatto ha più tag vale il gruppo con lo sconto più forte.
+const PRIORITA: Gruppo[] = ["clienti", "lista"];
+
+// [DA CONFERMARE] Sconti: base di calcolo = prezzo pieno (non il prezzo early), arrotondati all'euro.
+// Lista d'attesa: -20% su tutti. Clienti e partecipanti 2026: -50% su Standard e VIP, -250 € sul Premium.
+function prezzoScontato(g: Gruppo, b: Biglietto): number {
+  const p = PIENO[b];
+  if (g === "lista") return Math.round(p * 0.8);
+  if (b === "premium") return p - 250;
+  return Math.round(p * 0.5);
+}
+
+// [DA CONFERMARE] Link di checkout scontati per gruppo e biglietto.
+const CHECKOUT: Record<Gruppo, Record<Biglietto, string>> = {
+  lista: {
+    standard: "#checkout-lista-standard-da-fornire",
+    vip: "#checkout-lista-vip-da-fornire",
+    premium: "#checkout-lista-premium-da-fornire",
+  },
+  clienti: {
+    standard: "#checkout-clienti-standard-da-fornire",
+    vip: "#checkout-clienti-vip-da-fornire",
+    premium: "#checkout-clienti-premium-da-fornire",
+  },
+};
+
+// Il link resta valido fino alla fine dell'evento.
+const SCADENZA = Date.parse("2027-02-08T00:00:00+01:00");
+
+// Contatti finti per l'anteprima locale, usati solo quando manca SYSTEME_API_KEY e non siamo in produzione.
+const MOCK: Record<string, Gruppo> = {
+  "test-lista@esempio.it": "lista",
+  "test-cliente@esempio.it": "clienti",
+};
+
+const isProd = process.env["NODE_ENV"] === "production";
+
+function segreto(): string | null {
+  const s = process.env["AMBIZIOSA_ACCESSO_SECRET"];
+  if (s && s.length >= 32) return s;
+  return isProd ? null : "solo-anteprima-locale-non-usare-in-produzione-0000";
+}
+
+/* ------------------------------------------------------------ Systeme */
+
+export async function gruppoDaEmail(email: string): Promise<Gruppo | null> {
+  const key = process.env["SYSTEME_API_KEY"];
+  const e = email.trim().toLowerCase();
+  if (!key) return isProd ? null : (MOCK[e] ?? null);
+
+  // API pubblica di Systeme: GET /api/contacts?email=... con l'header X-API-Key.
+  const url = `https://api.systeme.io/api/contacts?email=${encodeURIComponent(e)}`;
+  const res = await fetch(url, { headers: { "X-API-Key": key, Accept: "application/json" } });
+  if (!res.ok) throw new Error(`Systeme ${res.status}`);
+  const data = (await res.json()) as {
+    items?: { email?: string; tags?: { name?: string }[] }[];
+  };
+  const contatto = data.items?.find((c) => c.email?.toLowerCase() === e);
+  if (!contatto) return null;
+  const tags = new Set((contatto.tags ?? []).map((t) => (t.name ?? "").trim().toLowerCase()));
+  return PRIORITA.find((g) => TAG_GRUPPO[g].some((t) => tags.has(t.toLowerCase()))) ?? null;
+}
+
+/* ------------------------------------------------------------ Token firmato */
+
+const b64 = (s: string | Buffer) => Buffer.from(s).toString("base64url");
+
+function firma(payload: string, s: string) {
+  return createHmac("sha256", s).update(payload).digest("base64url");
+}
+
+export function creaToken(g: Gruppo): string | null {
+  const s = segreto();
+  if (!s) return null;
+  const payload = b64(JSON.stringify({ g, exp: SCADENZA }));
+  return `${payload}.${firma(payload, s)}`;
+}
+
+export function leggiToken(token: string): Gruppo | null {
+  const s = segreto();
+  if (!s) return null;
+  const [payload, sig] = token.split(".");
+  if (!payload || !sig) return null;
+  const atteso = Buffer.from(firma(payload, s));
+  const ricevuto = Buffer.from(sig);
+  if (atteso.length !== ricevuto.length || !timingSafeEqual(atteso, ricevuto)) return null;
+  try {
+    const { g, exp } = JSON.parse(Buffer.from(payload, "base64url").toString()) as {
+      g?: string;
+      exp?: number;
+    };
+    if (typeof exp !== "number" || Date.now() > exp) return null;
+    return g === "lista" || g === "clienti" ? g : null;
+  } catch {
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------ Prezzi per la pagina */
+
+export type PrezziRiservati = {
+  gruppo: Gruppo;
+  biglietti: Record<Biglietto, { prezzo: string; pieno: string; href: string }>;
+};
+
+const euro = (n: number) => `${n} €`;
+
+export function prezziPer(g: Gruppo): PrezziRiservati {
+  const riga = (b: Biglietto) => ({
+    prezzo: euro(prezzoScontato(g, b)),
+    pieno: euro(PIENO[b]),
+    href: CHECKOUT[g][b],
+  });
+  return { gruppo: g, biglietti: { standard: riga("standard"), vip: riga("vip"), premium: riga("premium") } };
+}

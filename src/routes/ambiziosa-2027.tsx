@@ -31,6 +31,8 @@ import {
   WorkbookA,
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
+import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
+import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
@@ -63,6 +65,12 @@ export const Route = createFileRoute("/ambiziosa-2027")({
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
+  // ?accesso=... è il link personale dei prezzi riservati (dal popup o dalle email).
+  validateSearch: (search: Record<string, unknown>): { accesso?: string } =>
+    typeof search["accesso"] === "string" && search["accesso"] ? { accesso: search["accesso"] } : {},
+  loaderDeps: ({ search }) => ({ accesso: search.accesso }),
+  loader: async ({ deps }) =>
+    deps.accesso ? await prezziDaAccesso({ data: { accesso: deps.accesso } }) : null,
   component: Ambiziosa2027,
 });
 
@@ -535,6 +543,7 @@ function Footer() {
 /* ---------------------------------------------------------------- Pagina */
 
 function Ambiziosa2027() {
+  const riservati = Route.useLoaderData();
   return (
     <div id="top" className="theme-ambiziosa-2027 bg-background text-foreground">
       <Header />
@@ -555,13 +564,14 @@ function Ambiziosa2027() {
         <SpeedDate />
         <VipA />
         <WorkbookA />
-        <TicketsD />
+        <TicketsD riservati={riservati} />
         <LocationA />
         <Meals />
         <FaqA />
         <ClosingB />
       </main>
       <Footer />
+      {riservati ? null : <PrezziRiservatiPopup />}
     </div>
   );
 }

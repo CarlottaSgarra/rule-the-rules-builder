@@ -1,4 +1,6 @@
 import { useState } from "react";
+import type { PrezziRiservati } from "@/lib/ambiziosa-2027-prezzi.server";
+import { BannerPrezziRiservati } from "@/components/ambiziosa-2027/prezzi-riservati";
 import {
   Appear,
   BookCta,
@@ -1085,7 +1087,13 @@ function TicketsC() {
   );
 }
 
-export function TicketsD() {
+export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | null } = {}) {
+  // Con ?accesso=... valido il server manda i prezzi e i link del gruppo: sostituiscono quelli pubblici.
+  const keys = ["standard", "vip", "premium"] as const;
+  const tickets = TICKETS.map((t, i) => {
+    const r = riservati?.biglietti[keys[i]!];
+    return r ? { ...t, price: r.prezzo, full: r.pieno, href: r.href } : t;
+  });
   // Biglietti con la testata colorata e il bordo smerlato (come Marketers Village): prezzo grande al centro, poi le voci.
   const heads = ["bg-[#e9e1d3] text-[#282828]", "text-[#282828]", "bg-secondary text-ink"];
   const tilt = ["md:-rotate-2", "md:-translate-y-4", "md:rotate-2"];
@@ -1093,8 +1101,9 @@ export function TicketsD() {
     <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
+        {riservati ? <BannerPrezziRiservati gruppo={riservati.gruppo} /> : null}
         <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
-          {TICKETS.map((t, i) => (
+          {tickets.map((t, i) => (
             <Appear key={t.name}>
               <article
                 className={`flex h-full flex-col overflow-hidden rounded-3xl bg-background shadow-xl ${tilt[i]}`}
