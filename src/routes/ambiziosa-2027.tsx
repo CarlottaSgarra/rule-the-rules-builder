@@ -21,7 +21,14 @@ import {
   TransTimeline,
   VideoFeatured,
 } from "@/components/ambiziosa-2027/varianti/gruppo-2";
-import { ClosingB, FaqA, LocationA, TicketsA, VipA, WorkbookA } from "@/components/ambiziosa-2027/varianti/gruppo-3";
+import {
+  ClosingB,
+  FaqA,
+  LocationA,
+  TicketsA,
+  VipA,
+  WorkbookA,
+} from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
@@ -42,7 +49,6 @@ import proof13 from "@/assets/social-proof-13.jpg";
    I punti ancora aperti restano visibili in pagina con il componente <Ph>.
    ------------------------------------------------------------------------- */
 
-
 export const Route = createFileRoute("/ambiziosa-2027")({
   head: () => ({
     meta: [
@@ -58,7 +64,6 @@ export const Route = createFileRoute("/ambiziosa-2027")({
   }),
   component: Ambiziosa2027,
 });
-
 
 /* ---------------------------------------------------------------- 1. Header fisso */
 
@@ -76,7 +81,8 @@ function Header() {
       const faqRect = faq?.getBoundingClientRect();
       const footRect = footer?.getBoundingClientRect();
       setAtFaq(
-        (!!faqRect && faqRect.top < vh * 0.85 && faqRect.bottom > 0) || (!!footRect && footRect.top < vh),
+        (!!faqRect && faqRect.top < vh * 0.85 && faqRect.bottom > 0) ||
+          (!!footRect && footRect.top < vh),
       );
     };
     onScroll();
@@ -110,7 +116,9 @@ function Header() {
             >
               Hai una domanda?
             </a>
-            <GoldButton className="!px-4 !py-2.5 !text-[11px] sm:!px-8 sm:!text-sm">Prenota il tuo biglietto</GoldButton>
+            <GoldButton className="!px-4 !py-2.5 !text-[11px] sm:!px-8 sm:!text-sm">
+              Prenota il tuo biglietto
+            </GoldButton>
           </div>
         </div>
         <div className="overflow-hidden bg-secondary py-1.5">
@@ -186,7 +194,10 @@ function Hero() {
   // Variante 2C: riquadro con filo oro, foto di Carlotta a tutto sfondo sulla destra
   // e gradiente nero da sinistra, così il testo si legge bene.
   return (
-    <section id="hero" className="scroll-mt-0 bg-secondary px-3 pb-3 pt-[7.5rem] sm:px-5 sm:pb-5 sm:pt-32">
+    <section
+      id="hero"
+      className="scroll-mt-0 bg-secondary px-3 pb-3 pt-[7.5rem] sm:px-5 sm:pb-5 sm:pt-32"
+    >
       <div className="relative flex min-h-[calc(100svh-9rem)] items-center overflow-hidden rounded-[2rem] border border-primary/50">
         <img
           src={carlottaStage}
@@ -209,12 +220,16 @@ function Hero() {
               <span className="text-primary">un'azienda che ti sostiene</span>.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-ink/90">
-              Due giorni in cui mettere a terra la struttura per fare il grande passo e trasformare la tua attività
-              attuale in un'azienda stabile e che fattura: offerte, funnel di vendita, fisco, gestione clienti.
+              Due giorni in cui mettere a terra la struttura per fare il grande passo e{" "}
+              <strong>
+                trasformare la tua attività attuale in un'azienda stabile e che fattura
+              </strong>
+              : offerte, funnel di vendita, fisco, gestione clienti.
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink/75">
-              Un sabato di formazione con me e il mio team, poi una domenica di laboratorio pratico su un progetto
-              vicino alla tua professione, in cui il team corregge tutto quello che costruisci con il tuo gruppo.
+              Un sabato di formazione con me e il mio team, poi una domenica di laboratorio pratico
+              su un progetto vicino alla tua professione, in cui il team corregge tutto quello che
+              costruisci con il tuo gruppo.
             </p>
           </Appear>
           <Appear className="mt-8">
@@ -246,15 +261,21 @@ function TwoDays() {
                   Sabato 6 febbraio, dalle 9:30 alle 18: la formazione
                 </h3>
                 <p className={`mt-5 ${P_LIGHT}`}>
-                  Il sabato ti mostreremo come si costruisce un'azienda, un pezzo alla volta e in crescendo.
-                  <br />
-                  La mattina partiremo da te: identità, contenuti e crescita in organico, ads e parte fiscale.
-                  <br />
-                  Dopo il pranzo, che è incluso, entreremo nell'azienda con il sistema di offerte, il funnel, le ads
-                  collegate al funnel e, per chiudere, il mio intervento sul team e sul previsionale.
-                  <br />
-                  Tu ascolterai e prenderai appunti <strong>direttamente sul workbook</strong>, così arriverai alla
-                  domenica con le idee già pronte.
+                  Il sabato ti mostreremo come si costruisce un'azienda, un pezzo alla volta e in
+                  crescendo.
+                </p>
+                <p className={`mt-5 ${P_LIGHT}`}>
+                  La mattina partiremo da te: identità, contenuti e crescita in organico, ads e
+                  parte fiscale.
+                </p>
+                <p className={`mt-5 ${P_LIGHT}`}>
+                  Dopo il pranzo, che è incluso, entreremo nell'azienda con il sistema di offerte,
+                  il funnel, le ads collegate al funnel e, per chiudere, il mio intervento sul team
+                  e sul previsionale.
+                </p>
+                <p className={`mt-5 ${P_LIGHT}`}>
+                  Tu ascolterai e prenderai appunti <strong>direttamente sul workbook</strong>, così
+                  arriverai alla domenica con le idee già pronte.
                 </p>
               </article>
             </Appear>
@@ -264,10 +285,10 @@ function TwoDays() {
                   Sabato sera, dalle 19:30: lo speed date
                 </h3>
                 <p className={`mt-5 ${P_LIGHT}`}>
-                  Al posto della serata libera c'è lo speed date, per conoscere le altre partecipanti.
-                  <br />
-                  Ti spiego come funziona più giù.
+                  Al posto della serata libera c'è lo speed date, per conoscere le altre
+                  partecipanti.
                 </p>
+                <p className={`mt-5 ${P_LIGHT}`}>Ti spiego come funziona più giù.</p>
               </article>
             </Appear>
           </div>
@@ -277,36 +298,45 @@ function TwoDays() {
                 Domenica 7 febbraio, dalle 9 alle 16: il laboratorio in cui il team corregge
               </h3>
               <div className={`mt-5 space-y-4 ${P_LIGHT}`}>
+                <p>La domenica è la parte che rende Ambiziosa diversa dagli altri eventi.</p>
                 <p>
-                  La domenica è la parte che rende Ambiziosa diversa dagli altri eventi.
-                  <br />
-                  Ti siederai con il tuo gruppo, aprirai il computer e insieme alle altre lavorerai su un progetto
-                  preparato prima dal mio team, scelto tra le professioni più vicine a quelle di chi partecipa.
-                  <br />
-                  Prima riempirai il workbook di quel progetto con il tuo gruppo, usando tutto quello che hai visto il
-                  sabato.
-                  <br />
-                  Poi arriva la correzione, in ordine: si parte dall'identità, si passa al funnel e al resto e ognuno
-                  del team corregge la sua parte.
-                  <br />
+                  Ti siederai con il tuo gruppo, aprirai il computer e insieme alle altre lavorerai
+                  su un progetto preparato prima dal mio team, scelto tra le professioni più vicine
+                  a quelle di chi partecipa.
+                </p>
+                <p>
+                  Prima riempirai il workbook di quel progetto con il tuo gruppo, usando tutto
+                  quello che hai visto il sabato.
+                </p>
+                <p>
+                  Poi arriva la correzione, in ordine: si parte dall'identità, si passa al funnel e
+                  al resto e ognuno del team corregge la sua parte.
+                </p>
+                <p>
                   Alla fine il gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
                   <strong>il progetto che convince di più vince un premio</strong>.
                 </p>
                 <Ph>numero e grandezza dei gruppi, tempi della giornata e premio</Ph>
                 <p>Poi si chiude con l'aperitivo insieme a me e al team.</p>
-                <div className="rounded-2xl bg-card p-5 sm:p-6">
+                <div className="space-y-4 rounded-2xl bg-card p-5 sm:p-6">
                   <p>
-                    Te lo dico chiaro, così non ci sono sorprese: la domenica il lavoro non è personalizzato sulla tua
-                    attività.
-                    <br />
-                    Con 100 persone in sala il team non riuscirebbe a correggere bene 100 attività diverse e io preferisco
-                    prometterti solo quello che riesco a mantenere.
-                    <br />
-                    Il progetto però è vicino alla tua professione e quando vedi correggere dal vivo l'identità, il
-                    funnel e le ads di un'attività simile alla tua, capisci subito dove mettere le mani sulla tua.
-                    <br />
-                    Se vuoi che il team guardi proprio la tua attività, c'è la call del workbook del biglietto VIP: te
-                    la spiego più giù.
+                    Te lo dico chiaro, così non ci sono sorprese:{" "}
+                    <strong>la domenica il lavoro non è personalizzato sulla tua attività</strong>.
+                  </p>
+                  <p>
+                    Con 100 persone in sala il team non riuscirebbe a correggere bene 100 attività
+                    diverse e io{" "}
+                    <strong>preferisco prometterti solo quello che riesco a mantenere</strong>.
+                  </p>
+                  <p>
+                    Il progetto però è vicino alla tua professione e quando vedi correggere dal vivo
+                    l'identità, il funnel e le ads di un'attività simile alla tua, capisci subito
+                    dove mettere le mani sulla tua.
+                  </p>
+                  <p>
+                    Se vuoi che il team guardi proprio la tua attività,{" "}
+                    <strong>c'è la call del workbook del biglietto VIP</strong>: te la spiego più
+                    giù.
                   </p>
                 </div>
               </div>
@@ -315,8 +345,8 @@ function TwoDays() {
         </div>
         <Appear className="mt-6">
           <p className="rounded-3xl bg-secondary px-6 py-5 text-center text-base leading-relaxed text-ink/85 sm:text-lg [&_strong]:font-semibold [&_strong]:text-primary">
-            <strong>Il computer è obbligatorio</strong>: chi si sente ambiziosa viene con il computer e il telefono lo
-            lascia in borsa :)
+            <strong>Il computer è obbligatorio</strong>: chi si sente ambiziosa viene con il
+            computer e il telefono lo lascia in borsa :)
           </p>
         </Appear>
       </div>
@@ -336,7 +366,8 @@ function Reviews() {
           </h2>
           <p className={`mx-auto mt-6 max-w-2xl text-center ${P_LIGHT}`}>
             Qualcuna ha preferito scriverlo.
-            <br />
+          </p>
+          <p className={`mx-auto mt-6 max-w-2xl text-center ${P_LIGHT}`}>
             Te le lascio qui così come sono arrivate.
           </p>
         </Appear>
@@ -382,11 +413,12 @@ function SpeedDate() {
       <div className="mx-auto max-w-5xl">
         <Appear>
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Sabato sera conosci le altre imprenditrici <span className={GOLD}>con lo speed date</span>.
+            Sabato sera conosci le altre imprenditrici{" "}
+            <span className={GOLD}>con lo speed date</span>.
           </h2>
           <p className={`mx-auto mt-6 max-w-2xl text-center ${P_LIGHT}`}>
-            Al posto della solita serata libera, in cui ognuna finisce a cena con chi conosce già, alle 19:30 ci
-            ritroveremo per lo speed date.
+            Al posto della solita serata libera, in cui ognuna finisce a cena con chi conosce già,
+            alle 19:30 ci ritroveremo per lo speed date.
           </p>
           <p className={`mt-8 text-center ${P_LIGHT}`}>Funziona così:</p>
         </Appear>
@@ -408,8 +440,8 @@ function SpeedDate() {
         <Appear className="mt-6">
           <Ph className="mx-auto max-w-2xl">dove si fa lo speed date</Ph>
           <p className={`mx-auto mt-8 max-w-2xl text-center ${P_LIGHT}`}>
-            Diciamo che è il modo più veloce che conosco per uscire dalla sala con qualche contatto in più (e magari con
-            la tua prossima collaboratrice).
+            Diciamo che è il modo più veloce che conosco per uscire dalla sala con qualche contatto
+            in più (e magari con la tua prossima collaboratrice).
           </p>
         </Appear>
       </div>
@@ -429,13 +461,14 @@ function Meals() {
           </h2>
           <div className={`mt-8 space-y-5 ${P_LIGHT}`}>
             <p>
-              Il pranzo del sabato è incluso nel biglietto, quindi all'ora di pranzo non dovrai metterti a cercare un
-              posto in giro per Genova con il telefono in mano.
+              <strong>Il pranzo del sabato è incluso nel biglietto</strong>, quindi all'ora di
+              pranzo non dovrai metterti a cercare un posto in giro per Genova con il telefono in
+              mano.
             </p>
             <Ph>dove si pranza e come segnalare allergie o intolleranze</Ph>
             <p>
-              Anche l'aperitivo della domenica è incluso: finito il laboratorio, alle 16, brinderemo insieme a me e al
-              team.
+              <strong>Anche l'aperitivo della domenica è incluso</strong>: finito il laboratorio,
+              alle 16, brinderemo insieme a me e al team.
             </p>
             <Ph>cosa non è incluso, per esempio la cena del sabato prima dello speed date</Ph>
           </div>
@@ -449,31 +482,44 @@ function Meals() {
 
 function Footer() {
   return (
-    <footer id="footer" className="border-t border-ink/10 bg-[#1f1f1f] px-5 pb-28 pt-14 text-center sm:pb-16">
+    <footer
+      id="footer"
+      className="border-t border-ink/10 bg-[#1f1f1f] px-5 pb-28 pt-14 text-center sm:pb-16"
+    >
       <div className="mx-auto max-w-3xl space-y-6">
         <p className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-0">
           <span className="font-display text-xl text-primary">Ambiziosa 2027</span>
           <span className="mx-2 text-ink/40 max-sm:hidden" aria-hidden>
             ·
           </span>
-          <span className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/75">Da freelance ad azienda</span>
+          <span className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/75">
+            Da freelance ad azienda
+          </span>
         </p>
         <nav className="flex flex-wrap justify-center gap-x-2 gap-y-1 text-sm text-ink/75">
           {/* SEGNAPOSTO: link legali ancora da collegare. */}
-          <a href="#" className="underline-offset-4 hover:underline">Privacy policy</a>
+          <a href="#" className="underline-offset-4 hover:underline">
+            Privacy policy
+          </a>
           <span aria-hidden>·</span>
-          <a href="#" className="underline-offset-4 hover:underline">Cookie policy</a>
+          <a href="#" className="underline-offset-4 hover:underline">
+            Cookie policy
+          </a>
           <span aria-hidden>·</span>
-          <a href="#" className="underline-offset-4 hover:underline">Termini e condizioni</a>
+          <a href="#" className="underline-offset-4 hover:underline">
+            Termini e condizioni
+          </a>
           <span aria-hidden>·</span>
-          <a href="#" className="underline-offset-4 hover:underline">Contatti</a>
+          <a href="#" className="underline-offset-4 hover:underline">
+            Contatti
+          </a>
         </nav>
         <Ph kind="DA FORNIRE" dark className="mx-auto max-w-xl text-left">
           ragione sociale, sede e partita IVA della società di Carlotta
         </Ph>
         <Ph kind="DA APPROVARE" dark className="mx-auto max-w-xl text-left">
-          I risultati raccontati in questa pagina vengono da percorsi diversi da Ambiziosa 2027 e dipendono dal lavoro
-          di ognuna: non sono una garanzia di risultato.
+          I risultati raccontati in questa pagina vengono da percorsi diversi da Ambiziosa 2027 e
+          dipendono dal lavoro di ognuna: non sono una garanzia di risultato.
         </Ph>
         <p className="text-xs text-ink/60">© 2026 Ambiziosa</p>
       </div>

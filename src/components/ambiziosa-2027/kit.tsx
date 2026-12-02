@@ -13,7 +13,8 @@ export const PRESENTATION_VIDEO_EMBED: string | null = null;
 // SEGNAPOSTO: foto dell'hotel con il cielo azzurro (import da src/assets), quando c'è.
 export const HOTEL_PHOTO: string | null = null;
 
-export const MICROCOPY = "100 posti in tutto · da 321 € IVA inclusa, anche a rate · early ticket fino al 31 dicembre";
+export const MICROCOPY =
+  "100 posti in tutto · da 321 € IVA inclusa, anche a rate · early ticket fino al 31 dicembre";
 
 /* ---------------------------------------------------------------- Utilità */
 
@@ -37,7 +38,10 @@ export function useIsDesktop() {
   return desktop;
 }
 
-export function useInView<T extends HTMLElement>({ threshold = 0.2, rootMargin = "0px" }: IntersectionObserverInit = {}) {
+export function useInView<T extends HTMLElement>({
+  threshold = 0.2,
+  rootMargin = "0px",
+}: IntersectionObserverInit = {}) {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -60,8 +64,17 @@ export function useInView<T extends HTMLElement>({ threshold = 0.2, rootMargin =
 
 // Da telefono un blocco entra dal basso quando ci si arriva; da computer è sempre visibile
 // (stesso comportamento della lista d'attesa).
-export function Appear({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+export function Appear({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const { ref, inView } = useInView<HTMLDivElement>({
+    threshold: 0.12,
+    rootMargin: "0px 0px -10% 0px",
+  });
   const desktop = useIsDesktop();
   const reduced = useReducedMotion();
   const shown = desktop || reduced || inView;
@@ -85,6 +98,11 @@ export function Appear({ children, className = "" }: { children: React.ReactNode
 export const GOLD = "text-[var(--gold-text)]";
 
 // Segnaposto ben riconoscibile per i punti [DA CONFERMARE], [DA FORNIRE] e [DA APPROVARE].
+// Riga vuota dentro un paragrafo che arriva da un elenco: va a capo lasciando lo spazio di un paragrafo.
+export function ParaGap() {
+  return <span className="block h-4" aria-hidden />;
+}
+
 export function Ph({
   kind = "DA CONFERMARE",
   children,
@@ -108,7 +126,9 @@ export function Ph({
         data-ph
         className={`mx-0.5 inline rounded-md border border-dashed px-1.5 py-0.5 align-baseline text-[0.85em] font-normal leading-relaxed [box-decoration-break:clone] ${box} ${className}`}
       >
-        <span className={`mr-1.5 inline-block whitespace-nowrap rounded-sm px-1 py-px font-condensed text-[0.72em] uppercase tracking-[0.14em] ${chip}`}>
+        <span
+          className={`mr-1.5 inline-block whitespace-nowrap rounded-sm px-1 py-px font-condensed text-[0.72em] uppercase tracking-[0.14em] ${chip}`}
+        >
           {kind}
         </span>
         {children}
@@ -121,7 +141,9 @@ export function Ph({
       data-ph
       className={`flex flex-col items-start gap-1.5 rounded-xl border-2 border-dashed px-4 py-3 text-sm font-normal leading-relaxed sm:text-[0.95rem] ${box} ${className}`}
     >
-      <span className={`rounded-full px-2.5 py-0.5 font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-[11px] ${chip}`}>
+      <span
+        className={`rounded-full px-2.5 py-0.5 font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-[11px] ${chip}`}
+      >
         {kind}
       </span>
       <span>{children}</span>
@@ -129,7 +151,15 @@ export function Ph({
   );
 }
 
-export function Eyebrow({ children, dark = false, className = "" }: { children: React.ReactNode; dark?: boolean; className?: string }) {
+export function Eyebrow({
+  children,
+  dark = false,
+  className = "",
+}: {
+  children: React.ReactNode;
+  dark?: boolean;
+  className?: string;
+}) {
   return (
     <p
       className={`font-condensed text-xs uppercase tracking-[0.3em] sm:text-sm ${dark ? "text-ink/70" : "text-foreground/65"} ${className}`}
@@ -160,17 +190,37 @@ export function GoldButton({
   );
 }
 
-export function BookCta({ dark = false, align = "center" }: { dark?: boolean; align?: "center" | "left" }) {
+export function BookCta({
+  dark = false,
+  align = "center",
+}: {
+  dark?: boolean;
+  align?: "center" | "left";
+}) {
   return (
-    <div className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start text-left"}`}>
+    <div
+      className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start text-left"}`}
+    >
       <GoldButton>Prenota il tuo biglietto</GoldButton>
-      <p className={`text-xs italic leading-relaxed sm:text-sm ${dark ? "text-ink/70" : "text-foreground/70"}`}>{MICROCOPY}</p>
+      <p
+        className={`text-xs italic leading-relaxed sm:text-sm ${dark ? "text-ink/70" : "text-foreground/70"}`}
+      >
+        {MICROCOPY}
+      </p>
     </div>
   );
 }
 
 // Segnaposto visivo per una foto che non c'è ancora.
-export function PhotoPh({ label, dark = false, className = "" }: { label: string; dark?: boolean; className?: string }) {
+export function PhotoPh({
+  label,
+  dark = false,
+  className = "",
+}: {
+  label: string;
+  dark?: boolean;
+  className?: string;
+}) {
   return (
     <div
       className={`flex items-center justify-center p-4 ${dark ? "bg-ink/5" : "bg-card"} ${className}`}
@@ -193,15 +243,21 @@ export function PlayCircle({ small = false }: { small?: boolean }) {
       className={`flex items-center justify-center rounded-full bg-primary text-[#282828] ${small ? "h-11 w-11" : "h-14 w-14 sm:h-20 sm:w-20"}`}
       aria-hidden
     >
-      <svg viewBox="0 0 24 24" className={`${small ? "h-5 w-5" : "h-6 w-6 sm:h-9 sm:w-9"} ml-0.5`} fill="currentColor">
+      <svg
+        viewBox="0 0 24 24"
+        className={`${small ? "h-5 w-5" : "h-6 w-6 sm:h-9 sm:w-9"} ml-0.5`}
+        fill="currentColor"
+      >
         <path d="M8 5v14l11-7z" />
       </svg>
     </span>
   );
 }
 
-export const P_LIGHT = "text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-semibold [&_strong]:text-foreground";
-export const P_DARK = "text-base leading-relaxed text-ink/75 sm:text-lg [&_strong]:font-semibold [&_strong]:text-ink";
+export const P_LIGHT =
+  "text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-semibold [&_strong]:text-foreground";
+export const P_DARK =
+  "text-base leading-relaxed text-ink/75 sm:text-lg [&_strong]:font-semibold [&_strong]:text-ink";
 
 /* ---------------------------------------------------------------- Pagina delle varianti */
 

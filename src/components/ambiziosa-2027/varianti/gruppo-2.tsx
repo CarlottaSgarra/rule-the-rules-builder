@@ -1,6 +1,17 @@
 import { Fragment } from "react";
 import type { VariantSection } from "@/components/ambiziosa-2027/kit";
-import { Appear, Eyebrow, GOLD, P_DARK, P_LIGHT, Ph, PhotoPh, PlayCircle, useInView } from "@/components/ambiziosa-2027/kit";
+import {
+  Appear,
+  Eyebrow,
+  GOLD,
+  P_DARK,
+  P_LIGHT,
+  ParaGap,
+  Ph,
+  PhotoPh,
+  PlayCircle,
+  useInView,
+} from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
 import proof1 from "@/assets/social-proof-1.jpg";
@@ -16,29 +27,34 @@ import proof11 from "@/assets/social-proof-11.jpg";
 // I paragrafi della bio, alla lettera.
 const HOST_PARAS: React.ReactNode[] = [
   <>
-    Lavoro con professioniste e imprenditrici che vogliono trasformare la loro attività in un'azienda strutturata, senza
-    perdere se stesse per strada.
+    Lavoro con professioniste e imprenditrici che vogliono trasformare la loro attività in
+    un'azienda strutturata, senza perdere se stesse per strada.
   </>,
   <>
-    Ho iniziato con un telefono in mano, due fratelli nella stessa stanza, un gatto che mi teneva compagnia come fosse il
-    mio primo fan e tantissima paura di fallire agli occhi dei miei genitori.
+    Ho iniziato con un telefono in mano, due fratelli nella stessa stanza, un gatto che mi teneva
+    compagnia come fosse il mio primo fan e tantissima paura di fallire agli occhi dei miei
+    genitori.
   </>,
   <>Lavoravo dieci ore al giorno e il mio conto restava fisso sugli 800 euro al mese.</>,
   <>
     Poi ho studiato tantissimo, ho speso oltre 70.000 euro in formazione e sono arrivate le clienti.
-    <br />
-    Solo che c'erano mesi da 5.000 euro seguiti da mesi da 800 e io mi sentivo sempre indietro, anche facendo tutto
-    GIUSTO.
+    <ParaGap />
+    Solo che c'erano mesi da 5.000 euro seguiti da mesi da 800 e io mi sentivo sempre indietro,
+    anche facendo tutto GIUSTO.
   </>,
   <>
     Quando ho rimesso al centro la persona che sono, sono cambiati i contenuti, i clienti e i soldi.
-    <br />
+    <ParaGap />
     Poi sono arrivati la struttura e il team.
   </>,
   <>
-    Oggi ho un'azienda, un team che è diventato famiglia e <strong>ho accompagnato più di 1.500 professioniste</strong>.
+    Oggi ho un'azienda, un team che è diventato famiglia e{" "}
+    <strong>ho accompagnato più di 1.500 professioniste</strong>.
   </>,
-  <>Ad Ambiziosa ti porto tutto quello che ho imparato per strada, così tu ci arrivi con meno notti insonni di me.</>,
+  <>
+    Ad Ambiziosa ti porto tutto quello che ho imparato per strada, così tu ci arrivi con meno notti
+    insonni di me.
+  </>,
 ];
 
 // A: copertina da rivista. Nome enorme a tutta larghezza, foto orizzontale sotto, testo su due colonne.
@@ -128,7 +144,14 @@ export function HostTimeline() {
 
 /* ================================================================ 9. Team */
 
-const TEAM: { name: string; role: string; line: string; bio?: string; photo?: string; photoPos?: string }[] = [
+const TEAM: {
+  name: string;
+  role: string;
+  line: string;
+  bio?: string;
+  photo?: string;
+  photoPos?: string;
+}[] = [
   {
     name: "Sharon",
     role: "Contenuti e organico",
@@ -164,11 +187,14 @@ function TeamTitle({ dark = false }: { dark?: boolean }) {
         className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"}`}
       >
         Chi sale sul palco con me:{" "}
-        <span className={dark ? "text-primary" : GOLD}>il team che fa funzionare la mia azienda</span>.
+        <span className={dark ? "text-primary" : GOLD}>
+          il team che fa funzionare la mia azienda
+        </span>
+        .
       </h2>
       <p className={`mt-6 ${dark ? P_DARK : P_LIGHT}`}>
-        Sono le persone che conoscono la mia azienda dall'interno: il sabato saliranno sul palco con i loro interventi e la
-        domenica correggeranno il lavoro del tuo gruppo.
+        Sono le persone che conoscono la mia azienda dall'interno: il sabato saliranno sul palco con
+        i loro interventi e la domenica correggeranno il lavoro del tuo gruppo.
       </p>
     </>
   );
@@ -186,7 +212,9 @@ export function TeamCast() {
           {TEAM.map((m, i) => (
             <Appear key={m.name}>
               <li className="grid gap-4 border-b border-ink/15 py-7 sm:grid-cols-[3rem_6.5rem_1fr_auto] sm:items-center sm:gap-6">
-                <span className="hidden font-condensed text-lg text-primary sm:block">{String(i + 1).padStart(2, "0")}</span>
+                <span className="hidden font-condensed text-lg text-primary sm:block">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {m.photo ? (
                   <img
                     src={m.photo}
@@ -196,34 +224,51 @@ export function TeamCast() {
                     loading="lazy"
                   />
                 ) : (
-                  <PhotoPh label={`foto di ${m.name}`} dark className="h-24 w-24 rounded-full !p-1 [&_[role=note]]:!px-1.5 [&_[role=note]]:!py-1 [&_[role=note]]:text-[9px]" />
+                  <PhotoPh
+                    label={`foto di ${m.name}`}
+                    dark
+                    className="h-24 w-24 rounded-full !p-1 [&_[role=note]]:!px-1.5 [&_[role=note]]:!py-1 [&_[role=note]]:text-[9px]"
+                  />
                 )}
                 <div>
-                  <h3 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">{m.name}</h3>
-                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink/75 sm:text-base">{m.line}</p>
+                  <h3 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+                    {m.name}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink/75 sm:text-base">
+                    {m.line}
+                  </p>
                   {m.bio ? (
                     <Ph kind="DA FORNIRE" dark className="mt-3 max-w-md text-xs sm:text-sm">
                       {m.bio}
                     </Ph>
                   ) : null}
                 </div>
-                <p className="font-condensed text-sm uppercase tracking-[0.25em] text-primary sm:text-right">{m.role}</p>
+                <p className="font-condensed text-sm uppercase tracking-[0.25em] text-primary sm:text-right">
+                  {m.role}
+                </p>
               </li>
             </Appear>
           ))}
           <Appear>
             <li className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[3rem_6.5rem_1fr_auto] sm:items-center sm:gap-6">
               <span className="hidden font-condensed text-lg text-ink/40 sm:block">05</span>
-              <span className="hidden h-24 w-24 items-center justify-center rounded-full border-2 border-dashed border-ink/25 font-display text-4xl text-ink/30 sm:flex" aria-hidden>
+              <span
+                className="hidden h-24 w-24 items-center justify-center rounded-full border-2 border-dashed border-ink/25 font-display text-4xl text-ink/30 sm:flex"
+                aria-hidden
+              >
                 +
               </span>
               <div>
-                <h3 className="font-display text-3xl leading-tight tracking-tight text-ink/60 sm:text-4xl">Altri formatori</h3>
+                <h3 className="font-display text-3xl leading-tight tracking-tight text-ink/60 sm:text-4xl">
+                  Altri formatori
+                </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink/65 sm:text-base">
                   Stiamo chiudendo gli ultimi nomi: li scoprirai qui.
                 </p>
               </div>
-              <p className="font-condensed text-sm uppercase tracking-[0.25em] text-ink/50 sm:text-right">In arrivo</p>
+              <p className="font-condensed text-sm uppercase tracking-[0.25em] text-ink/50 sm:text-right">
+                In arrivo
+              </p>
             </li>
           </Appear>
         </ul>
@@ -253,11 +298,20 @@ function TeamBento() {
                   style={{ objectPosition: sharon.photoPos }}
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/40 to-transparent" aria-hidden />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/40 to-transparent"
+                  aria-hidden
+                />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary">{sharon.role}</p>
-                  <h3 className="mt-2 font-display text-5xl leading-none tracking-tight text-ink">{sharon.name}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink/85 sm:text-base">{sharon.line}</p>
+                  <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary">
+                    {sharon.role}
+                  </p>
+                  <h3 className="mt-2 font-display text-5xl leading-none tracking-tight text-ink">
+                    {sharon.name}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink/85 sm:text-base">
+                    {sharon.line}
+                  </p>
                   {sharon.bio ? (
                     <Ph kind="DA FORNIRE" dark className="mt-3 text-xs sm:text-sm">
                       {sharon.bio}
@@ -280,9 +334,19 @@ function TeamBento() {
                   className="h-28 w-full shrink-0 rounded-2xl !p-2 [&_[role=note]]:text-[11px]"
                 />
                 <div>
-                  <p className={`font-condensed text-xs uppercase tracking-[0.25em] ${i === 1 ? "text-primary" : GOLD}`}>{m.role}</p>
-                  <h3 className="mt-1 font-display text-2xl leading-tight tracking-tight sm:text-3xl">{m.name}</h3>
-                  <p className={`mt-2 text-[15px] leading-relaxed ${i === 1 ? "text-ink/80" : "text-foreground/80"}`}>{m.line}</p>
+                  <p
+                    className={`font-condensed text-xs uppercase tracking-[0.25em] ${i === 1 ? "text-primary" : GOLD}`}
+                  >
+                    {m.role}
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl leading-tight tracking-tight sm:text-3xl">
+                    {m.name}
+                  </h3>
+                  <p
+                    className={`mt-2 text-[15px] leading-relaxed ${i === 1 ? "text-ink/80" : "text-foreground/80"}`}
+                  >
+                    {m.line}
+                  </p>
                   {m.bio ? (
                     <Ph kind="DA FORNIRE" dark={i === 1} className="mt-3 text-xs">
                       {m.bio}
@@ -298,8 +362,12 @@ function TeamBento() {
               style={{ backgroundImage: "var(--gradient-gold)" }}
             >
               <p className="font-condensed text-xs uppercase tracking-[0.25em]">In arrivo</p>
-              <h3 className="mt-1 font-display text-2xl leading-tight tracking-tight sm:text-3xl">Altri formatori</h3>
-              <p className="mt-2 text-[15px] leading-relaxed">Stiamo chiudendo gli ultimi nomi: li scoprirai qui.</p>
+              <h3 className="mt-1 font-display text-2xl leading-tight tracking-tight sm:text-3xl">
+                Altri formatori
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed">
+                Stiamo chiudendo gli ultimi nomi: li scoprirai qui.
+              </p>
             </article>
           </Appear>
         </div>
@@ -339,12 +407,22 @@ function CheckRow({ text, delay, yes }: { text: string; delay: number; yes: bool
     <li ref={ref} className="flex items-start gap-4 border-b border-border py-5 sm:gap-6 sm:py-6">
       <span
         className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 transition-colors duration-500 sm:h-9 sm:w-9 ${
-          yes ? (inView ? "border-[#b8914a] bg-primary" : "border-foreground/30") : "border-foreground/25"
+          yes
+            ? inView
+              ? "border-[#b8914a] bg-primary"
+              : "border-foreground/30"
+            : "border-foreground/25"
         }`}
         style={{ transitionDelay: `${delay}ms` }}
         aria-hidden
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke={yes ? "#282828" : "#9a9690"} strokeWidth={3}>
+        <svg
+          viewBox="0 0 24 24"
+          className="h-5 w-5"
+          fill="none"
+          stroke={yes ? "#282828" : "#9a9690"}
+          strokeWidth={3}
+        >
           {yes ? (
             <path
               d="M5 12.5l4.5 4.5L19 7.5"
@@ -379,7 +457,9 @@ export function ForWhoChecklist() {
           <ForWhoTitle />
         </Appear>
         <Appear className="mt-12">
-          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm">Fa per te se</p>
+          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm">
+            Fa per te se
+          </p>
           <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
             Hai già dei clienti e senti che così non regge più
           </h3>
@@ -390,7 +470,9 @@ export function ForWhoChecklist() {
           </ul>
         </Appear>
         <Appear className="mt-14 rounded-[2rem] bg-card p-6 sm:p-10">
-          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60 sm:text-sm">Non fa per te se</p>
+          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60 sm:text-sm">
+            Non fa per te se
+          </p>
           <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-foreground/55 sm:text-3xl">
             Adesso non è il momento giusto per te
           </h3>
@@ -415,8 +497,12 @@ function ForWhoMirror() {
             <ForWhoTitle center />
           </Appear>
           <Appear className="mt-14 text-center">
-            <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm">Fa per te se</p>
-            <h3 className={`mx-auto mt-2 max-w-2xl font-display text-xl leading-tight tracking-tight sm:text-2xl ${GOLD}`}>
+            <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm">
+              Fa per te se
+            </p>
+            <h3
+              className={`mx-auto mt-2 max-w-2xl font-display text-xl leading-tight tracking-tight sm:text-2xl ${GOLD}`}
+            >
               Hai già dei clienti e senti che così non regge più
             </h3>
           </Appear>
@@ -438,14 +524,19 @@ function ForWhoMirror() {
       <div className="bg-secondary px-5 py-14 sm:py-16">
         <Appear className="mx-auto max-w-5xl">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
-            <p className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/60 sm:text-sm">Non fa per te se</p>
+            <p className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/60 sm:text-sm">
+              Non fa per te se
+            </p>
             <h3 className="font-display text-xl leading-tight tracking-tight text-ink/70 sm:text-2xl">
               Adesso non è il momento giusto per te
             </h3>
           </div>
           <ul className="mt-8 grid gap-6 md:grid-cols-3">
             {NO.map((t) => (
-              <li key={t} className="border-l-2 border-ink/20 pl-4 text-[15px] leading-relaxed text-ink/65 sm:text-base">
+              <li
+                key={t}
+                className="border-l-2 border-ink/20 pl-4 text-[15px] leading-relaxed text-ink/65 sm:text-base"
+              >
                 {t}
               </li>
             ))}
@@ -467,9 +558,14 @@ function VideoTitle({ dark = false, center = true }: { dark?: boolean; center?: 
         Cosa raccontano le imprenditrici che{" "}
         <span className={dark ? "text-primary" : GOLD}>c'erano l'anno scorso</span>.
       </h2>
-      <p className={`mt-6 ${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${dark ? P_DARK : P_LIGHT}`}>
+      <p
+        className={`mt-6 ${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${dark ? P_DARK : P_LIGHT}`}
+      >
         Ambiziosa 2027 è la seconda edizione.
-        <br />
+      </p>
+      <p
+        className={`mt-6 ${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${dark ? P_DARK : P_LIGHT}`}
+      >
         Queste sono alcune delle imprenditrici che c'erano alla prima, con le loro parole.
       </p>
     </>
@@ -487,7 +583,10 @@ export function VideoFeatured() {
           <VideoTitle center={false} />
         </Appear>
         <Appear className="mt-12 grid gap-5 md:grid-cols-[1.6fr_1fr]">
-          <div className="relative flex aspect-[4/5] flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] bg-secondary sm:aspect-video" aria-hidden>
+          <div
+            className="relative flex aspect-[4/5] flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] bg-secondary sm:aspect-video"
+            aria-hidden
+          >
             <PlayCircle />
             <div className="absolute inset-x-6 bottom-6 space-y-2">
               <div className="h-4 w-3/4 rounded-full bg-ink/20" />
@@ -495,9 +594,15 @@ export function VideoFeatured() {
               <div className="mt-4 h-2.5 w-1/3 rounded-full bg-primary/60" />
             </div>
           </div>
-          <div className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-col md:overflow-visible [&::-webkit-scrollbar]:hidden" aria-hidden>
+          <div
+            className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-col md:overflow-visible [&::-webkit-scrollbar]:hidden"
+            aria-hidden
+          >
             {[0, 1, 2].map((i) => (
-              <div key={i} className="flex w-[70%] shrink-0 items-center gap-4 rounded-2xl bg-card p-3 md:w-auto">
+              <div
+                key={i}
+                className="flex w-[70%] shrink-0 items-center gap-4 rounded-2xl bg-card p-3 md:w-auto"
+              >
                 <div className="flex aspect-[9/16] w-16 shrink-0 items-center justify-center rounded-xl bg-secondary sm:w-20">
                   <PlayCircle small />
                 </div>
@@ -536,7 +641,10 @@ function VideoPolaroid() {
             aria-hidden
           >
             {tilts.map((t, i) => (
-              <div key={i} className={`relative w-44 shrink-0 pt-4 sm:w-52 ${t} ${i > 3 ? "max-lg:hidden" : ""}`}>
+              <div
+                key={i}
+                className={`relative w-44 shrink-0 pt-4 sm:w-52 ${t} ${i > 3 ? "max-lg:hidden" : ""}`}
+              >
                 <span
                   className="absolute left-1/2 top-0 z-10 h-6 w-14 -translate-x-1/2 rounded-sm opacity-80"
                   style={{ backgroundImage: "var(--gradient-gold)" }}
@@ -568,9 +676,13 @@ function VideoPolaroid() {
 
 function TransTitle({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
-    <h2 className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"} ${className}`}>
+    <h2
+      className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"} ${className}`}
+    >
       Domenica alle 16 avrai il workbook per ripartire lunedì sulla tua attività{" "}
-      <span className={dark ? "text-primary" : GOLD}>e ci sarai arrivata insieme ad altre imprenditrici.</span>
+      <span className={dark ? "text-primary" : GOLD}>
+        e ci sarai arrivata insieme ad altre imprenditrici.
+      </span>
     </h2>
   );
 }
@@ -579,63 +691,75 @@ function TransTitle({ dark = false, className = "" }: { dark?: boolean; classNam
 const SCENE: React.ReactNode[] = [
   <>
     Ti svegli e il telefono è già in mano, prima ancora di aver capito che giorno è.
-    <br />
-    Rispondi ai messaggi dal letto, fai la call delle 10 e registri un contenuto tra una cosa e l'altra, con il pranzo
-    che si raffredda sulla scrivania.
+    <ParaGap />
+    Rispondi ai messaggi dal letto, fai la call delle 10 e registri un contenuto tra una cosa e
+    l'altra, con il pranzo che si raffredda sulla scrivania.
   </>,
   <>
     Alle 23, sul divano, ti arriva la richiesta di un preventivo.
-    <br />
+    <ParaGap />
     Quanto chiedere? Fai lo sconto o no?
-    <br />
+    <ParaGap />
     Non c'è nessuno a cui girare la domanda, quindi decidi tu, come ogni volta.
   </>,
   <>
     Ecco, quella è la guerriera.
-    <br />È lei che ti ha portata fin qui e meno male che c'è stata.
+    <ParaGap />È lei che ti ha portata fin qui e meno male che c'è stata.
   </>,
   <>
-    Il punto è che, mentre lei regge tutto, <strong>l'angelo resta senza voce</strong>: non hai tempo per te, la testa
-    non si spegne mai e sotto sotto c'è la paura di perdere te stessa e la tua libertà.
+    Il punto è che, mentre lei regge tutto, <strong>l'angelo resta senza voce</strong>: non hai
+    tempo per te, la testa non si spegne mai e sotto sotto c'è la paura di perdere te stessa e la
+    tua libertà.
   </>,
   <>
-    Ad Ambiziosa la guerriera resta eccome, solo che le diamo una struttura, così smette di reggere tutto da sola e lascia
-    spazio anche all'angelo.
+    Ad Ambiziosa la guerriera resta eccome, solo che le diamo una struttura, così smette di reggere
+    tutto da sola e lascia spazio anche all'angelo.
   </>,
   <>
-    Domenica pomeriggio vedrai salire sul palco la capogruppo della tua squadra, con il progetto che hai costruito
-    insieme alle altre e che il mio team ha corretto pezzo per pezzo (e magari la capogruppo sarai proprio tu).
-    <br />
+    Domenica pomeriggio vedrai salire sul palco la capogruppo della tua squadra, con il progetto che
+    hai costruito insieme alle altre e che il mio team ha corretto pezzo per pezzo (e magari la
+    capogruppo sarai proprio tu).
+    <ParaGap />
     Sul workbook avrai gli appunti del sabato e le correzioni della domenica:{" "}
     <strong>identità, offerte, funnel, ads e previsionale</strong>.
-    <br />E il prossimo preventivo che ti arriverà alle 23 lo guarderai con un metodo in più.
+    <ParaGap />E il prossimo preventivo che ti arriverà alle 23 lo guarderai con un metodo in più.
   </>,
 ];
 
 function MartinaStory({ dark = false }: { dark?: boolean }) {
   return (
-    <p className={dark ? P_DARK : P_LIGHT}>
-      Ti racconto di Martina, una mia cliente.
-      <br />
-      Faceva la wedding planner: il primo anno ha fatto 18 matrimoni, il secondo ha detto 36 no.
-      <br />
-      Lavorando insieme ha capito di essere un'imprenditrice con il bisogno di creare ed evolvere, così ha costruito
-      un'offerta in più, un programma per le professioniste del mondo wedding.
-      <br />
-      In sei mesi aveva <strong>30 ragazze dentro e il fatturato raddoppiato</strong>.
-    </p>
+    <>
+      <p className={dark ? P_DARK : P_LIGHT}>Ti racconto di Martina, una mia cliente.</p>
+      <p className={dark ? P_DARK : P_LIGHT}>
+        Faceva la wedding planner: il primo anno ha fatto 18 matrimoni, il secondo ha detto 36 no.
+      </p>
+      <p className={dark ? P_DARK : P_LIGHT}>
+        Lavorando insieme ha capito di essere un'imprenditrice con il bisogno di creare ed evolvere,
+        così ha costruito un'offerta in più, un programma per le professioniste del mondo wedding.
+      </p>
+      <p className={dark ? P_DARK : P_LIGHT}>
+        In sei mesi aveva <strong>30 ragazze dentro e il fatturato raddoppiato</strong>.
+      </p>
+    </>
   );
 }
 
 function MartinaNote({ dark = false }: { dark?: boolean }) {
   return (
-    <p className={`text-[15px] leading-relaxed sm:text-base ${dark ? "text-ink/65" : "text-foreground/65"}`}>
-      Te lo dico per correttezza: Martina ha fatto con me un percorso di mentorship, un lavoro molto più lungo di due
-      giorni a Genova, quindi i suoi numeri sono suoi.
-      <br />
-      Te li racconto per farti vedere da dove si parte, cioè guardare la tua attività da imprenditrice e darle una
-      struttura.
-    </p>
+    <>
+      <p
+        className={`text-[15px] leading-relaxed sm:text-base ${dark ? "text-ink/65" : "text-foreground/65"}`}
+      >
+        Te lo dico per correttezza: Martina ha fatto con me un percorso di mentorship, un lavoro
+        molto più lungo di due giorni a Genova, quindi i suoi numeri sono suoi.
+      </p>
+      <p
+        className={`text-[15px] leading-relaxed sm:text-base ${dark ? "text-ink/65" : "text-foreground/65"}`}
+      >
+        Te li racconto per farti vedere da dove si parte, cioè guardare la tua attività da
+        imprenditrice e darle una struttura.
+      </p>
+    </>
   );
 }
 
@@ -646,8 +770,9 @@ function FinalWish({ dark = false, big = false }: { dark?: boolean; big?: boolea
       <p
         className={`mt-4 font-display leading-snug tracking-tight ${big ? "text-3xl sm:text-5xl" : "text-2xl sm:text-4xl"} ${dark ? "text-ink" : "text-foreground"}`}
       >
-        "Carlotta mi ha insegnato a fare l'imprenditrice in modo sano, facendo coincidere l'obiettivo del fatturato con
-        l'obiettivo della mia vita, <span className={dark ? "text-primary" : GOLD}>evolvendo e divertendomi</span>."
+        "Carlotta mi ha insegnato a fare l'imprenditrice in modo sano, facendo coincidere
+        l'obiettivo del fatturato con l'obiettivo della mia vita,{" "}
+        <span className={dark ? "text-primary" : GOLD}>evolvendo e divertendomi</span>."
       </p>
     </>
   );
@@ -681,10 +806,17 @@ export function TransTimeline() {
                   </p>
                   {/* Foto manifesto: la guerriera accanto alla scena del prima, l'angelo accanto alla guerriera che resta. */}
                   {i === 1 ? (
-                    <PhotoPh label="foto guerriera" className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full" />
+                    <PhotoPh
+                      label="foto guerriera"
+                      className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full"
+                    />
                   ) : null}
                   {i === 4 ? (
-                    <PhotoPh label="foto angelo" dark className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full" />
+                    <PhotoPh
+                      label="foto angelo"
+                      dark
+                      className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full"
+                    />
                   ) : null}
                 </div>
                 <p className={i >= 4 ? P_DARK : P_LIGHT}>{p}</p>
@@ -700,7 +832,9 @@ export function TransTimeline() {
             <p className="mt-2 font-display text-3xl leading-snug tracking-tight text-foreground sm:text-4xl">
               "Ho dato voce a tutte le mie parti. E mi sento completamente Marti."
             </p>
-            <p className={`mt-4 font-condensed text-xs uppercase tracking-[0.25em] ${GOLD}`}>Oggi Martina dice così</p>
+            <p className={`mt-4 font-condensed text-xs uppercase tracking-[0.25em] ${GOLD}`}>
+              Oggi Martina dice così
+            </p>
           </div>
           <div className="space-y-5 border-l-2 border-[#b8914a]/50 pl-6">
             <MartinaStory />
@@ -739,7 +873,10 @@ export function TransSplit() {
         </div>
         <div className="bg-card px-5 py-14 sm:px-12 sm:py-20">
           <Appear className="max-w-lg">
-            <p className={`font-display text-4xl leading-none opacity-40 sm:text-6xl ${GOLD}`} aria-hidden>
+            <p
+              className={`font-display text-4xl leading-none opacity-40 sm:text-6xl ${GOLD}`}
+              aria-hidden
+            >
               L'angelo
             </p>
             <div className={`mt-8 space-y-5 ${P_LIGHT}`}>
@@ -760,7 +897,8 @@ export function TransSplit() {
             <div className="flex flex-col justify-center rounded-3xl bg-secondary p-6 sm:p-8">
               <p className="text-sm text-ink/70">Oggi Martina dice così:</p>
               <p className="mt-3 font-display text-2xl leading-snug text-ink sm:text-3xl">
-                "Ho dato voce a tutte le mie parti. E mi sento completamente <span className="text-primary">Marti</span>."
+                "Ho dato voce a tutte le mie parti. E mi sento completamente{" "}
+                <span className="text-primary">Marti</span>."
               </p>
             </div>
           </div>
@@ -777,39 +915,54 @@ export function TransSplit() {
 
 function NetTitle({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
-    <h2 className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"} ${className}`}>
-      Torni a casa con <span className={dark ? "text-primary" : GOLD}>un gruppo di imprenditrici</span> con cui hai lavorato
-      la domenica.
+    <h2
+      className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"} ${className}`}
+    >
+      Torni a casa con{" "}
+      <span className={dark ? "text-primary" : GOLD}>un gruppo di imprenditrici</span> con cui hai
+      lavorato la domenica.
     </h2>
   );
 }
 
 const NET_BLOCKS: React.ReactNode[] = [
-  <p key="a">
-    Una partecipante di un mio percorso mi ha detto che la cosa più bella sono state le compagne che ha trovato lì.
-    <br />
-    C'è un gruppo nato a uno dei miei primi percorsi che esiste ancora oggi.
-  </p>,
+  <div key="a" className="space-y-4">
+    <p>
+      Una partecipante di un mio percorso mi ha detto che la cosa più bella sono state le compagne
+      che ha trovato lì.
+    </p>
+    <p>C'è un gruppo nato a uno dei miei primi percorsi che esiste ancora oggi.</p>
+  </div>,
   <p key="b">Per questo ad Ambiziosa le altre partecipanti le conosci lavorandoci insieme.</p>,
-  <p key="c">
-    Quando prenoti, ti chiederemo di rispondere a un quiz: ci serve per abbinarti alle professioniste giuste per te.
-    <br />
-    Così la domenica lavorerai in un gruppo di imprenditrici con professioni diverse che si completano, dove{" "}
-    <strong>ognuna porta un punto di vista che tu non hai</strong>.
-    <br />
-    Faremo il possibile perché nello stesso gruppo non ci siano tue concorrenti dirette (niente due social media manager
-    una accanto all'altra, per capirci).
-  </p>,
+  <div key="c" className="space-y-4">
+    <p>
+      Quando prenoti, ti chiederemo di rispondere a un quiz: ci serve per abbinarti alle
+      professioniste giuste per te.
+    </p>
+    <p>
+      Così la domenica lavorerai in un gruppo di imprenditrici con professioni diverse che si
+      completano, dove <strong>ognuna porta un punto di vista che tu non hai</strong>.
+    </p>
+    <p>
+      Faremo il possibile perché nello stesso gruppo non ci siano tue concorrenti dirette (niente
+      due social media manager una accanto all'altra, per capirci).
+    </p>
+  </div>,
   <Ph key="d">
-    come funziona il matching, da Carlotta: app o no, quando arriva l'abbinamento e se la regola dei non concorrenti
-    regge con gruppi da circa 20
+    come funziona il matching, da Carlotta: app o no, quando arriva l'abbinamento e se la regola dei
+    non concorrenti regge con gruppi da circa 20
   </Ph>,
-  <p key="e">Il sabato sera ci sarà lo speed date e la domenica si chiuderà con l'aperitivo insieme a me e al team.</p>,
-  <p key="f">
-    Prima ancora di partire, poi, entrerai nel <strong>gruppo WhatsApp riservato a chi ha il biglietto</strong>.
-    <br />
-    Lì ci si conosce prima dell'evento e magari ci si organizza per il viaggio e per dormire.
+  <p key="e">
+    Il sabato sera ci sarà lo speed date e la domenica si chiuderà con l'aperitivo insieme a me e al
+    team.
   </p>,
+  <div key="f" className="space-y-4">
+    <p>
+      Prima ancora di partire, poi, entrerai nel{" "}
+      <strong>gruppo WhatsApp riservato a chi ha il biglietto</strong>.
+    </p>
+    <p>Lì ci si conosce prima dell'evento e magari ci si organizza per il viaggio e per dormire.</p>
+  </div>,
   <Ph key="g">quando arriva il link del gruppo WhatsApp dopo l'acquisto</Ph>,
 ];
 
@@ -818,8 +971,16 @@ export function NetFullBleed() {
   return (
     <section className="bg-background">
       <div className="relative min-h-[34rem] overflow-hidden sm:min-h-[40rem]">
-        <img src={proof7} alt="Partecipanti di Ambiziosa 2026 insieme" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/55 to-[#282828]/10" aria-hidden />
+        <img
+          src={proof7}
+          alt="Partecipanti di Ambiziosa 2026 insieme"
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/55 to-[#282828]/10"
+          aria-hidden
+        />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-12 sm:pb-16">
           <Appear className="mx-auto max-w-6xl">
             <NetTitle dark className="max-w-3xl sm:text-6xl" />
@@ -877,7 +1038,9 @@ export function NetCircles() {
         <Appear className="mt-14">
           <NetTitle />
         </Appear>
-        <Appear className={`mx-auto mt-10 max-w-2xl space-y-5 text-left sm:text-center [&_[role=note]]:text-left ${P_LIGHT}`}>
+        <Appear
+          className={`mx-auto mt-10 max-w-2xl space-y-5 text-left sm:text-center [&_[role=note]]:text-left ${P_LIGHT}`}
+        >
           {NET_BLOCKS.map((b, i) => (
             <Fragment key={i}>{b}</Fragment>
           ))}
@@ -914,7 +1077,7 @@ export const GRUPPO_2: VariantSection[] = [
     n: 9,
     name: "Il team",
     chiara:
-      "carosello orizzontale di card verticali con foto, nome, ruolo e frecce rotonde, più l'ultima card \"in arrivo\": è il carosello degli speaker di Chiara.",
+      'carosello orizzontale di card verticali con foto, nome, ruolo e frecce rotonde, più l\'ultima card "in arrivo": è il carosello degli speaker di Chiara.',
     variants: [
       {
         key: "A",
@@ -925,7 +1088,7 @@ export const GRUPPO_2: VariantSection[] = [
       {
         key: "B",
         title: "Mosaico",
-        idea: "Sharon (che ha già la foto) in un riquadro grande con il nome sopra la foto, gli altri in riquadri più piccoli di colori diversi e \"altri formatori\" pieno d'oro: tutto visibile senza scorrere.",
+        idea: 'Sharon (che ha già la foto) in un riquadro grande con il nome sopra la foto, gli altri in riquadri più piccoli di colori diversi e "altri formatori" pieno d\'oro: tutto visibile senza scorrere.',
         render: () => <TeamBento />,
       },
     ],
@@ -934,7 +1097,7 @@ export const GRUPPO_2: VariantSection[] = [
     n: 10,
     name: "A chi serve e a chi no",
     chiara:
-      "due card affiancate con etichetta, titolo e lista numerata, quella del no in grigio: è lo schema \"Entra se / Lascia stare se\" di Chiara.",
+      'due card affiancate con etichetta, titolo e lista numerata, quella del no in grigio: è lo schema "Entra se / Lascia stare se" di Chiara.',
     variants: [
       {
         key: "A",
@@ -974,7 +1137,7 @@ export const GRUPPO_2: VariantSection[] = [
     n: 13,
     name: "La trasformazione",
     chiara:
-      "colonna stretta di testo su fondo scuro con il titolo grande e un riquadro bordato in mezzo (lì il dizionario, qui Martina): è l'impianto della \"stanza giusta\".",
+      'colonna stretta di testo su fondo scuro con il titolo grande e un riquadro bordato in mezzo (lì il dizionario, qui Martina): è l\'impianto della "stanza giusta".',
     variants: [
       {
         key: "A",

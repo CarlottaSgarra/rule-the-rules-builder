@@ -8,6 +8,7 @@ import {
   HOTEL_PHOTO,
   P_DARK,
   P_LIGHT,
+  ParaGap,
   Ph,
   PhotoPh,
   TICKET_LINKS,
@@ -26,15 +27,22 @@ import proof13 from "@/assets/social-proof-13.jpg";
 
 const VIP_ITEMS: React.ReactNode[] = [
   <>
-    <strong>Un posto nelle prime file.</strong> <Ph dark inline>se vale solo per la formazione del sabato</Ph>
+    <strong>Un posto nelle prime file.</strong>{" "}
+    <Ph dark inline>
+      se vale solo per la formazione del sabato
+    </Ph>
   </>,
   <>
     <strong>Le registrazioni</strong> degli interventi.{" "}
-    <Ph dark inline>cosa viene registrato e per quanto tempo resta disponibile</Ph>
+    <Ph dark inline>
+      cosa viene registrato e per quanto tempo resta disponibile
+    </Ph>
   </>,
   <>
     <strong>Tutti i miei corsi</strong>:{" "}
-    <Ph dark inline kind="DA FORNIRE">elenco dei corsi di Carlotta su Systeme, da Andrea</Ph>
+    <Ph dark inline kind="DA FORNIRE">
+      elenco dei corsi di Carlotta su Systeme, da Andrea
+    </Ph>
   </>,
   <>
     <strong>La call del workbook sulla tua attività</strong>, qualche giorno dopo l'evento.
@@ -45,7 +53,9 @@ const CALL_STEPS: React.ReactNode[] = [
   <>Dopo Genova compili il workbook sulla tua attività.</>,
   <>
     Qualche giorno dopo l'evento lo riprendiamo insieme in call.{" "}
-    <Ph dark inline>data, durata e se la call è di gruppo</Ph>
+    <Ph dark inline>
+      data, durata e se la call è di gruppo
+    </Ph>
   </>,
   <>Il team lo corregge, ognuno per la sua parte.</>,
   <>Torni al lavoro con il workbook della tua attività corretto.</>,
@@ -56,12 +66,18 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>Tutto quello che c'è nel VIP.</strong>
   </>,
   <>
-    <strong>Il privé</strong>, dal vivo all'evento. <Ph dark inline>cosa succede nel privé, quando e per quanto tempo</Ph>
+    <strong>Il privé</strong>, dal vivo all'evento.{" "}
+    <Ph dark inline>
+      cosa succede nel privé, quando e per quanto tempo
+    </Ph>
   </>,
   <>
-    <strong>La mastermind con tutto il mio team</strong>, circa un mese dopo l'evento: una sera di circa tre ore in cui
-    correggiamo il progetto di ognuna, uno alla volta, davanti al gruppo e sui numeri della sua attività.{" "}
-    <Ph dark inline>online o in presenza; data</Ph>
+    <strong>La mastermind con tutto il mio team</strong>, circa un mese dopo l'evento: una sera di
+    circa tre ore in cui correggiamo il progetto di ognuna, uno alla volta, davanti al gruppo e sui
+    numeri della sua attività.{" "}
+    <Ph dark inline>
+      online o in presenza; data
+    </Ph>
   </>,
 ];
 
@@ -140,16 +156,21 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
         Scegli il tuo biglietto per <span className={GOLD}>Ambiziosa 2027</span>.
       </h2>
       <p className={`mt-6 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
-        I posti sono 100 in tutto: ho voluto un evento piccolo, così il mio team riesce a correggere il lavoro di tutti i
-        gruppi e nessuna si perde in sala.
+        I posti sono 100 in tutto: ho voluto un evento piccolo, così il mio team riesce a correggere
+        il lavoro di tutti i gruppi e nessuna si perde in sala.
       </p>
       <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
           Early ticket fino al 31 dicembre 2026 · -10% per la community
         </span>
-        <div className="space-y-1 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
-          <p>Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31 dicembre.</p>
-          <p>Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.</p>
+        <div className="space-y-2 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
+          <p>
+            Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31
+            dicembre.
+          </p>
+          <p>
+            Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
+          </p>
           <p>Puoi pagare con PayPal, anche a rate con PayPal o con Klarna.</p>
         </div>
       </div>
@@ -165,7 +186,10 @@ function TicketsOutro() {
       </Ph>
       <p className="mt-8 text-center text-base leading-relaxed text-foreground/80 sm:text-lg">
         Hai un dubbio prima di scegliere?{" "}
-        <a href="#domande" className="font-medium text-foreground underline decoration-[#9a7634] decoration-2 underline-offset-4">
+        <a
+          href="#domande"
+          className="font-medium text-foreground underline decoration-[#9a7634] decoration-2 underline-offset-4"
+        >
           Leggi le domande frequenti
         </a>
       </p>
@@ -180,131 +204,170 @@ const FAQS: Faq[] = [
     q: "Quando e dove si svolge Ambiziosa 2027?",
     a: (
       <p>
-        Sabato 6 e domenica 7 febbraio 2027 a Genova, in <Ph inline>nome e indirizzo della location</Ph>.
+        Sabato 6 e domenica 7 febbraio 2027 a Genova, in{" "}
+        <Ph inline>nome e indirizzo della location</Ph>.
       </p>
     ),
   },
   {
     q: "A che ora si inizia e si finisce?",
     a: (
-      <p>
-        Il sabato dalle 9:30 alle 18, con lo speed date dalle 19:30.
-        <br />
-        La domenica dalle 9 alle 16, poi l'aperitivo con il team.
-      </p>
+      <>
+        <p>Il sabato dalle 9:30 alle 18, con lo speed date dalle 19:30.</p>
+        <p>La domenica dalle 9 alle 16, poi l'aperitivo con il team.</p>
+      </>
     ),
   },
   {
     q: "La domenica lavoro sulla mia attività?",
     a: (
-      <p>
-        Lavorerai in gruppo su un progetto preparato dal mio team, scelto tra le professioni più vicine a quelle di chi
-        partecipa, quindi pratico e simile al tuo lavoro.
-        <br />
-        Per la tua attività c'è la call del workbook del biglietto VIP, qualche giorno dopo l'evento.
-        <br />
-        Con 100 persone in sala è il modo in cui ognuno del team riesce a correggere la sua parte per tutti i gruppi.
-      </p>
+      <>
+        <p>
+          <strong>Lavorerai in gruppo su un progetto preparato dal mio team</strong>, scelto tra le
+          professioni più vicine a quelle di chi partecipa, quindi pratico e simile al tuo lavoro.
+        </p>
+        <p>
+          <strong>Per la tua attività c'è la call del workbook del biglietto VIP</strong>, qualche
+          giorno dopo l'evento.
+        </p>
+        <p>
+          Con 100 persone in sala è il modo in cui ognuno del team riesce a correggere la sua parte
+          per tutti i gruppi.
+        </p>
+      </>
     ),
   },
   {
     q: "321 € sono tanti per due giorni?",
     a: (
-      <p>
-        Facciamo due conti insieme.
-        <br />
-        Con lo Standard, che da questa pagina costa 321 € fino al 31 dicembre, hai un sabato intero di formazione con
-        me, Sharon, Vito, Matteo e Andrea: identità, contenuti, ads, fisco, offerte, funnel, team e previsionale.
-        <br />
-        Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro del tuo gruppo, più il
-        workbook, il pranzo del sabato, l'aperitivo della domenica, lo speed date e il gruppo WhatsApp con le altre
-        partecipanti.
-        <br />
-        Se ti è più comodo, puoi anche pagarlo a rate.
-        <br />
-        Io, per non aver fatto i conti prima, mi sono ritrovata con un F24 da 51 mila euro (diciamo che due giorni a
-        Genova costano un po' meno).
-      </p>
+      <>
+        <p>Facciamo due conti insieme.</p>
+        <p>
+          Con lo Standard, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
+          <strong>hai un sabato intero di formazione con me, Sharon, Vito, Matteo e Andrea</strong>:
+          identità, contenuti, ads, fisco, offerte, funnel, team e previsionale.
+        </p>
+        <p>
+          Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
+          del tuo gruppo, più il workbook, il pranzo del sabato, l'aperitivo della domenica, lo
+          speed date e il gruppo WhatsApp con le altre partecipanti.
+        </p>
+        <p>
+          Se ti è più comodo, <strong>puoi anche pagarlo a rate</strong>.
+        </p>
+        <p>
+          Io, per non aver fatto i conti prima,{" "}
+          <strong>mi sono ritrovata con un F24 da 51 mila euro</strong> (diciamo che due giorni a
+          Genova costano un po' meno).
+        </p>
+      </>
     ),
   },
   {
     q: "Posso pagare a rate?",
     a: (
-      <p>
-        Sì.
-        <br />
-        Paghi con PayPal e puoi scegliere di pagare a rate, con PayPal o con Klarna.
-      </p>
+      <>
+        <p>Sì.</p>
+        <p>
+          Paghi con PayPal e{" "}
+          <strong>puoi scegliere di pagare a rate, con PayPal o con Klarna</strong>.
+        </p>
+      </>
     ),
   },
   {
     q: "Sono agli inizi: ha senso che venga?",
     a: (
-      <p>
-        Sì, se hai la visione in grande.
-        <br />
-        Anzi, Ambiziosa ti dà già tutta la strada tracciata e ti fa evitare un sacco di errori.
-        <br />
-        Se invece non hai ancora venduto niente, per ora ti conviene partire dai primi clienti.
-      </p>
+      <>
+        <p>Sì, se hai la visione in grande.</p>
+        <p>
+          Anzi, Ambiziosa <strong>ti dà già tutta la strada tracciata</strong> e ti fa evitare un
+          sacco di errori.
+        </p>
+        <p>
+          Se invece non hai ancora venduto niente, per ora ti conviene partire dai primi clienti.
+        </p>
+      </>
     ),
   },
   {
     q: "I miei numeri sono ancora piccoli: non è un passo troppo grande?",
     a: (
-      <p>
-        È proprio quando i numeri sono piccoli che conviene sapere dove stai andando.
-        <br />
-        Io la struttura l'ho capita dopo un F24 da 51 mila euro: se le scelte le fai prima, le decidi tu.
-      </p>
+      <>
+        <p>È proprio quando i numeri sono piccoli che conviene sapere dove stai andando.</p>
+        <p>
+          Io la struttura l'ho capita dopo un F24 da 51 mila euro:{" "}
+          <strong>se le scelte le fai prima, le decidi tu</strong>.
+        </p>
+      </>
     ),
   },
   {
     q: "Ho la giornata già piena: dove li trovo due giorni?",
     a: (
-      <p>
-        Ti capisco, perché è proprio la giornata della guerriera, quella che non si ferma mai.
-        <br />
-        Sono un sabato e una domenica di febbraio, quindi puoi bloccarli in agenda già da adesso.
-        <br />
-        Però una struttura che regge è proprio quella che ti restituisce il tempo che adesso non hai.
-      </p>
+      <>
+        <p>
+          Ti capisco, perché è proprio la giornata della guerriera, quella che non si ferma mai.
+        </p>
+        <p>
+          Sono un sabato e una domenica di febbraio, quindi puoi bloccarli in agenda già da adesso.
+        </p>
+        <p>
+          Però{" "}
+          <strong>
+            una struttura che regge è proprio quella che ti restituisce il tempo che adesso non hai
+          </strong>
+          .
+        </p>
+      </>
     ),
   },
   {
     q: "Vengo da sola: mi troverò bene?",
     a: (
-      <p>
-        Sì.
-        <br />
-        Prima dell'evento entrerai nel gruppo WhatsApp di chi ha il biglietto, il sabato sera ci sarà lo speed date e
-        la domenica lavorerai in gruppo.
-        <br />
-        Insomma, ci arrivi da sola ma ti ritrovi già in compagnia di persone con il tuo stesso obiettivo.
-      </p>
+      <>
+        <p>Sì.</p>
+        <p>
+          Prima dell'evento entrerai nel gruppo WhatsApp di chi ha il biglietto, il sabato sera ci
+          sarà lo speed date e la domenica lavorerai in gruppo.
+        </p>
+        <p>
+          Insomma, <strong>ci arrivi da sola ma ti ritrovi già in compagnia</strong> di persone con
+          il tuo stesso obiettivo.
+        </p>
+      </>
     ),
   },
   {
     q: "Cosa devo portare?",
     a: (
-      <p>
-        Il computer, che è obbligatorio.
-        <br />
-        Ti servirà il sabato per prendere appunti sul workbook e la domenica per tutto il laboratorio.
-        <br />
-        Il resto te lo diamo noi.
-      </p>
+      <>
+        <p>Il computer, che è obbligatorio.</p>
+        <p>
+          Ti servirà il sabato per prendere appunti sul workbook e la domenica per tutto il
+          laboratorio.
+        </p>
+        <p>Il resto te lo diamo noi.</p>
+      </>
     ),
   },
   {
     q: "Il pranzo è incluso?",
-    a: <p>Sì, il pranzo del sabato e l'aperitivo della domenica sono inclusi in tutti i biglietti.</p>,
+    a: (
+      <p>
+        Sì, il pranzo del sabato e l'aperitivo della domenica sono inclusi in tutti i biglietti.
+      </p>
+    ),
   },
   {
     q: "Dove posso dormire?",
     a: (
       <p>
-        Ci sono degli hotel convenzionati: <Ph inline kind="DA FORNIRE">elenco degli hotel e come prenotare</Ph>.
+        Ci sono degli hotel convenzionati:{" "}
+        <Ph inline kind="DA FORNIRE">
+          elenco degli hotel e come prenotare
+        </Ph>
+        .
       </p>
     ),
   },
@@ -313,7 +376,9 @@ const FAQS: Faq[] = [
     a: (
       <>
         <p>Puoi cambiare il nome sul biglietto e mandare al tuo posto un'altra persona.</p>
-        <Ph className="mt-3">con Carlotta: cambio nome, entro quando e come si chiede; rimborso sì o no</Ph>
+        <Ph className="mt-3">
+          con Carlotta: cambio nome, entro quando e come si chiede; rimborso sì o no
+        </Ph>
       </>
     ),
   },
@@ -335,19 +400,20 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
     <div className={`space-y-5 ${dark ? P_DARK : P_LIGHT}`}>
       <p>
         L'anno scorso ho fatto la prima edizione e sul palco c'erano soprattutto ospiti esterni.
-        <br />
-        Quest'anno l'ho voluta diversa: sul palco ci siamo io, la mia azienda e il mio team, che la domenica corregge tutto
-        quello che costruisci.
       </p>
       <p>
-        È per chi ha già dei clienti e vuole un'azienda che regga, per chi preferisce decidere con altre persone accanto
-        invece che da sola alle 23 e per chi vuole far crescere il fatturato senza perdere se stessa (e divertendosi
-        ancora un po').
+        Quest'anno l'ho voluta diversa:{" "}
+        <strong>sul palco ci siamo io, la mia azienda e il mio team</strong>, che la domenica
+        corregge tutto quello che costruisci.
       </p>
       <p>
-        Porta la guerriera, che ti è servita tanto.
-        <br />
-        Questa volta però portati dietro anche l'angelo.
+        È per chi ha già dei clienti e vuole un'azienda che regga, per chi preferisce decidere con
+        altre persone accanto invece che da sola alle 23 e per chi vuole far crescere il fatturato
+        senza perdere se stessa (e divertendosi ancora un po').
+      </p>
+      <p>Porta la guerriera, che ti è servita tanto.</p>
+      <p>
+        Questa volta però <strong>portati dietro anche l'angelo</strong>.
       </p>
       <p>Ci vediamo a Genova.</p>
     </div>
@@ -358,11 +424,18 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
 function Signature({ dark = true, className = "" }: { dark?: boolean; className?: string }) {
   return (
     <div className={`inline-block -rotate-3 ${className}`}>
-      <p className={`font-display text-5xl italic leading-none sm:text-6xl ${dark ? "text-ink" : "text-foreground"}`}>
+      <p
+        className={`font-display text-5xl italic leading-none sm:text-6xl ${dark ? "text-ink" : "text-foreground"}`}
+      >
         Carlotta 🌷
       </p>
       <svg viewBox="0 0 220 24" className="mt-1 h-5 w-48 text-primary" fill="none" aria-hidden>
-        <path d="M4 16 C 50 2, 90 24, 130 12 S 200 4, 216 14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        <path
+          d="M4 16 C 50 2, 90 24, 130 12 S 200 4, 216 14"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
       </svg>
     </div>
   );
@@ -381,7 +454,13 @@ export function VipA() {
           [proof5, "Partecipanti di Ambiziosa 2026"],
           [proof13, "Partecipanti in ascolto ad Ambiziosa 2026"],
         ].map(([src, alt]) => (
-          <img key={src} src={src} alt={alt} className="h-28 w-full object-cover sm:h-56" loading="lazy" />
+          <img
+            key={src}
+            src={src}
+            alt={alt}
+            className="h-28 w-full object-cover sm:h-56"
+            loading="lazy"
+          />
         ))}
       </div>
       <div className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
@@ -390,12 +469,15 @@ export function VipA() {
             Solo per i biglietti VIP e Premium
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Con VIP e Premium il team lavora <span className="text-primary">sulla tua attività quando torni a casa</span>.
+            Con VIP e Premium il team lavora{" "}
+            <span className="text-primary">sulla tua attività quando torni a casa</span>.
           </h2>
           <p className={`mt-6 ${P_DARK}`}>
             La domenica ti alleni con il tuo gruppo su un progetto preparato dal mio team.
-            <br />
-            Il bello arriva quando torni a casa e ti metti sulla tua attività, perché è lì che ti vengono i primi dubbi.
+          </p>
+          <p className={`mt-6 ${P_DARK}`}>
+            <strong>Il bello arriva quando torni a casa e ti metti sulla tua attività</strong>,
+            perché è lì che ti vengono i primi dubbi.
           </p>
         </Appear>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -411,8 +493,12 @@ export function VipA() {
             },
           ].map((b, bi) => (
             <Appear key={bi}>
-              <div className={`h-full rounded-[2rem] p-6 sm:p-8 ${bi === 0 ? "bg-ink/[0.06]" : "border border-primary/50"}`}>
-                <h3 className="font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">{b.title}</h3>
+              <div
+                className={`h-full rounded-[2rem] p-6 sm:p-8 ${bi === 0 ? "bg-ink/[0.06]" : "border border-primary/50"}`}
+              >
+                <h3 className="font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">
+                  {b.title}
+                </h3>
                 <ul className={`mt-6 space-y-4 ${P_DARK}`}>
                   {b.items.map((it, i) => (
                     <li key={i} className="border-t border-ink/10 pt-4">
@@ -429,7 +515,10 @@ export function VipA() {
             Come funziona la call del workbook:
           </p>
           <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
-            <span className="absolute left-0 right-0 top-4 hidden h-px bg-primary/40 md:block" aria-hidden />
+            <span
+              className="absolute left-0 right-0 top-4 hidden h-px bg-primary/40 md:block"
+              aria-hidden
+            />
             {CALL_STEPS.map((t, i) => (
               <li key={i} className="relative flex gap-4 md:block">
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-condensed text-sm font-semibold text-[#282828]">
@@ -456,15 +545,18 @@ function VipB() {
       <div className="mx-auto max-w-4xl">
         <Appear>
           <div className="flex items-center gap-4">
-            <img src={proof3} alt="Momento di confronto ad Ambiziosa 2026" className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20" />
+            <img
+              src={proof3}
+              alt="Momento di confronto ad Ambiziosa 2026"
+              className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20"
+            />
             <Eyebrow>Solo per i biglietti VIP e Premium</Eyebrow>
           </div>
           <h2 className="mt-6 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
             Con VIP e Premium il lavoro continua <span className={GOLD}>anche dopo Genova</span>.
           </h2>
+          <p className={`mt-6 ${P_LIGHT}`}>Il lavoro della domenica è un inizio.</p>
           <p className={`mt-6 ${P_LIGHT}`}>
-            Il lavoro della domenica è un inizio.
-            <br />
             Il bello arriva quando lo applichi e ti vengono i primi dubbi.
           </p>
         </Appear>
@@ -487,7 +579,9 @@ function VipB() {
         <div className="mt-6 rounded-[2rem] bg-secondary p-6 text-ink sm:p-10">
           {tab === "vip" ? (
             <>
-              <h3 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">Con il biglietto VIP</h3>
+              <h3 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
+                Con il biglietto VIP
+              </h3>
               <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${P_DARK}`}>
                 {VIP_ITEMS.map((it, i) => (
                   <li key={i} className="rounded-2xl bg-ink/[0.05] p-4">
@@ -500,8 +594,13 @@ function VipB() {
               </p>
               <ol className="mt-5 space-y-3">
                 {CALL_STEPS.map((t, i) => (
-                  <li key={i} className="flex items-baseline gap-4 text-base leading-relaxed text-ink/80 sm:text-lg">
-                    <span className="font-condensed text-2xl font-semibold text-primary">{i + 1}</span>
+                  <li
+                    key={i}
+                    className="flex items-baseline gap-4 text-base leading-relaxed text-ink/80 sm:text-lg"
+                  >
+                    <span className="font-condensed text-2xl font-semibold text-primary">
+                      {i + 1}
+                    </span>
                     <span>{t}</span>
                   </li>
                 ))}
@@ -535,35 +634,48 @@ function VipB() {
 function WorkbookDoc({ dark = false }: { dark?: boolean }) {
   // Un foglio "Notion" che contiene il testo, senza mockup a parte.
   return (
-    <div className={`rounded-[2rem] shadow-2xl ${dark ? "bg-background" : "bg-white"} overflow-hidden`}>
-      <div className="h-28 sm:h-40" style={{ backgroundImage: "var(--gradient-gold)" }} aria-hidden />
+    <div
+      className={`rounded-[2rem] shadow-2xl ${dark ? "bg-background" : "bg-white"} overflow-hidden`}
+    >
+      <div
+        className="h-28 sm:h-40"
+        style={{ backgroundImage: "var(--gradient-gold)" }}
+        aria-hidden
+      />
       <div className="px-6 pb-8 sm:px-12 sm:pb-12">
-        <span className="-mt-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-md" aria-hidden>
+        <span
+          className="-mt-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-md"
+          aria-hidden
+        >
           📓
         </span>
         <Eyebrow className="mt-6">Per tutti i biglietti</Eyebrow>
         <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-          Il workbook con cui <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>.
+          Il workbook con cui{" "}
+          <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>.
         </h2>
         <div className={`mt-8 space-y-4 ${P_LIGHT}`}>
           {[
             <>Che tu scelga lo Standard, il VIP o il Premium, il workbook ce l'hai.</>,
             <>
               L'abbiamo costruito io e il mio team su Notion.
-              <br />
+              <ParaGap />
               Il sabato ci scriverai gli appunti di ogni intervento, dall'identità al previsionale.
-              <br />
-              La domenica lo riempirai con il tuo gruppo per il progetto del laboratorio e il mio team lo correggerà, una
-              parte alla volta.
+              <ParaGap />
+              La domenica lo riempirai con il tuo gruppo per il progetto del laboratorio e il mio
+              team lo correggerà, una parte alla volta.
             </>,
             <>
               Quando chiuderai il computer, alle 16,{" "}
-              <strong>avrai in mano il workbook con i tuoi appunti e le correzioni del team</strong>, da riprendere a casa
-              sulla tua attività.
+              <strong>avrai in mano il workbook con i tuoi appunti e le correzioni del team</strong>
+              , da riprendere a casa sulla tua attività.
             </>,
           ].map((t, i) => (
             <div key={i} className="flex gap-3">
-              <span className="mt-1.5 h-4 w-4 shrink-0 rounded border-2 border-[#9a7634]" aria-hidden />
+              <span
+                className="mt-1.5 h-4 w-4 shrink-0 rounded border-2 border-[#9a7634]"
+                aria-hidden
+              />
               <p>{t}</p>
             </div>
           ))}
@@ -602,8 +714,9 @@ function WorkbookB() {
       when: "Alle 16",
       text: (
         <>
-          Quando chiuderai il computer, alle 16, <strong>avrai in mano il workbook compilato</strong>, scritto da te e
-          discusso con il tuo gruppo.
+          Quando chiuderai il computer, alle 16,{" "}
+          <strong>avrai in mano il workbook compilato</strong>, scritto da te e discusso con il tuo
+          gruppo.
         </>
       ),
     },
@@ -615,25 +728,31 @@ function WorkbookB() {
           <div>
             <Eyebrow>Per tutti i biglietti</Eyebrow>
             <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-              Il workbook con cui <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>.
+              Il workbook con cui{" "}
+              <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>.
             </h2>
           </div>
           <div className={`space-y-4 ${P_LIGHT}`}>
             <p>Che tu scelga lo Standard, il VIP o il Premium, il workbook ce l'hai.</p>
+            <p>L'abbiamo costruito io e il mio team su Notion.</p>
             <p>
-              L'abbiamo costruito io e il mio team su Notion.
-              <br />
-              Per quasi tutti i temi del sabato c'è un esercizio che farai la domenica, al computer, nel laboratorio
-              pratico in gruppo.
+              Per quasi tutti i temi del sabato c'è un esercizio che farai la domenica, al computer,
+              nel laboratorio pratico in gruppo.
             </p>
           </div>
         </Appear>
-        <Ph className="mt-8 max-w-xl">domenica su propria azienda o su progetti definiti prima, da Carlotta</Ph>
+        <Ph className="mt-8 max-w-xl">
+          domenica su propria azienda o su progetti definiti prima, da Carlotta
+        </Ph>
         <ol className="mt-14 grid gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
             <Appear key={s.when}>
-              <li className={`h-full rounded-[2rem] p-6 sm:p-8 ${i === 2 ? "bg-secondary text-ink" : "bg-card"}`}>
-                <p className={`font-condensed text-4xl font-semibold uppercase tracking-wide ${i === 2 ? "text-primary" : GOLD}`}>
+              <li
+                className={`h-full rounded-[2rem] p-6 sm:p-8 ${i === 2 ? "bg-secondary text-ink" : "bg-card"}`}
+              >
+                <p
+                  className={`font-condensed text-4xl font-semibold uppercase tracking-wide ${i === 2 ? "text-primary" : GOLD}`}
+                >
                   {s.when}
                 </p>
                 <p className={`mt-4 ${i === 2 ? P_DARK : P_LIGHT}`}>{s.text}</p>
@@ -643,7 +762,10 @@ function WorkbookB() {
         </ol>
         <div
           className="mt-6 flex min-h-48 items-center justify-center rounded-[2rem] p-6"
-          style={{ backgroundImage: "repeating-linear-gradient(135deg, rgb(40 40 40 / 0.05) 0 12px, transparent 12px 24px)" }}
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(135deg, rgb(40 40 40 / 0.05) 0 12px, transparent 12px 24px)",
+          }}
         >
           <Ph kind="DA FORNIRE" className="max-w-sm">
             mockup del workbook su Notion
@@ -665,7 +787,14 @@ function Check({ on, dark = false }: { on: boolean; dark?: boolean }) {
       className={`inline-flex h-7 w-7 items-center justify-center rounded-full ${dark ? "bg-primary text-[#282828]" : "bg-[#282828] text-primary"}`}
       aria-label="incluso"
     >
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        aria-hidden
+      >
         <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
@@ -686,7 +815,10 @@ export function TicketsA() {
             <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr]">
               <div className="p-8" />
               {TICKETS.map((t, i) => (
-                <div key={t.name} className={`flex flex-col items-start p-6 lg:p-8 ${i === 2 ? "bg-secondary text-ink" : i === 1 ? "bg-primary/15" : ""}`}>
+                <div
+                  key={t.name}
+                  className={`flex flex-col items-start p-6 lg:p-8 ${i === 2 ? "bg-secondary text-ink" : i === 1 ? "bg-primary/15" : ""}`}
+                >
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-3xl leading-none lg:text-4xl">{t.name}</h3>
                     {t.badge ? (
@@ -697,9 +829,13 @@ export function TicketsA() {
                   </div>
                   <p className="mt-4 flex items-baseline gap-2">
                     <s className="font-condensed text-base opacity-60">{t.full}</s>
-                    <span className="font-condensed text-4xl font-semibold lg:text-5xl">{t.price}</span>
+                    <span className="font-condensed text-4xl font-semibold lg:text-5xl">
+                      {t.price}
+                    </span>
                   </p>
-                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] opacity-60">IVA inclusa</p>
+                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] opacity-60">
+                    IVA inclusa
+                  </p>
                   <GoldButton href={t.href} className="mt-5 w-full !px-3 !text-xs">
                     {t.cta}
                   </GoldButton>
@@ -707,7 +843,9 @@ export function TicketsA() {
               ))}
               {COMPARE_ROWS.map((r) => (
                 <div key={r.label} className="contents">
-                  <div className="border-t border-border px-8 py-4 text-[15px] leading-relaxed text-foreground/85">{r.label}</div>
+                  <div className="border-t border-border px-8 py-4 text-[15px] leading-relaxed text-foreground/85">
+                    {r.label}
+                  </div>
                   {[0, 1, 2].map((c) => (
                     <div
                       key={c}
@@ -724,7 +862,10 @@ export function TicketsA() {
           <div className="md:hidden">
             <div className="space-y-3">
               {TICKETS.map((t, i) => (
-                <div key={t.name} className={`rounded-3xl p-5 ${i === 2 ? "bg-secondary text-ink" : i === 1 ? "bg-primary/20" : "bg-background"}`}>
+                <div
+                  key={t.name}
+                  className={`rounded-3xl p-5 ${i === 2 ? "bg-secondary text-ink" : i === 1 ? "bg-primary/20" : "bg-background"}`}
+                >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-3xl leading-none">{t.name}</h3>
                     <p className="flex items-baseline gap-2">
@@ -751,7 +892,10 @@ export function TicketsA() {
                 <span className="text-center">Pre</span>
               </div>
               {COMPARE_ROWS.map((r) => (
-                <div key={r.label} className="grid grid-cols-[1fr_repeat(3,2rem)] items-center gap-x-2 border-t border-border py-3">
+                <div
+                  key={r.label}
+                  className="grid grid-cols-[1fr_repeat(3,2rem)] items-center gap-x-2 border-t border-border py-3"
+                >
                   <span className="text-sm leading-snug text-foreground/85">{r.label}</span>
                   {[0, 1, 2].map((c) => (
                     <span key={c} className="flex justify-center">
@@ -787,8 +931,12 @@ function TicketsB() {
                 }}
               >
                 <div>
-                  <p className="font-condensed text-xs uppercase tracking-[0.2em] opacity-70">{t.n}</p>
-                  <h3 className="mt-2 font-display text-4xl leading-none tracking-tight sm:text-5xl">{t.name}</h3>
+                  <p className="font-condensed text-xs uppercase tracking-[0.2em] opacity-70">
+                    {t.n}
+                  </p>
+                  <h3 className="mt-2 font-display text-4xl leading-none tracking-tight sm:text-5xl">
+                    {t.name}
+                  </h3>
                   {t.badge ? (
                     <span className="mt-3 inline-block rounded-full bg-primary px-3 py-1 font-condensed text-[11px] font-semibold uppercase tracking-[0.16em] text-[#282828]">
                       {t.badge}
@@ -797,8 +945,14 @@ function TicketsB() {
                 </div>
                 <ul className="space-y-2">
                   {t.features.map((f) => (
-                    <li key={f} className="flex gap-3 text-[15px] leading-relaxed opacity-90 sm:text-base">
-                      <span className={`mt-2 h-1.5 w-1.5 shrink-0 rotate-45 ${i === 1 ? "bg-[#282828]" : i === 2 ? "bg-primary" : "bg-[#9a7634]"}`} aria-hidden />
+                    <li
+                      key={f}
+                      className="flex gap-3 text-[15px] leading-relaxed opacity-90 sm:text-base"
+                    >
+                      <span
+                        className={`mt-2 h-1.5 w-1.5 shrink-0 rotate-45 ${i === 1 ? "bg-[#282828]" : i === 2 ? "bg-primary" : "bg-[#9a7634]"}`}
+                        aria-hidden
+                      />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -806,9 +960,13 @@ function TicketsB() {
                 <div className="flex flex-col gap-3 md:items-end md:text-right">
                   <p className="flex flex-wrap items-baseline gap-x-2 md:justify-end">
                     <s className="font-condensed text-lg opacity-60">{t.full}</s>
-                    <span className="font-condensed text-5xl font-semibold leading-none">{t.price}</span>
+                    <span className="font-condensed text-5xl font-semibold leading-none">
+                      {t.price}
+                    </span>
                   </p>
-                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] opacity-60">IVA inclusa</p>
+                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] opacity-60">
+                    IVA inclusa
+                  </p>
                   {i === 1 ? (
                     <div className="rounded-full bg-secondary p-1">
                       <GoldButton href={t.href} className="w-full !px-4">
@@ -835,9 +993,16 @@ function TicketsB() {
 
 function Sky() {
   return HOTEL_PHOTO ? (
-    <img src={HOTEL_PHOTO} alt="La location di Ambiziosa 2027 a Genova" className="absolute inset-0 h-full w-full object-cover" />
+    <img
+      src={HOTEL_PHOTO}
+      alt="La location di Ambiziosa 2027 a Genova"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
   ) : (
-    <div className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]" aria-hidden />
+    <div
+      className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]"
+      aria-hidden
+    />
   );
 }
 
@@ -845,8 +1010,11 @@ function LocationTitle() {
   return (
     <Appear className="max-w-2xl">
       <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
-        Ci vediamo a <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">Genova</span>, il 6
-        e 7 febbraio 2027.
+        Ci vediamo a{" "}
+        <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
+          Genova
+        </span>
+        , il 6 e 7 febbraio 2027.
       </h2>
       <p className="mt-5 text-base leading-loose text-[#282828] sm:text-lg">
         <Ph inline>nome della location</Ph> · <Ph inline>indirizzo completo</Ph>
@@ -870,28 +1038,41 @@ export function LocationA() {
             {/* Francobollo */}
             <div className="absolute right-5 top-5 flex h-20 w-16 flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#9a7634] bg-[#c9a45c]/15 text-center sm:right-8 sm:top-8 sm:h-24 sm:w-20">
               <span className="font-display text-sm leading-tight text-[#282828]">Genova</span>
-              <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.12em] text-[#9a7634]">6 · 7 feb</span>
+              <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.12em] text-[#9a7634]">
+                6 · 7 feb
+              </span>
             </div>
             <div className="grid gap-8 md:grid-cols-2 md:gap-0">
               <div className="pr-20 md:border-r md:border-[#282828]/15 md:pr-10">
-                <p className="font-display text-2xl leading-snug text-[#282828] sm:text-3xl">Ambiziosa 2027</p>
-                <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">{WHATSAPP_LINE}</p>
+                <p className="font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
+                  Ambiziosa 2027
+                </p>
+                <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                  {WHATSAPP_LINE}
+                </p>
               </div>
               <div className="md:pl-10 md:pt-24">
                 {[
                   <>Sabato 6 e domenica 7 febbraio 2027</>,
                   <>
-                    <span className="font-semibold">Sabato</span> · Formazione dalle 9:30 alle 18, speed date dalle 19:30
+                    <span className="font-semibold">Sabato</span> · Formazione dalle 9:30 alle 18,
+                    speed date dalle 19:30
                   </>,
                   <>
-                    <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16, poi aperitivo con il team
+                    <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16,
+                    poi aperitivo con il team
                   </>,
                   <>
                     <span className="font-semibold">Dormire</span> · Hotel convenzionati:{" "}
-                    <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
+                    <Ph inline kind="DA FORNIRE">
+                      elenco degli hotel convenzionati e come prenotare, da Andrea
+                    </Ph>
                   </>,
                 ].map((line, i) => (
-                  <p key={i} className="border-b border-[#282828]/25 py-3 text-[15px] leading-relaxed text-[#282828] sm:text-base">
+                  <p
+                    key={i}
+                    className="border-b border-[#282828]/25 py-3 text-[15px] leading-relaxed text-[#282828] sm:text-base"
+                  >
                     {line}
                   </p>
                 ))}
@@ -944,8 +1125,12 @@ function LocationB() {
                         className="absolute -left-[1.95rem] top-1 h-3.5 w-3.5 rounded-full bg-[#282828] ring-4 ring-[#b9daf3] md:-top-[2.05rem] md:left-0"
                         aria-hidden
                       />
-                      <p className="font-condensed text-4xl font-semibold leading-none text-[#282828]">{s.time}</p>
-                      <p className="mt-2 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">{s.what}</p>
+                      <p className="font-condensed text-4xl font-semibold leading-none text-[#282828]">
+                        {s.time}
+                      </p>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                        {s.what}
+                      </p>
                     </li>
                   ))}
                 </ol>
@@ -958,7 +1143,9 @@ function LocationB() {
             <p className="font-display text-xl">Dormire</p>
             <p className="mt-2">
               Hotel convenzionati:{" "}
-              <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
+              <Ph inline kind="DA FORNIRE">
+                elenco degli hotel convenzionati e come prenotare, da Andrea
+              </Ph>
             </p>
           </div>
           <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
@@ -998,8 +1185,12 @@ export function FaqA() {
                   const f = FAQS[i]!;
                   return (
                     <div key={f.q} className="py-5">
-                      <h3 className="font-display text-lg leading-snug text-foreground sm:text-xl">{f.q}</h3>
-                      <div className="mt-2 text-[15px] leading-relaxed text-foreground/75">{f.a}</div>
+                      <h3 className="font-display text-lg leading-snug text-foreground sm:text-xl">
+                        {f.q}
+                      </h3>
+                      <div className="mt-2 space-y-3 text-[15px] leading-relaxed text-foreground/75">
+                        {f.a}
+                      </div>
                     </div>
                   );
                 })}
@@ -1032,10 +1223,14 @@ function FaqB() {
                   type="button"
                   onClick={() => setActive(i)}
                   className={`flex w-64 gap-3 rounded-2xl px-4 py-3 text-left text-sm leading-snug transition-colors md:w-full md:text-base ${
-                    i === active ? "bg-primary text-[#282828]" : "bg-ink/[0.05] text-ink/80 hover:bg-ink/10"
+                    i === active
+                      ? "bg-primary text-[#282828]"
+                      : "bg-ink/[0.05] text-ink/80 hover:bg-ink/10"
                   }`}
                 >
-                  <span className="font-condensed font-semibold">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-condensed font-semibold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <span>{x.q}</span>
                 </button>
               </li>
@@ -1046,7 +1241,7 @@ function FaqB() {
               Domanda {String(active + 1).padStart(2, "0")}
             </p>
             <h3 className="mt-3 font-display text-2xl leading-snug sm:text-3xl">{f.q}</h3>
-            <div className={`mt-5 ${P_LIGHT}`}>{f.a}</div>
+            <div className={`mt-5 space-y-4 ${P_LIGHT}`}>{f.a}</div>
           </div>
         </div>
       </div>
@@ -1061,8 +1256,15 @@ function ClosingA() {
   return (
     <section className="grid bg-secondary md:grid-cols-[0.9fr_1.1fr]">
       <div className="relative h-80 md:h-auto">
-        <img src={carlottaPointing} alt="Carlotta durante Ambiziosa" className="absolute inset-0 h-full w-full object-cover object-[50%_25%]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#282828] to-transparent md:bg-gradient-to-l" aria-hidden />
+        <img
+          src={carlottaPointing}
+          alt="Carlotta durante Ambiziosa"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#282828] to-transparent md:bg-gradient-to-l"
+          aria-hidden
+        />
       </div>
       <Appear className="px-5 py-16 sm:px-10 sm:py-24 md:px-14 lg:px-20">
         <h2 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
@@ -1135,7 +1337,8 @@ export const GRUPPO_3: VariantSection[] = [
   {
     n: 17,
     name: "Workbook",
-    chiara: "mockup del manuale a sinistra e testo con bottone a destra, come il bonus del manuale di 150 pagine.",
+    chiara:
+      "mockup del manuale a sinistra e testo con bottone a destra, come il bonus del manuale di 150 pagine.",
     variants: [
       {
         key: "A",
@@ -1154,7 +1357,8 @@ export const GRUPPO_3: VariantSection[] = [
   {
     n: 18,
     name: "Biglietti",
-    chiara: "tre card uguali a forma di biglietto con tacche e perforazione e quella centrale a colore pieno, come Standard, Round Table e Mastermind.",
+    chiara:
+      "tre card uguali a forma di biglietto con tacche e perforazione e quella centrale a colore pieno, come Standard, Round Table e Mastermind.",
     variants: [
       {
         key: "A",
@@ -1173,7 +1377,8 @@ export const GRUPPO_3: VariantSection[] = [
   {
     n: 19,
     name: "Dove ci vediamo",
-    chiara: "card con tabella etichetta e valore in stile scheda tecnica (date, sabato, domenica, dormire), come la card scura di Chiara.",
+    chiara:
+      "card con tabella etichetta e valore in stile scheda tecnica (date, sabato, domenica, dormire), come la card scura di Chiara.",
     variants: [
       {
         key: "A",
@@ -1211,7 +1416,8 @@ export const GRUPPO_3: VariantSection[] = [
   {
     n: 22,
     name: "Chiusura",
-    chiara: "lettera centrata su fondo scuro con righe brevi e firma sotto, come la chiusura \"Sei Unconventional?\".",
+    chiara:
+      'lettera centrata su fondo scuro con righe brevi e firma sotto, come la chiusura "Sei Unconventional?".',
     variants: [
       {
         key: "A",

@@ -30,7 +30,9 @@ const EARLY = "Early ticket fino al 31 dicembre · -10% per la community";
 
 function HeroTitle({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
-    <h1 className={`font-display tracking-tight ${dark ? "text-ink" : "text-foreground"} ${className}`}>
+    <h1
+      className={`font-display tracking-tight ${dark ? "text-ink" : "text-foreground"} ${className}`}
+    >
       Costruisci la struttura per trasformare la tua attività da freelance in{" "}
       <span className={dark ? "text-primary" : GOLD}>un'azienda che ti sostiene</span>.
     </h1>
@@ -68,7 +70,8 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Se cerchi un evento in cui applaudire e tornare a casa con un quaderno pieno di appunti, <span className={GOLD}>Ambiziosa non fa per te</span> :)
+      Se cerchi un evento in cui applaudire e tornare a casa con un quaderno pieno di appunti,{" "}
+      <span className={GOLD}>Ambiziosa non fa per te</span> :)
     </h2>
   );
 }
@@ -79,31 +82,37 @@ function FilterBody() {
     <>
       <p>Così ci capiamo subito.</p>
       <p>
-        Mi sono rotta le palle degli eventi in cui si applaude tanto, si scrivono appunti e poi, quando torni a casa,
-        hai ancora più dubbi di prima.
+        Mi sono rotta le palle degli eventi in cui si applaude tanto, si scrivono appunti e poi,
+        quando torni a casa, <strong>hai ancora più dubbi di prima</strong>.
       </p>
       <p>
-        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui <strong>si lavora</strong>.
-        <br />
-        Il sabato ti mostreremo come si costruisce un'azienda e gli appunti li prenderai anche qui, però sul workbook,
-        perché la domenica ti serviranno subito.
-        <br />
-        Ci metteremo all'opera al computer in un laboratorio pratico in gruppo e il mio team correggerà tutto quello che
-        costruisci.
+        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui <strong>si lavora</strong>
+        .
       </p>
       <p>
-        Niente regia, niente sigle, niente "entra lo speaker" con le luci che si abbassano.
-        <br />
-        Un proiettore, le slide e tanto lavoro (tipo università, ma con l'aperitivo alla fine).
+        Il sabato ti mostreremo come si costruisce un'azienda e gli appunti li prenderai anche qui,
+        però sul workbook, perché la domenica ti serviranno subito.
       </p>
       <p>
-        <strong>È pensato per chi ha già dei clienti</strong>, anche pochi, anche non tutti i mesi, che tu sia
-        consulente, coach, estetista, insegnante di yoga o architetta.
-        <br />
-        Se hai la visione in grande va bene anche se sei agli inizi, perché vedrai già tutta la strada e ti risparmierai
-        un sacco di errori.
-        <br />
-        Se invece parti da zero, cioè non hai ancora venduto niente, per ora non è il momento giusto.
+        Ci metteremo all'opera al computer in un laboratorio pratico in gruppo e{" "}
+        <strong>il mio team correggerà tutto quello che costruisci</strong>.
+      </p>
+      <p>Niente regia, niente sigle, niente "entra lo speaker" con le luci che si abbassano.</p>
+      <p>
+        <strong>Un proiettore, le slide e tanto lavoro</strong> (tipo università, ma con l'aperitivo
+        alla fine).
+      </p>
+      <p>
+        <strong>È pensato per chi ha già dei clienti</strong>, anche pochi, anche non tutti i mesi,
+        che tu sia consulente, coach, estetista, insegnante di yoga o architetta.
+      </p>
+      <p>
+        Se hai la visione in grande va bene anche se sei agli inizi, perché{" "}
+        <strong>vedrai già tutta la strada</strong> e ti risparmierai un sacco di errori.
+      </p>
+      <p>
+        Se invece parti da zero, cioè non hai ancora venduto niente, per ora non è il momento
+        giusto.
       </p>
     </>
   );
@@ -111,14 +120,14 @@ function FilterBody() {
 
 const GUERRIERA = (
   <>
-    <strong>La guerriera</strong>, che trova clienti, vende, risponde ai messaggi dal letto e regge tutto sulle sue
-    spalle.
+    <strong>La guerriera</strong>, che trova clienti, vende, risponde ai messaggi dal letto e regge
+    tutto sulle sue spalle.
   </>
 );
 const ANGELO = (
   <>
-    E <strong>l'angelo</strong>, che vorrebbe vivere bene, avere del tempo per sé e restare se stessa mentre il lavoro
-    cresce.
+    E <strong>l'angelo</strong>, che vorrebbe vivere bene, avere del tempo per sé e restare se
+    stessa mentre il lavoro cresce.
   </>
 );
 
@@ -129,20 +138,18 @@ function AfterIntro() {
   return (
     <>
       <p>Pensa a come cresce un'attività come la tua, un gradino alla volta.</p>
+      <p>Sul primo gradino ci sono i contenuti, i ganci, gli script e le prime offerte.</p>
+      <p>È la parte che ti porta i clienti ed è quella di cui parlano tutti.</p>
       <p>
-        Sul primo gradino ci sono i contenuti, i ganci, gli script e le prime offerte.
-        <br />
-        È la parte che ti porta i clienti ed è quella di cui parlano tutti.
+        Subito sopra c'è una riga tratteggiata, quella in cui{" "}
+        <strong>si fermano quasi tutte</strong>.
       </p>
       <p>
-        Subito sopra c'è una riga tratteggiata, quella in cui <strong>si fermano quasi tutte</strong>.
+        Oltre quella riga ci sono i funnel di vendita, cioè il percorso che porta una persona dal
+        tuo profilo all'acquisto, poi le ads, il previsionale, il fisco, il team e, in cima, la
+        visione della tua azienda.
       </p>
-      <p>
-        Oltre quella riga ci sono i funnel di vendita, cioè il percorso che porta una persona dal tuo profilo
-        all'acquisto, poi le ads, il previsionale, il fisco, il team e, in cima, la visione della tua azienda.
-        <br />
-        Di quella parte, però, si parla pochissimo.
-      </p>
+      <p>Di quella parte, però, si parla pochissimo.</p>
     </>
   );
 }
@@ -152,8 +159,10 @@ function AfterStoryStart() {
     <>
       <p>Io l'ho scoperto nel modo peggiore.</p>
       <p>
-        Ero uscita dal forfettario senza nessun tipo di previsionale e da due anni lavoravo in regime ordinario.
-        <br />
+        Ero uscita dal forfettario senza nessun tipo di previsionale e da due anni lavoravo in
+        regime ordinario.
+      </p>
+      <p>
         Era giugno quando ho aperto l'email e ho trovato <strong>un F24 da 51 mila euro</strong>.
       </p>
     </>
@@ -162,37 +171,38 @@ function AfterStoryStart() {
 
 function AfterStoryDad() {
   return (
-    <p>
-      Avevo appena comprato casa e di lì a un mese avrei dovuto aprire la mia società.
-      <br />
-      Ho chiamato mio padre e gli ho detto: "Pa', perfetto, io posso mollare tutto."
-      <br />
-      Poi gli ho spiegato perché: "Sto lavorando da due anni per lo Stato, perché ho il 62% di tasse."
-    </p>
+    <>
+      <p>Avevo appena comprato casa e di lì a un mese avrei dovuto aprire la mia società.</p>
+      <p>Ho chiamato mio padre e gli ho detto: "Pa', perfetto, io posso mollare tutto."</p>
+      <p>
+        Poi gli ho spiegato perché: "Sto lavorando da due anni per lo Stato, perché{" "}
+        <strong>ho il 62% di tasse</strong>."
+      </p>
+    </>
   );
 }
 
 function AfterStoryEnd() {
   return (
     <>
+      <p>Il lavoro c'era, quindi.</p>
       <p>
-        Il lavoro c'era, quindi.
-        <br />
-        <strong>Mi mancava la struttura</strong> che mi dicesse quanto avrei pagato, quando e cosa mi sarebbe rimasto in
-        tasca.
+        <strong>Mi mancava la struttura</strong> che mi dicesse quanto avrei pagato, quando e cosa
+        mi sarebbe rimasto in tasca.
       </p>
       <p>
-        Ecco perché, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, non è colpa tua.
-        <br />
-        Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.
-        <br />
-        Ti manca la struttura e la struttura si impara.
+        Ecco perché, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, non è
+        colpa tua.
+      </p>
+      <p>Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.</p>
+      <p>Ti manca la struttura e la struttura si impara.</p>
+      <p>
+        <strong>Ad Ambiziosa 2027 ti porto la mia azienda</strong>: gli errori, le notti insonni e
+        le persone che la fanno funzionare ogni giorno.
       </p>
       <p>
-        <strong>Ad Ambiziosa 2027 ti porto la mia azienda</strong>: gli errori, le notti insonni e le persone che la
-        fanno funzionare ogni giorno.
-        <br />
-        Poi la domenica passiamo alla pratica, con il mio team che corregge ogni pezzo del lavoro del tuo gruppo.
+        Poi la domenica passiamo alla pratica, con il mio team che corregge ogni pezzo del lavoro
+        del tuo gruppo.
       </p>
     </>
   );
@@ -214,17 +224,17 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
     title: "Chi sei e come ti fai trovare",
     body: (
       <>
+        <p>Si parte da te e da come ti racconti.</p>
         <p>
-          Si parte da te e da come ti racconti.
-          <br />
-          Ti racconterò com'è stato passare da freelance ad azienda senza perdere me stessa, un passaggio che per me è
-          stato molto difficile.
-          <br />
-          Poi Sharon ti mostrerà dal vivo come si costruisce una strategia di contenuti tua per crescere in organico,
-          cioè senza pagare la pubblicità, con un metodo che potrai rifare da sola ogni volta che ti servirà.
-          <br />
-          Subito dopo Vito ti spiegherà come far arrivare persone nuove con le ads.
+          Ti racconterò com'è stato passare da freelance ad azienda senza perdere me stessa, un
+          passaggio che per me è stato molto difficile.
         </p>
+        <p>
+          Poi Sharon ti mostrerà dal vivo come si costruisce una strategia di contenuti tua per
+          crescere in organico, cioè senza pagare la pubblicità, con un metodo che potrai rifare da
+          sola ogni volta che ti servirà.
+        </p>
+        <p>Subito dopo Vito ti spiegherà come far arrivare persone nuove con le ads.</p>
         <p>
           <strong>Un'azienda regge solo se la costruisci sulla persona che sei.</strong>
         </p>
@@ -234,54 +244,67 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
   {
     title: "Il fisco, prima che arrivi l'F24",
     body: (
-      <p>
-        Prima di pranzo sale sul palco il commercialista Matteo Pesce.
-        <br />
-        Ti spiegherà quando conviene passare da freelance a società, cosa cambia e quanto si paga di tasse (so che è un
-        argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
-        <br />
-        <strong>Saprai cosa cambia con le tasse se passi a società</strong>, prima che te lo dica un F24.
-      </p>
+      <>
+        <p>Prima di pranzo sale sul palco il commercialista Matteo Pesce.</p>
+        <p>
+          Ti spiegherà quando conviene passare da freelance a società, cosa cambia e quanto si paga
+          di tasse (so che è un argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
+        </p>
+        <p>
+          <strong>Saprai cosa cambia con le tasse se passi a società</strong>, prima che te lo dica
+          un F24.
+        </p>
+      </>
     ),
     close: "I conti, da adesso, li fai prima di vendere.",
   },
   {
     title: "Cosa vendi e come lo vendi",
     body: (
-      <p>
-        Trovi clienti ogni mese, ma sei sicura di trovarli anche fra due mesi?
-        <br />
-        Nel pomeriggio ti farò vedere cosa cambia fra vendere da freelance e vendere da azienda.
-        <br />
-        Da freelance basta un'offerta, una call e via.
-        <br />
-        Da azienda servono più offerte che girano insieme: una più accessibile che porta da te persone nuove, una
-        intermedia e una più importante.
-        <br />
-        Poi Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo all'acquisto e come
-        organizzi l'apertura delle vendite di una tua offerta.
-        <br />
-        Infine Vito tornerà sul palco per collegare le ads a quel percorso.
-        <br />
-        <strong>
-          Uscirai con le idee chiare su come impostare le tue offerte e da dove far arrivare i clienti dei prossimi
-          mesi
-        </strong>
-        , invece di sperarci.
-      </p>
+      <>
+        <p>Trovi clienti ogni mese, ma sei sicura di trovarli anche fra due mesi?</p>
+        <p>
+          Nel pomeriggio ti farò vedere cosa cambia fra vendere da freelance e vendere da azienda.
+        </p>
+        <p>Da freelance basta un'offerta, una call e via.</p>
+        <p>
+          Da azienda servono più offerte che girano insieme: una più accessibile che porta da te
+          persone nuove, una intermedia e una più importante.
+        </p>
+        <p>
+          Poi Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo
+          all'acquisto e come organizzi l'apertura delle vendite di una tua offerta.
+        </p>
+        <p>Infine Vito tornerà sul palco per collegare le ads a quel percorso.</p>
+        <p>
+          <strong>
+            Uscirai con le idee chiare su come impostare le tue offerte e da dove far arrivare i
+            clienti dei prossimi mesi
+          </strong>
+          , invece di sperarci.
+        </p>
+      </>
     ),
     close: "Da qui in poi non si va più a fortuna.",
   },
   {
     title: "Il team e il previsionale",
     body: (
-      <p>
-        Per chiudere il sabato ti farò vedere come si costruisce un team: a chi passare una parte del lavoro, quanto
-        chiedere e come tenerlo organizzato (e di errori, credimi, ne ho fatti parecchi).
-        <br />
-        Poi faremo il previsionale:{" "}
-        <strong>come si decide che fatturato fare nel 2027, con quali offerte e dove portare la tua azienda</strong>.
-      </p>
+      <>
+        <p>
+          Per chiudere il sabato ti farò vedere come si costruisce un team: a chi passare una parte
+          del lavoro, quanto chiedere e come tenerlo organizzato (e di errori, credimi, ne ho fatti
+          parecchi).
+        </p>
+        <p>
+          Poi faremo il previsionale:{" "}
+          <strong>
+            come si decide che fatturato fare nel 2027, con quali offerte e dove portare la tua
+            azienda
+          </strong>
+          .
+        </p>
+      </>
     ),
     close: "È qui che la guerriera smette di fare tutto da sola.",
   },
@@ -289,9 +312,13 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
 
 function BuildTitle({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   return (
-    <h2 className={`font-display leading-tight tracking-tight ${dark ? "text-ink" : "text-foreground"} ${className}`}>
+    <h2
+      className={`font-display leading-tight tracking-tight ${dark ? "text-ink" : "text-foreground"} ${className}`}
+    >
       Dalla persona all'azienda:{" "}
-      <span className={dark ? "text-primary" : GOLD}>ecco cosa costruiamo insieme in due giorni.</span>
+      <span className={dark ? "text-primary" : GOLD}>
+        ecco cosa costruiamo insieme in due giorni.
+      </span>
     </h2>
   );
 }
@@ -299,8 +326,12 @@ function BuildTitle({ className = "", dark = false }: { className?: string; dark
 // Finta fine dell'hero sopra le varianti del video, per vedere il passaggio tra le due sezioni.
 function HeroTail({ dark = true }: { dark?: boolean }) {
   return (
-    <div className={`px-5 py-4 ${dark ? "bg-secondary text-ink/50" : "bg-background text-foreground/45"}`}>
-      <p className="mx-auto max-w-6xl font-condensed text-[10px] uppercase tracking-[0.25em]">fine dell'hero</p>
+    <div
+      className={`px-5 py-4 ${dark ? "bg-secondary text-ink/50" : "bg-background text-foreground/45"}`}
+    >
+      <p className="mx-auto max-w-6xl font-condensed text-[10px] uppercase tracking-[0.25em]">
+        fine dell'hero
+      </p>
     </div>
   );
 }
@@ -327,7 +358,9 @@ function HeaderA() {
             >
               Hai una domanda?
             </a>
-            <GoldButton className="!px-4 !py-2.5 !text-[11px] sm:!px-8 sm:!text-sm">Prenota il tuo biglietto</GoldButton>
+            <GoldButton className="!px-4 !py-2.5 !text-[11px] sm:!px-8 sm:!text-sm">
+              Prenota il tuo biglietto
+            </GoldButton>
           </div>
         </div>
         <div className="overflow-hidden bg-secondary py-1.5">
@@ -353,13 +386,17 @@ function HeaderB() {
   return (
     <div className="bg-card">
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
-        <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-foreground/55">In cima alla pagina</p>
+        <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-foreground/55">
+          In cima alla pagina
+        </p>
       </div>
       <div className="flex items-center justify-between px-4 pb-6 sm:px-6">
         <p className="font-display text-xl text-foreground sm:text-2xl">
           Ambiziosa <span className={GOLD}>2027</span>
         </p>
-        <p className="font-condensed text-[11px] uppercase tracking-[0.18em] text-foreground/70">6·7 feb · Genova</p>
+        <p className="font-condensed text-[11px] uppercase tracking-[0.18em] text-foreground/70">
+          6·7 feb · Genova
+        </p>
       </div>
       <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
         <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-foreground/55">
@@ -380,7 +417,9 @@ function HeaderB() {
               Early ticket fino al 31 dicembre
               <span className="block text-primary">-10% per la community</span>
             </p>
-            <GoldButton className="!px-4 !py-3 !text-[11px] sm:!px-6 sm:!text-xs">Prenota</GoldButton>
+            <GoldButton className="!px-4 !py-3 !text-[11px] sm:!px-6 sm:!text-xs">
+              Prenota
+            </GoldButton>
           </div>
         </div>
       </div>
@@ -408,15 +447,23 @@ function HeroA() {
             className="absolute -bottom-8 right-4 flex h-28 w-28 flex-col items-center justify-center rounded-full text-center text-[#282828] shadow-xl sm:-bottom-10 sm:right-10 sm:h-40 sm:w-40"
             style={{ backgroundImage: "var(--gradient-gold)" }}
           >
-            <span className="font-condensed text-3xl font-semibold leading-none sm:text-5xl">6·7</span>
-            <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-xs">Febbraio 2027</span>
-            <span className="font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-xs">Genova</span>
+            <span className="font-condensed text-3xl font-semibold leading-none sm:text-5xl">
+              6·7
+            </span>
+            <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-xs">
+              Febbraio 2027
+            </span>
+            <span className="font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-xs">
+              Genova
+            </span>
           </div>
         </Appear>
         <div className="mt-16 grid gap-8 md:grid-cols-[1.3fr_1fr] md:gap-16">
           <Appear>
             <p className="text-lg leading-relaxed text-foreground/85 sm:text-xl">{HERO_SUB_1}</p>
-            <p className="mt-4 text-base leading-relaxed text-foreground/70 sm:text-lg">{HERO_SUB_2}</p>
+            <p className="mt-4 text-base leading-relaxed text-foreground/70 sm:text-lg">
+              {HERO_SUB_2}
+            </p>
           </Appear>
           <Appear className="md:pt-2">
             <BookCta align="left" />
@@ -442,17 +489,27 @@ function HeroB() {
           <Appear>
             <div className="flex items-stretch gap-4">
               <div className="rounded-2xl bg-secondary px-4 py-3 text-center text-ink">
-                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-primary">Feb 2027</p>
+                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-primary">
+                  Feb 2027
+                </p>
                 <p className="font-condensed text-4xl font-semibold leading-none">06</p>
-                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-ink/70">sabato</p>
+                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-ink/70">
+                  sabato
+                </p>
               </div>
               <div className="rounded-2xl bg-secondary px-4 py-3 text-center text-ink">
-                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-primary">Feb 2027</p>
+                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-primary">
+                  Feb 2027
+                </p>
                 <p className="font-condensed text-4xl font-semibold leading-none">07</p>
-                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-ink/70">domenica</p>
+                <p className="font-condensed text-[10px] uppercase tracking-[0.2em] text-ink/70">
+                  domenica
+                </p>
               </div>
               <div className="flex flex-col justify-center">
-                <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60">Dove</p>
+                <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60">
+                  Dove
+                </p>
                 <p className="font-display text-2xl text-foreground">Genova</p>
               </div>
             </div>
@@ -576,7 +633,9 @@ export function FilterA() {
         <Appear>
           <FilterTitle className="max-w-4xl text-3xl sm:text-6xl" />
         </Appear>
-        <Appear className={`mt-10 gap-12 space-y-5 md:columns-2 [&>p]:break-inside-avoid ${P_LIGHT}`}>
+        <Appear
+          className={`mt-10 gap-12 space-y-5 md:columns-2 [&>p]:break-inside-avoid ${P_LIGHT}`}
+        >
           <FilterBody />
         </Appear>
       </div>
@@ -601,7 +660,11 @@ export function FilterA() {
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {/* Le due foto manifesto di Greta La Rosa accanto a guerriera e angelo. */}
             <div className="grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-3xl bg-secondary p-5 sm:grid-cols-[9rem_1fr] sm:p-7">
-              <PhotoPh label="foto guerriera" dark className="aspect-[3/4] w-full rounded-2xl !p-1.5" />
+              <PhotoPh
+                label="foto guerriera"
+                dark
+                className="aspect-[3/4] w-full rounded-2xl !p-1.5"
+              />
               <p className="text-base leading-relaxed text-ink/80 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-primary">
                 {GUERRIERA}
               </p>
@@ -613,8 +676,12 @@ export function FilterA() {
               </p>
             </div>
           </div>
-          <p className="mt-8 text-center text-lg text-foreground">Ora, scommetto che oggi in te lavora SOLO la guerriera.</p>
-          <p className="mt-2 text-center italic text-foreground/70">Ne riparliamo più giù, promesso.</p>
+          <p className="mt-8 text-center text-lg text-foreground">
+            Ora, scommetto che oggi in te lavora SOLO la guerriera.
+          </p>
+          <p className="mt-2 text-center italic text-foreground/70">
+            Ne riparliamo più giù, promesso.
+          </p>
         </Appear>
       </div>
     </section>
@@ -661,7 +728,9 @@ function FilterB() {
           </div>
         </div>
         <div className="px-5 pt-10 text-center">
-          <p className="text-lg text-foreground">Ora, scommetto che oggi in te lavora SOLO la guerriera.</p>
+          <p className="text-lg text-foreground">
+            Ora, scommetto che oggi in te lavora SOLO la guerriera.
+          </p>
           <p className="mt-2 italic text-foreground/70">Ne riparliamo più giù, promesso.</p>
         </div>
       </Appear>
@@ -706,7 +775,10 @@ function StepsRising() {
               className={`rounded-xl px-3 py-2.5 font-condensed text-[11px] font-semibold uppercase tracking-[0.12em] ${
                 i === 0 ? "bg-secondary text-ink" : "text-[#282828]"
               }`}
-              style={{ marginLeft: `${i * 6}%`, backgroundImage: i === 0 ? undefined : "var(--gradient-gold)" }}
+              style={{
+                marginLeft: `${i * 6}%`,
+                backgroundImage: i === 0 ? undefined : "var(--gradient-gold)",
+              }}
             >
               {label}
             </div>
@@ -743,7 +815,7 @@ export function AfterA() {
             <AfterStoryStart />
           </Appear>
           <Appear>
-            <blockquote className="border-l-4 border-primary pl-5 font-display text-xl leading-snug text-foreground sm:text-2xl">
+            <blockquote className="space-y-4 border-l-4 border-primary pl-5 font-display text-xl leading-snug text-foreground sm:text-2xl">
               <AfterStoryDad />
             </blockquote>
           </Appear>
@@ -772,14 +844,19 @@ function AfterB() {
             </Appear>
             {/* Termometro verticale: si legge dal basso */}
             <Appear>
-              <ol className="relative mt-10 flex flex-col-reverse gap-4 border-l-2 border-primary/60 pl-6" aria-label="La scala da freelance ad azienda">
+              <ol
+                className="relative mt-10 flex flex-col-reverse gap-4 border-l-2 border-primary/60 pl-6"
+                aria-label="La scala da freelance ad azienda"
+              >
                 {STAIRS_UP.map((label, i) => (
                   <li key={label} className="relative">
                     <span
                       className={`absolute -left-[33px] top-1 h-4 w-4 rounded-full ${i === 0 ? "bg-ink" : "bg-primary"}`}
                       aria-hidden
                     />
-                    <span className={`font-condensed text-sm uppercase tracking-[0.15em] ${i === 0 ? "text-ink/70" : "text-primary"}`}>
+                    <span
+                      className={`font-condensed text-sm uppercase tracking-[0.15em] ${i === 0 ? "text-ink/70" : "text-primary"}`}
+                    >
                       {label}
                     </span>
                     {i === 1 ? (
@@ -811,7 +888,11 @@ function AfterB() {
 
 function StageClose({ text, dark = false }: { text: string; dark?: boolean }) {
   return (
-    <p className={`mt-6 font-display text-xl leading-snug sm:text-2xl ${dark ? "text-primary" : GOLD}`}>{text}</p>
+    <p
+      className={`mt-6 font-display text-xl leading-snug sm:text-2xl ${dark ? "text-primary" : GOLD}`}
+    >
+      {text}
+    </p>
   );
 }
 
@@ -843,7 +924,10 @@ function BuildA() {
         </Appear>
         <div className="mt-6 grid gap-x-12 md:mt-14 md:grid-cols-2 md:gap-y-14">
           {STAGES.map((s, i) => (
-            <Appear key={s.title} className="relative border-l-2 border-primary/50 pb-10 pl-8 md:border-l-0 md:pb-0 md:pl-0">
+            <Appear
+              key={s.title}
+              className="relative border-l-2 border-primary/50 pb-10 pl-8 md:border-l-0 md:pb-0 md:pl-0"
+            >
               <span
                 className="absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-full font-condensed text-sm font-semibold text-[#282828] md:hidden"
                 style={{ backgroundImage: "var(--gradient-gold)" }}
@@ -852,7 +936,9 @@ function BuildA() {
                 {i + 1}
               </span>
               <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
-                <span className="mr-2 font-condensed text-lg text-[var(--gold-text)] max-md:hidden">0{i + 1}</span>
+                <span className="mr-2 font-condensed text-lg text-[var(--gold-text)] max-md:hidden">
+                  0{i + 1}
+                </span>
                 {s.title}
               </h3>
               <div className={`mt-4 space-y-4 ${P_LIGHT}`}>{s.body}</div>
@@ -888,11 +974,15 @@ export function BuildB() {
                 0{i + 1}
               </p>
               <div>
-                <h3 className={`font-display text-2xl leading-tight tracking-tight sm:text-4xl ${dark ? "text-ink" : "text-foreground"}`}>
+                <h3
+                  className={`font-display text-2xl leading-tight tracking-tight sm:text-4xl ${dark ? "text-ink" : "text-foreground"}`}
+                >
                   <span className="sr-only">{i + 1}. </span>
                   {s.title}
                 </h3>
-                <div className={`mt-5 max-w-3xl space-y-4 ${dark ? P_DARK : P_LIGHT}`}>{s.body}</div>
+                <div className={`mt-5 max-w-3xl space-y-4 ${dark ? P_DARK : P_LIGHT}`}>
+                  {s.body}
+                </div>
                 {s.close ? <StageClose text={s.close} dark={dark} /> : null}
               </div>
             </Appear>
@@ -915,13 +1005,13 @@ export const GRUPPO_1: VariantSection[] = [
       {
         key: "A",
         title: "Barra piena con data e nastro",
-        idea: "Barra a tutta larghezza chiara con filo oro, data e luogo sotto il logo, early ticket in un nastro scuro fisso; la domanda diventa un link nella barra (da telefono un tondo \"?\" a sinistra), niente pillola.",
+        idea: 'Barra a tutta larghezza chiara con filo oro, data e luogo sotto il logo, early ticket in un nastro scuro fisso; la domanda diventa un link nella barra (da telefono un tondo "?" a sinistra), niente pillola.',
         render: () => <HeaderA />,
       },
       {
         key: "B",
         title: "Barra che scende in basso",
-        idea: "In cima solo logo e data; dopo l'hero la barra si sposta in basso come una dock scura con \"?\", early ticket e bottone, comoda col pollice da telefono e lontana dal suo header.",
+        idea: 'In cima solo logo e data; dopo l\'hero la barra si sposta in basso come una dock scura con "?", early ticket e bottone, comoda col pollice da telefono e lontana dal suo header.',
         render: () => <HeaderB />,
       },
     ],
@@ -935,7 +1025,7 @@ export const GRUPPO_1: VariantSection[] = [
       {
         key: "A",
         title: "Titolo editoriale su crema",
-        idea: "Sfondo chiaro, titolo enorme a tutta larghezza, foto panoramica sotto con un timbro oro rotondo \"6·7 febbraio · Genova\"; niente velo scuro e niente testo sulla foto.",
+        idea: 'Sfondo chiaro, titolo enorme a tutta larghezza, foto panoramica sotto con un timbro oro rotondo "6·7 febbraio · Genova"; niente velo scuro e niente testo sulla foto.',
         render: () => <HeroA />,
       },
       {
@@ -976,7 +1066,7 @@ export const GRUPPO_1: VariantSection[] = [
     n: 4,
     name: "Filtro d'apertura",
     chiara:
-      "titolo \"se cerchi… non fa per te :)\" a sinistra e collage di foto a 2 colonne sfalsate a destra su fondo crema: identico al suo blocco 3.",
+      'titolo "se cerchi… non fa per te :)" a sinistra e collage di foto a 2 colonne sfalsate a destra su fondo crema: identico al suo blocco 3.',
     variants: [
       {
         key: "A",
