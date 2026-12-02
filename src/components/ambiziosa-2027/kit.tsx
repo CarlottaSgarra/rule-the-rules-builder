@@ -295,12 +295,34 @@ export function LogoGradini({ dark = false, year = true, className = "" }: { dar
         <path fill={`url(#${id})`} d="M0 100 V72 H30 V44 H60 V16 H100 V100 Z" />
       </svg>
       <span className="h-[0.8em] w-px shrink-0 opacity-50" style={{ background: stops[2] }} aria-hidden />
-      <span
-        className="font-display uppercase tracking-[-0.01em]"
-        style={{ backgroundImage: text, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
-      >
-        Ambiziosa
-        {year && <span className="ml-[0.25em]">2027</span>}
+      <span className="relative inline-block">
+        {/* 2027 grande quanto la scritta, dietro, appena più scuro (o più chiaro) dello sfondo. */}
+        {year && (
+          <svg
+            viewBox="0 0 1000 300"
+            className="pointer-events-none absolute inset-x-0 top-1/2 block h-auto w-full -translate-y-1/2 overflow-visible"
+            aria-hidden
+          >
+            <text
+              x="0"
+              y="282"
+              textLength="1000"
+              lengthAdjust="spacingAndGlyphs"
+              fontSize="390"
+              fill={dark ? "#2f2c28" : "#e4dfd6"}
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              2027
+            </text>
+          </svg>
+        )}
+        <span
+          className="relative font-display uppercase tracking-[-0.01em]"
+          style={{ backgroundImage: text, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
+        >
+          Ambiziosa
+        </span>
+        {year && <span className="sr-only"> 2027</span>}
       </span>
     </span>
   );

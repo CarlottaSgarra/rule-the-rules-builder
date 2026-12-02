@@ -101,7 +101,7 @@ function Header() {
       {/* Barra a tutta larghezza con filo oro: logo con data e luogo, domanda e bottone; sotto il nastro early ticket. */}
       <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-primary bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a href="#top" className="min-w-0">
+          <a href="#top" className="min-w-0 pt-2">
             <span className="block whitespace-nowrap text-[15px] leading-none sm:text-2xl">
               <LogoGradini />
             </span>
