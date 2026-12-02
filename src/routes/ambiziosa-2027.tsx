@@ -20,7 +20,7 @@ import {
   NetFullBleed,
   TeamCast,
   TransTimeline,
-  VideoFeatured,
+  VideoPolaroid,
 } from "@/components/ambiziosa-2027/varianti/gruppo-2";
 import {
   ClosingB,
@@ -548,7 +548,7 @@ function Ambiziosa2027() {
         <HostTimeline />
         <TeamCast />
         <ForWhoChecklist />
-        <VideoFeatured />
+        <VideoPolaroid />
         <Reviews />
         <TransTimeline />
         <NetFullBleed />

@@ -624,7 +624,7 @@ export function VideoFeatured() {
 }
 
 // B: rullino di fotografie istantanee appese, ognuna un po' storta, su fondo carta.
-function VideoPolaroid() {
+export function VideoPolaroid() {
   const tilts = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2"];
   return (
     <section className="overflow-hidden bg-card py-20 sm:py-28">
