@@ -45,6 +45,8 @@ export const Route = createFileRoute("/ambiziosa-2027")({
         content:
           "Due giorni dal vivo a Genova per costruire la struttura che trasforma la tua attività da freelance in un'azienda che ti sostiene. 100 posti.",
       },
+      // Pagina ancora con i segnaposto: online solo per chi ha il link. Togliere prima del lancio.
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: Ambiziosa2027,
