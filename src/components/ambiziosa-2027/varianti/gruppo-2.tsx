@@ -440,7 +440,7 @@ function CheckRow({ text, delay, yes }: { text: string; delay: number; yes: bool
         </svg>
       </span>
       <span
-        className={`text-base leading-relaxed sm:text-xl ${yes ? "text-foreground" : "text-foreground/60"}`}
+        className={`text-[15px] leading-relaxed sm:text-[18px] ${yes ? "text-foreground" : "text-foreground/60"}`}
       >
         {text}
       </span>

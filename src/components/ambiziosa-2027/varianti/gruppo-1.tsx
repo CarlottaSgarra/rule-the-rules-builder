@@ -460,8 +460,8 @@ function HeroA() {
         </Appear>
         <div className="mt-16 grid gap-8 md:grid-cols-[1.3fr_1fr] md:gap-16">
           <Appear>
-            <p className="text-lg leading-relaxed text-foreground/85 sm:text-xl">{HERO_SUB_1}</p>
-            <p className="mt-4 text-base leading-relaxed text-foreground/70 sm:text-lg">
+            <p className="text-[16px] leading-relaxed text-foreground/85 sm:text-[19px]">{HERO_SUB_1}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-foreground/70 sm:text-[17px]">
               {HERO_SUB_2}
             </p>
           </Appear>
@@ -515,7 +515,7 @@ function HeroB() {
             </div>
             <Eyebrow className="mt-8">Da freelance ad azienda</Eyebrow>
             <HeroTitle className="mt-4 text-[2.1rem] leading-[1.1] sm:text-5xl" />
-            <p className="mt-6 text-lg leading-relaxed text-foreground/85">{HERO_SUB_1}</p>
+            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-foreground/85">{HERO_SUB_1}</p>
             <p className="mt-4 text-base leading-relaxed text-foreground/70">{HERO_SUB_2}</p>
           </Appear>
           <Appear className="mt-8">
@@ -540,7 +540,7 @@ function HeroC() {
                 <span>Genova</span>
               </div>
               <HeroTitle dark className="mt-8 text-[2.1rem] leading-[1.1] sm:text-6xl" />
-              <p className="mt-6 text-lg leading-relaxed text-ink/90">{HERO_SUB_1}</p>
+              <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">{HERO_SUB_1}</p>
               <p className="mt-4 text-base leading-relaxed text-ink/70">{HERO_SUB_2}</p>
             </Appear>
             <Appear className="mt-8">
@@ -580,7 +580,7 @@ function VideoA() {
               <h2 className="font-display max-md:mt-2 text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
                 Prima di tutto, <span className={GOLD}>guarda questo video</span>.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-foreground/80 sm:text-lg">
+              <p className="mt-4 text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
                 Ti racconto cosa faremo a Genova e perché ho deciso di farlo così.
               </p>
             </Appear>
@@ -676,10 +676,10 @@ export function FilterA() {
               </p>
             </div>
           </div>
-          <p className="mt-8 text-center text-lg text-foreground">
+          <p className="mt-8 text-center text-[16px] sm:text-[18px] text-foreground">
             Ora, scommetto che oggi in te lavora SOLO la guerriera.
           </p>
-          <p className="mt-2 text-center italic text-foreground/70">
+          <p className="mt-4 text-center italic text-foreground/70">
             Ne riparliamo più giù, promesso.
           </p>
         </Appear>
@@ -728,7 +728,7 @@ function FilterB() {
           </div>
         </div>
         <div className="px-5 pt-10 text-center">
-          <p className="text-lg text-foreground">
+          <p className="text-[16px] sm:text-[18px] text-foreground">
             Ora, scommetto che oggi in te lavora SOLO la guerriera.
           </p>
           <p className="mt-2 italic text-foreground/70">Ne riparliamo più giù, promesso.</p>

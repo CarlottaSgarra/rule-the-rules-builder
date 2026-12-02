@@ -163,7 +163,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
           Early ticket fino al 31 dicembre 2026 · -10% per la community
         </span>
-        <div className="space-y-2 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
+        <div className="space-y-3 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
           <p>
             Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31
             dicembre.
@@ -184,7 +184,7 @@ function TicketsOutro() {
       <Ph kind="DA FORNIRE" className="mx-auto max-w-2xl">
         link di pagamento dei tre biglietti (ora i bottoni puntano a un link segnaposto)
       </Ph>
-      <p className="mt-8 text-center text-base leading-relaxed text-foreground/80 sm:text-lg">
+      <p className="mt-8 text-center text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
         Hai un dubbio prima di scegliere?{" "}
         <a
           href="#domande"
@@ -596,7 +596,7 @@ function VipB() {
                 {CALL_STEPS.map((t, i) => (
                   <li
                     key={i}
-                    className="flex items-baseline gap-4 text-base leading-relaxed text-ink/80 sm:text-lg"
+                    className="flex items-baseline gap-4 text-[15px] leading-relaxed text-ink/80 sm:text-[17px]"
                   >
                     <span className="font-condensed text-2xl font-semibold text-primary">
                       {i + 1}
@@ -1350,7 +1350,7 @@ function LocationTitle() {
         </span>
         , il 6 e 7 febbraio 2027.
       </h2>
-      <p className="mt-5 text-base leading-loose text-[#282828] sm:text-lg">
+      <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
         <Ph inline>nome della location</Ph> · <Ph inline>indirizzo completo</Ph>
       </p>
     </Appear>

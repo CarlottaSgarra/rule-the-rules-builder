@@ -255,9 +255,9 @@ export function PlayCircle({ small = false }: { small?: boolean }) {
 }
 
 export const P_LIGHT =
-  "text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-semibold [&_strong]:text-foreground";
+  "text-[15px] leading-relaxed text-foreground/80 sm:text-[17px] [&_strong]:font-semibold [&_strong]:text-foreground";
 export const P_DARK =
-  "text-base leading-relaxed text-ink/75 sm:text-lg [&_strong]:font-semibold [&_strong]:text-ink";
+  "text-[15px] leading-relaxed text-ink/75 sm:text-[17px] [&_strong]:font-semibold [&_strong]:text-ink";
 
 /* ---------------------------------------------------------------- Pagina delle varianti */
 

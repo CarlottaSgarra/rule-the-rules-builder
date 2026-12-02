@@ -179,7 +179,7 @@ function VideoIntro() {
             <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
               Prima di tutto, <span className={GOLD}>guarda questo video</span>.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-foreground/80 sm:text-lg">
+            <p className="mt-4 text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
               Ti racconto cosa faremo a Genova e perché ho deciso di farlo così.
             </p>
           </Appear>
@@ -220,7 +220,7 @@ function Hero() {
               Costruisci la struttura per trasformare la tua attività da freelance in{" "}
               <span className="text-primary">un'azienda che ti sostiene</span>.
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-ink/90">
+            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
               Due giorni in cui mettere a terra la struttura per fare il grande passo e{" "}
               <strong>
                 trasformare la tua attività attuale in un'azienda stabile e che fattura
@@ -345,7 +345,7 @@ function TwoDays() {
           </Appear>
         </div>
         <Appear className="mt-6">
-          <p className="rounded-3xl bg-secondary px-6 py-5 text-center text-base leading-relaxed text-ink/85 sm:text-lg [&_strong]:font-semibold [&_strong]:text-primary">
+          <p className="rounded-3xl bg-secondary px-6 py-5 text-center text-[15px] leading-relaxed text-ink/85 sm:text-[17px] [&_strong]:font-semibold [&_strong]:text-primary">
             <strong>Il computer è obbligatorio</strong>: chi si sente ambiziosa viene con il
             computer e il telefono lo lascia in borsa :)
           </p>
@@ -433,7 +433,7 @@ function SpeedDate() {
                 >
                   {i + 1}
                 </span>
-                <p className="mt-4 text-base leading-relaxed text-foreground sm:text-lg">{s}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-foreground sm:text-[17px]">{s}</p>
               </li>
             </Appear>
           ))}
