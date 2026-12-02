@@ -989,6 +989,340 @@ function TicketsB() {
   );
 }
 
+function TicketsC() {
+  // Un pass alla volta in primo piano (come Unscripted e Bali Mastermind): scegli il biglietto in alto e la card mostra tutto quello che include.
+  const [sel, setSel] = useState(1);
+  const t = TICKETS[sel]!;
+  const rows = COMPARE_ROWS.filter((r) => r.from <= sel);
+  return (
+    <section className="bg-secondary px-5 py-24 text-ink sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <Appear>
+          <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight sm:text-5xl">
+            Scegli il tuo biglietto per <span className="text-primary">Ambiziosa 2027</span>.
+          </h2>
+          <p className={`mx-auto mt-6 max-w-2xl text-center ${P_DARK}`}>
+            I posti sono 100 in tutto: ho voluto un evento piccolo, così il mio team riesce a
+            correggere il lavoro di tutti i gruppi e nessuna si perde in sala.
+          </p>
+        </Appear>
+        <Appear className="mx-auto mt-12 max-w-xl">
+          <div className="grid grid-cols-3 gap-1 rounded-full bg-ink/10 p-1" role="tablist">
+            {TICKETS.map((x, i) => (
+              <button
+                key={x.name}
+                type="button"
+                role="tab"
+                aria-selected={i === sel}
+                onClick={() => setSel(i)}
+                className={`rounded-full px-3 py-3 font-condensed text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
+                  i === sel ? "text-[#282828]" : "text-ink/70 hover:text-ink"
+                }`}
+                style={i === sel ? { backgroundImage: "var(--gradient-gold)" } : undefined}
+              >
+                {x.name}
+              </button>
+            ))}
+          </div>
+          <article className="mt-6 overflow-hidden rounded-[2rem] border border-ink/10 bg-[#1f1f1f] shadow-2xl">
+            <div
+              className="flex items-center justify-between gap-3 px-7 py-5 text-[#282828]"
+              style={{ backgroundImage: "var(--gradient-gold)" }}
+            >
+              <h3 className="font-condensed text-xl font-semibold uppercase tracking-[0.14em] sm:text-2xl">
+                {t.name}
+              </h3>
+              {t.badge ? (
+                <span className="rounded-full bg-[#282828] px-3 py-1 font-condensed text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+                  {t.badge}
+                </span>
+              ) : null}
+            </div>
+            <div className="p-7 sm:p-9">
+              <ul className="space-y-4">
+                {rows.map((r) => (
+                  <li
+                    key={r.label}
+                    className="flex gap-3 text-[15px] leading-relaxed text-ink/90 sm:text-base"
+                  >
+                    <span className="shrink-0">
+                      <Check on dark />
+                    </span>
+                    <span>{r.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 rounded-3xl bg-ink/[0.06] px-6 py-7 text-center">
+                <s className="font-condensed text-lg text-ink/50">{t.full}</s>
+                <p className="font-display text-6xl leading-none tracking-tight text-ink">
+                  {t.price}
+                </p>
+                <p className="mt-3 font-condensed text-[11px] uppercase tracking-[0.16em] text-ink/60 sm:text-xs">
+                  IVA inclusa · Early ticket fino al 31 dicembre 2026
+                </p>
+              </div>
+              <p className="mt-6 text-center text-sm text-ink/70">
+                <span className="font-semibold text-primary">
+                  {t.badge ?? "100 posti in tutto"}
+                </span>
+              </p>
+              <GoldButton href={t.href} className="mt-4 w-full">
+                {t.cta}
+              </GoldButton>
+            </div>
+          </article>
+          <div className="mt-8 space-y-2 text-center text-xs italic leading-relaxed text-ink/65 sm:text-sm">
+            <p>
+              Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31
+              dicembre.
+            </p>
+            <p>
+              Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
+            </p>
+            <p>Puoi pagare con PayPal, anche a rate con PayPal o con Klarna.</p>
+          </div>
+        </Appear>
+      </div>
+    </section>
+  );
+}
+
+function TicketsD() {
+  // Biglietti con la testata colorata e il bordo smerlato (come Marketers Village): prezzo grande al centro, poi le voci.
+  const heads = ["bg-[#e9e1d3] text-[#282828]", "text-[#282828]", "bg-secondary text-ink"];
+  const tilt = ["md:-rotate-2", "md:-translate-y-4", "md:rotate-2"];
+  return (
+    <section className="bg-card px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <TicketsIntro />
+        <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
+          {TICKETS.map((t, i) => (
+            <Appear key={t.name}>
+              <article
+                className={`flex h-full flex-col overflow-hidden rounded-3xl bg-background shadow-xl ${tilt[i]}`}
+              >
+                <div
+                  className={`relative px-6 pb-7 pt-6 ${heads[i]}`}
+                  style={i === 1 ? { backgroundImage: "var(--gradient-gold)" } : undefined}
+                >
+                  <p className="font-condensed text-[11px] uppercase tracking-[0.18em] opacity-70">
+                    {t.n} · Sabato 6 e domenica 7 febbraio 2027 · Genova
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-4xl leading-none">{t.name}</h3>
+                    {t.badge ? (
+                      <span className="rounded-full bg-primary px-2.5 py-0.5 font-condensed text-[10px] font-semibold uppercase tracking-[0.14em] text-[#282828]">
+                        {t.badge}
+                      </span>
+                    ) : null}
+                  </div>
+                  {/* Bordo smerlato della testata */}
+                  <span
+                    className="absolute inset-x-0 -bottom-[7px] h-3.5"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 7px 0, transparent 6.5px, var(--background) 7px)",
+                      backgroundSize: "14px 14px",
+                    }}
+                    aria-hidden
+                  />
+                </div>
+                <div className="px-6 pt-8 text-center">
+                  <p className="font-display text-6xl leading-none tracking-tight text-foreground">
+                    {t.price}
+                  </p>
+                  <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary/15 px-3 py-1 font-condensed text-[11px] uppercase tracking-[0.14em] text-foreground/75">
+                    <s>{t.full}</s> · IVA inclusa
+                  </p>
+                </div>
+                <div
+                  className="relative mx-6 my-7 border-t-2 border-dashed border-border"
+                  aria-hidden
+                >
+                  <span className="absolute -left-9 -top-3 h-6 w-6 rounded-full bg-card" />
+                  <span className="absolute -right-9 -top-3 h-6 w-6 rounded-full bg-card" />
+                </div>
+                <ul className="flex-1 space-y-3 px-6">
+                  {t.features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex gap-3 text-[15px] leading-relaxed text-foreground/85"
+                    >
+                      <span className={`mt-0.5 font-semibold ${GOLD}`}>✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="p-6 pt-8">
+                  <GoldButton href={t.href} className="w-full !px-4">
+                    {t.cta}
+                  </GoldButton>
+                </div>
+              </article>
+            </Appear>
+          ))}
+        </div>
+        <TicketsOutro />
+      </div>
+    </section>
+  );
+}
+
+function TicketsE() {
+  // Ogni biglietto con la lista completa: le voci che non include restano barrate (come Instabrunch), così vedi cosa ti perdi.
+  return (
+    <section className="bg-background px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <TicketsIntro />
+        <div className="mt-14 grid gap-6 md:grid-cols-3 md:items-start lg:gap-8">
+          {TICKETS.map((t, i) => (
+            <Appear key={t.name}>
+              <article
+                className={`relative rounded-3xl bg-card p-6 sm:p-7 ${i === 2 ? "border-2 border-[#b8914a] shadow-2xl" : "border border-border shadow-md"}`}
+              >
+                {t.badge ? (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#282828] px-4 py-1.5 font-condensed text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+                    {t.badge}
+                  </span>
+                ) : null}
+                <div className="text-center">
+                  <p className={`font-condensed text-xs uppercase tracking-[0.2em] ${GOLD}`}>
+                    Ambiziosa 2027
+                  </p>
+                  <h3 className="mt-1 font-display text-4xl leading-none text-foreground">
+                    {t.name}
+                  </h3>
+                  <p className="mt-4 flex items-baseline justify-center gap-2">
+                    <span className="font-condensed text-4xl font-semibold text-foreground">
+                      {t.price}
+                    </span>
+                    <s className="font-condensed text-lg text-foreground/45">{t.full}</s>
+                  </p>
+                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] text-foreground/55">
+                    IVA inclusa
+                  </p>
+                </div>
+                <ul className="mt-6 divide-y divide-border border-t border-border">
+                  {COMPARE_ROWS.map((r) => {
+                    const on = r.from <= i;
+                    return (
+                      <li
+                        key={r.label}
+                        className={`flex gap-3 py-2.5 text-sm leading-snug ${on ? "text-foreground/90" : "text-foreground/35 line-through"}`}
+                      >
+                        <span
+                          className={`mt-px shrink-0 font-semibold ${on ? GOLD : "text-foreground/35"}`}
+                          aria-label={on ? "incluso" : "non incluso"}
+                        >
+                          {on ? "✓" : "✕"}
+                        </span>
+                        <span>{r.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <GoldButton href={t.href} className="mt-6 w-full !px-4">
+                  {t.cta}
+                </GoldButton>
+              </article>
+            </Appear>
+          ))}
+        </div>
+        <TicketsOutro />
+      </div>
+    </section>
+  );
+}
+
+function TicketsF() {
+  // I lotti di prezzo in fila (come Connect): l'early ticket è acceso, gennaio e febbraio spenti, e per ogni biglietto i due prezzi a confronto.
+  const phases = [
+    { when: "Fino al 31 dicembre 2026", what: "Early ticket · -10% per la community", on: true },
+    { when: "Da gennaio", what: "Torna il prezzo pieno", on: false },
+    { when: "Verso febbraio", what: "Più ci avviciniamo, più il prezzo sale", on: false },
+  ];
+  return (
+    <section className="bg-card px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <TicketsIntro />
+        <Appear className="mt-14">
+          <ol className="grid gap-3 md:grid-cols-3">
+            {phases.map((p, i) => (
+              <li
+                key={p.when}
+                className={`relative rounded-2xl px-5 py-4 ${p.on ? "bg-secondary text-ink shadow-lg" : "border border-dashed border-foreground/25 text-foreground/50"}`}
+              >
+                <p className="font-condensed text-[11px] uppercase tracking-[0.18em] opacity-75">
+                  Lotto {i + 1}
+                </p>
+                <p className="mt-1 font-display text-xl leading-snug">{p.when}</p>
+                <p className={`mt-1 text-sm ${p.on ? "text-primary" : ""}`}>{p.what}</p>
+                {p.on ? (
+                  <span className="absolute right-4 top-4 rounded-full bg-primary px-2.5 py-0.5 font-condensed text-[10px] font-semibold uppercase tracking-[0.14em] text-[#282828]">
+                    Adesso
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </Appear>
+        <div className="mt-8 space-y-4">
+          {TICKETS.map((t, i) => (
+            <Appear key={t.name}>
+              <article
+                className={`grid gap-6 rounded-3xl p-6 sm:p-8 md:grid-cols-[1.5fr_0.7fr_0.7fr_13rem] md:items-center ${i === 2 ? "bg-secondary text-ink" : "bg-background text-foreground shadow-md"}`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-3xl leading-none sm:text-4xl">{t.name}</h3>
+                    {t.badge ? (
+                      <span className="rounded-full bg-primary px-2.5 py-0.5 font-condensed text-[10px] font-semibold uppercase tracking-[0.14em] text-[#282828]">
+                        {t.badge}
+                      </span>
+                    ) : null}
+                  </div>
+                  <ul className="mt-4 space-y-1.5 text-sm leading-snug opacity-85">
+                    {t.features.map((f) => (
+                      <li key={f} className="flex gap-2">
+                        <span className={i === 2 ? "text-primary" : GOLD}>·</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="grid grid-cols-2 gap-3 md:contents">
+                  <div className="rounded-2xl bg-primary/20 px-4 py-3">
+                    <p className="font-condensed text-[10px] uppercase tracking-[0.16em] opacity-70">
+                      Lotto 1 · adesso
+                    </p>
+                    <p className="font-condensed text-4xl font-semibold leading-tight">{t.price}</p>
+                    <p className="font-condensed text-[10px] uppercase tracking-[0.16em] opacity-60">
+                      IVA inclusa
+                    </p>
+                  </div>
+                  <div className="px-4 py-3 opacity-50">
+                    <p className="font-condensed text-[10px] uppercase tracking-[0.16em]">
+                      Da gennaio
+                    </p>
+                    <p className="font-condensed text-3xl leading-tight">{t.full}</p>
+                    <p className="font-condensed text-[10px] uppercase tracking-[0.16em]">
+                      IVA inclusa
+                    </p>
+                  </div>
+                </div>
+                <GoldButton href={t.href} className="w-full !px-4">
+                  {t.cta}
+                </GoldButton>
+              </article>
+            </Appear>
+          ))}
+        </div>
+        <TicketsOutro />
+      </div>
+    </section>
+  );
+}
+
 /* ============================================================ 19. Location */
 
 function Sky() {
@@ -1371,6 +1705,30 @@ export const GRUPPO_3: VariantSection[] = [
         title: "Livelli a gradini",
         idea: "Tre fasce larghe impilate e sfalsate come gradini, dalla chiara allo scuro: il biglietto è un livello da salire e non un tagliando.",
         render: () => <TicketsB />,
+      },
+      {
+        key: "C",
+        title: "Un pass alla volta",
+        idea: "Come Unscripted e Bali Mastermind: scegli il biglietto in alto e una sola card scura mostra tutto quello che include, il prezzo e i posti.",
+        render: () => <TicketsC />,
+      },
+      {
+        key: "D",
+        title: "Biglietti con la testata",
+        idea: "Come Marketers Village: testata colorata con il bordo smerlato, prezzo grande al centro, perforazione e voci sotto.",
+        render: () => <TicketsD />,
+      },
+      {
+        key: "E",
+        title: "Voci barrate",
+        idea: "Come Instabrunch: ogni biglietto ha la lista completa e le voci che non include restano barrate.",
+        render: () => <TicketsE />,
+      },
+      {
+        key: "F",
+        title: "Lotti di prezzo",
+        idea: "Come Connect: i tre lotti in fila con l'early ticket acceso, poi ogni biglietto con il prezzo di adesso e quello da gennaio.",
+        render: () => <TicketsF />,
       },
     ],
   },
