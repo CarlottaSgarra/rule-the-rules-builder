@@ -101,13 +101,14 @@ function Header() {
       {/* Barra a tutta larghezza con filo oro: logo con data e luogo, domanda e bottone; sotto il nastro early ticket. */}
       <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-primary bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a href="#top" className="min-w-0 pt-2">
+          <a href="#top" className="flex min-w-0 items-center gap-3 py-2 sm:gap-5">
             <span className="block whitespace-nowrap text-[15px] leading-none sm:text-2xl">
               <LogoGradini />
             </span>
-            <span className="mt-1 block whitespace-nowrap font-condensed text-[10px] uppercase tracking-[0.14em] text-foreground/60 sm:text-xs sm:tracking-[0.18em]">
-              <span className="sm:hidden">6 e 7 febbraio 2027 · Genova</span>
-              <span className="max-sm:hidden">Sabato 6 e domenica 7 febbraio 2027 · Genova</span>
+            {/* Date a destra del logo, su due righe strette. */}
+            <span className="block whitespace-nowrap font-condensed text-[9px] uppercase leading-tight tracking-[0.06em] text-foreground/60 sm:text-[11px] sm:tracking-[0.1em]">
+              <span className="block">6 e 7 febbraio</span>
+              <span className="block">2027 · Genova</span>
             </span>
           </a>
           <div className="flex shrink-0 items-center gap-4">
@@ -117,8 +118,9 @@ function Header() {
             >
               Hai una domanda?
             </a>
-            <GoldButton className="!px-4 !py-2.5 !text-[11px] sm:!px-8 sm:!text-sm">
-              Prenota il tuo biglietto
+            <GoldButton className="!px-5 !py-2.5 !text-[11px] sm:!px-8 sm:!text-sm">
+              <span className="sm:hidden">Prenota</span>
+              <span className="max-sm:hidden">Prenota il tuo biglietto</span>
             </GoldButton>
           </div>
         </div>

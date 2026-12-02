@@ -275,7 +275,7 @@ export type VariantSection = {
   variants: Variant[];
 };
 
-// Logo Ambiziosa (variante Gradini): tre gradini oro, una lineetta, la scritta AMBIZIOSA in oro.
+// Logo Ambiziosa (variante Gradini): tre gradini oro e la scritta AMBIZIOSA in oro, con il 2027 grande dietro.
 export function LogoGradini({ dark = false, year = true, className = "" }: { dark?: boolean; year?: boolean; className?: string }) {
   const stops = dark ? ["#b8914a", "#f0dca6", "#c9a45c"] : ["#8a6a2c", "#c9a45c", "#9a7634"];
   const text = dark
@@ -294,7 +294,6 @@ export function LogoGradini({ dark = false, year = true, className = "" }: { dar
         </defs>
         <path fill={`url(#${id})`} d="M0 100 V72 H30 V44 H60 V16 H100 V100 Z" />
       </svg>
-      <span className="h-[0.8em] w-px shrink-0 opacity-50" style={{ background: stops[2] }} aria-hidden />
       <span className="relative inline-block">
         {/* 2027 grande quanto la scritta, dietro, appena più scuro (o più chiaro) dello sfondo. */}
         {year && (
