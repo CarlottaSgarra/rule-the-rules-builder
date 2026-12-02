@@ -33,7 +33,7 @@ const VIP_ITEMS: React.ReactNode[] = [
     <Ph dark inline>cosa viene registrato e per quanto tempo resta disponibile</Ph>
   </>,
   <>
-    <strong>Tutti i miei corsi</strong>:{" "}
+    <strong>Tutti i miei corsi.</strong>{" "}
     <Ph dark inline kind="DA FORNIRE">elenco dei corsi di Carlotta su Systeme, da Andrea</Ph>
   </>,
   <>
@@ -180,7 +180,7 @@ const FAQS: Faq[] = [
     q: "Quando e dove si svolge Ambiziosa 2027?",
     a: (
       <p>
-        Sabato 6 e domenica 7 febbraio 2027 a Genova, in <Ph inline>nome e indirizzo dell'hotel</Ph>.
+        Sabato 6 e domenica 7 febbraio 2027 a Genova.
       </p>
     ),
   },
@@ -259,7 +259,7 @@ const FAQS: Faq[] = [
     q: "Dove posso dormire?",
     a: (
       <p>
-        Ci sono degli hotel convenzionati: <Ph inline kind="DA FORNIRE">elenco degli hotel e come prenotare</Ph>.
+        Ci sono degli hotel convenzionati.
       </p>
     ),
   },
@@ -801,9 +801,6 @@ function LocationTitle() {
         Ci vediamo a <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">Genova</span>, il 6
         e 7 febbraio 2027.
       </h2>
-      <p className="mt-5 text-base leading-loose text-[#282828] sm:text-lg">
-        <Ph inline>nome dell'hotel</Ph> · <Ph inline>indirizzo completo</Ph>
-      </p>
     </Appear>
   );
 }
@@ -840,7 +837,7 @@ function LocationA() {
                     <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16, poi aperitivo con il team
                   </>,
                   <>
-                    <span className="font-semibold">Dormire</span> · Hotel convenzionati:{" "}
+                    <span className="font-semibold">Dormire</span> · Hotel convenzionati
                     <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
                   </>,
                 ].map((line, i) => (
@@ -910,7 +907,7 @@ function LocationB() {
           <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
             <p className="font-display text-xl">Dormire</p>
             <p className="mt-2">
-              Hotel convenzionati:{" "}
+              Ci sono degli hotel convenzionati.
               <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
             </p>
           </div>

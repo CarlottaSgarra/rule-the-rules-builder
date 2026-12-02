@@ -325,9 +325,6 @@ function HeaderA() {
         </div>
       </div>
       <div className="relative h-56 px-5 py-8">
-        <p className="mx-auto max-w-6xl text-sm text-foreground/60">
-          (contenuto della pagina sotto la barra; da telefono "Hai una domanda?" diventa il tondo in basso a sinistra)
-        </p>
         <a
           href="#domande"
           aria-label="Hai una domanda?"

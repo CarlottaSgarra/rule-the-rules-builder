@@ -19,6 +19,7 @@ const SECTIONS: VariantSection[] = [...GRUPPO_1, ...GRUPPO_2, ...GRUPPO_3].sort(
 function Varianti() {
   return (
     <div className="theme-ambiziosa-2027 bg-background text-foreground">
+      <style>{"[data-ph]{display:none!important}"}</style>
       <nav className="z-[60] border-b md:sticky md:top-0 border-border bg-[#282828] px-4 py-3 text-ink">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2">
           <p className="font-condensed text-xs uppercase tracking-[0.2em] text-primary">Varianti di design</p>
