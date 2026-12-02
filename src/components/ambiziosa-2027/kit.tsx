@@ -1,0 +1,218 @@
+/* Pezzi comuni della sales page Ambiziosa 2027 e della pagina delle varianti. */
+import { useEffect, useRef, useState } from "react";
+
+export const TICKET_LINKS = {
+  standard: "#link-checkout-standard-da-fornire",
+  vip: "#link-checkout-vip-da-fornire",
+  premium: "#link-checkout-premium-da-fornire",
+};
+
+// SEGNAPOSTO: URL dell'embed del video di presentazione (Vimeo o YouTube), quando c'è.
+export const PRESENTATION_VIDEO_EMBED: string | null = null;
+
+// SEGNAPOSTO: foto dell'hotel con il cielo azzurro (import da src/assets), quando c'è.
+export const HOTEL_PHOTO: string | null = null;
+
+export const MICROCOPY = "100 posti in tutto · prezzi IVA inclusa · early ticket fino al 31 dicembre";
+
+/* ---------------------------------------------------------------- Utilità */
+
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  return reduced;
+}
+
+export function useIsDesktop() {
+  const [desktop, setDesktop] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return desktop;
+}
+
+export function useInView<T extends HTMLElement>({ threshold = 0.2, rootMargin = "0px" }: IntersectionObserverInit = {}) {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold, rootMargin },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [threshold, rootMargin]);
+  return { ref, inView };
+}
+
+// Da telefono un blocco entra dal basso quando ci si arriva; da computer è sempre visibile
+// (stesso comportamento della lista d'attesa).
+export function Appear({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+  const desktop = useIsDesktop();
+  const reduced = useReducedMotion();
+  const shown = desktop || reduced || inView;
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "none" : "translate3d(0, 28px, 0)",
+        transition: "opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- Pezzi comuni */
+
+export const GOLD = "text-[var(--gold-text)]";
+
+// Segnaposto ben riconoscibile per i punti [DA CONFERMARE], [DA FORNIRE] e [DA APPROVARE].
+export function Ph({
+  kind = "DA CONFERMARE",
+  children,
+  dark = false,
+  inline = false,
+  className = "",
+}: {
+  kind?: "DA CONFERMARE" | "DA FORNIRE" | "DA APPROVARE";
+  children: React.ReactNode;
+  dark?: boolean;
+  inline?: boolean;
+  className?: string;
+}) {
+  const box = dark
+    ? "border-primary/80 bg-primary/10 text-ink"
+    : "border-[#b8914a] bg-[#c9a45c]/15 text-foreground";
+  const chip = dark ? "bg-primary text-[#282828]" : "bg-[#282828] text-primary";
+  if (inline) {
+    return (
+      <span
+        className={`mx-0.5 inline rounded-md border border-dashed px-1.5 py-0.5 align-baseline text-[0.85em] font-normal leading-relaxed [box-decoration-break:clone] ${box} ${className}`}
+      >
+        <span className={`mr-1.5 inline-block whitespace-nowrap rounded-sm px-1 py-px font-condensed text-[0.72em] uppercase tracking-[0.14em] ${chip}`}>
+          {kind}
+        </span>
+        {children}
+      </span>
+    );
+  }
+  return (
+    <div
+      role="note"
+      className={`flex flex-col items-start gap-1.5 rounded-xl border-2 border-dashed px-4 py-3 text-sm font-normal leading-relaxed sm:text-[0.95rem] ${box} ${className}`}
+    >
+      <span className={`rounded-full px-2.5 py-0.5 font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-[11px] ${chip}`}>
+        {kind}
+      </span>
+      <span>{children}</span>
+    </div>
+  );
+}
+
+export function Eyebrow({ children, dark = false, className = "" }: { children: React.ReactNode; dark?: boolean; className?: string }) {
+  return (
+    <p
+      className={`font-condensed text-xs uppercase tracking-[0.3em] sm:text-sm ${dark ? "text-ink/70" : "text-foreground/65"} ${className}`}
+    >
+      {children}
+    </p>
+  );
+}
+
+// Bottone oro unico della pagina: pillola, gradiente a tre ori, testo nero sporco, luce ogni 5s.
+export function GoldButton({
+  href = "#biglietti",
+  children,
+  className = "",
+}: {
+  href?: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      className={`glow-sweep relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-8 py-3.5 text-center font-condensed text-sm font-semibold uppercase tracking-[0.15em] text-[#282828] transition-transform hover:-translate-y-0.5 sm:px-12 ${className}`}
+      style={{ backgroundImage: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
+    >
+      {children}
+    </a>
+  );
+}
+
+export function BookCta({ dark = false, align = "center" }: { dark?: boolean; align?: "center" | "left" }) {
+  return (
+    <div className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start text-left"}`}>
+      <GoldButton>Prenota il tuo biglietto</GoldButton>
+      <p className={`text-xs italic leading-relaxed sm:text-sm ${dark ? "text-ink/70" : "text-foreground/70"}`}>{MICROCOPY}</p>
+    </div>
+  );
+}
+
+// Segnaposto visivo per una foto che non c'è ancora.
+export function PhotoPh({ label, dark = false, className = "" }: { label: string; dark?: boolean; className?: string }) {
+  return (
+    <div
+      className={`flex items-center justify-center p-4 ${dark ? "bg-ink/5" : "bg-card"} ${className}`}
+      style={{
+        backgroundImage: dark
+          ? "repeating-linear-gradient(135deg, rgb(244 242 238 / 0.05) 0 12px, transparent 12px 24px)"
+          : "repeating-linear-gradient(135deg, rgb(40 40 40 / 0.05) 0 12px, transparent 12px 24px)",
+      }}
+    >
+      <Ph kind="DA FORNIRE" dark={dark} className="max-w-[16rem] text-xs sm:text-sm">
+        {label}
+      </Ph>
+    </div>
+  );
+}
+
+export function PlayCircle({ small = false }: { small?: boolean }) {
+  return (
+    <span
+      className={`flex items-center justify-center rounded-full bg-primary text-[#282828] ${small ? "h-11 w-11" : "h-14 w-14 sm:h-20 sm:w-20"}`}
+      aria-hidden
+    >
+      <svg viewBox="0 0 24 24" className={`${small ? "h-5 w-5" : "h-6 w-6 sm:h-9 sm:w-9"} ml-0.5`} fill="currentColor">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </span>
+  );
+}
+
+export const P_LIGHT = "text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-semibold [&_strong]:text-foreground";
+export const P_DARK = "text-base leading-relaxed text-ink/75 sm:text-lg [&_strong]:font-semibold [&_strong]:text-ink";
+
+/* ---------------------------------------------------------------- Pagina delle varianti */
+
+export type Variant = {
+  key: string; // "A", "B", "C"
+  title: string; // nome breve della proposta
+  idea: string; // in una frase: cosa cambia e perché si stacca da Chiara
+  render: () => React.ReactNode;
+};
+
+export type VariantSection = {
+  n: number; // numero della sezione nella pagina
+  name: string; // nome della sezione
+  chiara: string; // cosa del design attuale è uguale alla pagina di Chiara
+  variants: Variant[];
+};

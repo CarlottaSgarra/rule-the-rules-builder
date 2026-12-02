@@ -1,4 +1,23 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  Appear,
+  BookCta,
+  Eyebrow,
+  GOLD,
+  GoldButton,
+  HOTEL_PHOTO,
+  MICROCOPY,
+  P_DARK,
+  P_LIGHT,
+  Ph,
+  PhotoPh,
+  PlayCircle,
+  PRESENTATION_VIDEO_EMBED,
+  TICKET_LINKS,
+  useInView,
+  useIsDesktop,
+  useReducedMotion,
+} from "@/components/ambiziosa-2027/kit";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -21,20 +40,6 @@ import proof13 from "@/assets/social-proof-13.jpg";
    I punti ancora aperti restano visibili in pagina con il componente <Ph>.
    ------------------------------------------------------------------------- */
 
-// SEGNAPOSTO: link di pagamento dei tre biglietti, da sostituire prima della pubblicazione.
-const TICKET_LINKS = {
-  standard: "#link-checkout-standard-da-fornire",
-  vip: "#link-checkout-vip-da-fornire",
-  premium: "#link-checkout-premium-da-fornire",
-};
-
-// SEGNAPOSTO: URL dell'embed del video di presentazione (Vimeo o YouTube), quando c'è.
-const PRESENTATION_VIDEO_EMBED: string | null = null;
-
-// SEGNAPOSTO: foto dell'hotel con il cielo azzurro (import da src/assets), quando c'è.
-const HOTEL_PHOTO: string | null = null;
-
-const MICROCOPY = "100 posti in tutto · prezzi IVA inclusa · early ticket fino al 31 dicembre";
 
 export const Route = createFileRoute("/ambiziosa-2027")({
   head: () => ({
@@ -52,188 +57,6 @@ export const Route = createFileRoute("/ambiziosa-2027")({
   component: Ambiziosa2027,
 });
 
-/* ---------------------------------------------------------------- Utilità */
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-  return reduced;
-}
-
-function useIsDesktop() {
-  const [desktop, setDesktop] = useState(true);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setDesktop(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return desktop;
-}
-
-function useInView<T extends HTMLElement>({ threshold = 0.2, rootMargin = "0px" }: IntersectionObserverInit = {}) {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold, rootMargin },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [threshold, rootMargin]);
-  return { ref, inView };
-}
-
-// Da telefono un blocco entra dal basso quando ci si arriva; da computer è sempre visibile
-// (stesso comportamento della lista d'attesa).
-function Appear({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
-  const desktop = useIsDesktop();
-  const reduced = useReducedMotion();
-  const shown = desktop || reduced || inView;
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? "none" : "translate3d(0, 28px, 0)",
-        transition: "opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- Pezzi comuni */
-
-const GOLD = "text-[var(--gold-text)]";
-
-// Segnaposto ben riconoscibile per i punti [DA CONFERMARE], [DA FORNIRE] e [DA APPROVARE].
-function Ph({
-  kind = "DA CONFERMARE",
-  children,
-  dark = false,
-  inline = false,
-  className = "",
-}: {
-  kind?: "DA CONFERMARE" | "DA FORNIRE" | "DA APPROVARE";
-  children: React.ReactNode;
-  dark?: boolean;
-  inline?: boolean;
-  className?: string;
-}) {
-  const box = dark
-    ? "border-primary/80 bg-primary/10 text-ink"
-    : "border-[#b8914a] bg-[#c9a45c]/15 text-foreground";
-  const chip = dark ? "bg-primary text-[#282828]" : "bg-[#282828] text-primary";
-  if (inline) {
-    return (
-      <span
-        className={`mx-0.5 inline rounded-md border border-dashed px-1.5 py-0.5 align-baseline text-[0.85em] font-normal leading-relaxed [box-decoration-break:clone] ${box} ${className}`}
-      >
-        <span className={`mr-1.5 inline-block whitespace-nowrap rounded-sm px-1 py-px font-condensed text-[0.72em] uppercase tracking-[0.14em] ${chip}`}>
-          {kind}
-        </span>
-        {children}
-      </span>
-    );
-  }
-  return (
-    <div
-      role="note"
-      className={`flex flex-col items-start gap-1.5 rounded-xl border-2 border-dashed px-4 py-3 text-sm font-normal leading-relaxed sm:text-[0.95rem] ${box} ${className}`}
-    >
-      <span className={`rounded-full px-2.5 py-0.5 font-condensed text-[10px] uppercase tracking-[0.2em] sm:text-[11px] ${chip}`}>
-        {kind}
-      </span>
-      <span>{children}</span>
-    </div>
-  );
-}
-
-function Eyebrow({ children, dark = false, className = "" }: { children: React.ReactNode; dark?: boolean; className?: string }) {
-  return (
-    <p
-      className={`font-condensed text-xs uppercase tracking-[0.3em] sm:text-sm ${dark ? "text-ink/70" : "text-foreground/65"} ${className}`}
-    >
-      {children}
-    </p>
-  );
-}
-
-// Bottone oro unico della pagina: pillola, gradiente a tre ori, testo nero sporco, luce ogni 5s.
-function GoldButton({
-  href = "#biglietti",
-  children,
-  className = "",
-}: {
-  href?: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <a
-      href={href}
-      className={`glow-sweep relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-8 py-3.5 text-center font-condensed text-sm font-semibold uppercase tracking-[0.15em] text-[#282828] transition-transform hover:-translate-y-0.5 sm:px-12 ${className}`}
-      style={{ backgroundImage: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
-    >
-      {children}
-    </a>
-  );
-}
-
-function BookCta({ dark = false, align = "center" }: { dark?: boolean; align?: "center" | "left" }) {
-  return (
-    <div className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start text-left"}`}>
-      <GoldButton>Prenota il tuo biglietto</GoldButton>
-      <p className={`text-xs italic leading-relaxed sm:text-sm ${dark ? "text-ink/70" : "text-foreground/70"}`}>{MICROCOPY}</p>
-    </div>
-  );
-}
-
-// Segnaposto visivo per una foto che non c'è ancora.
-function PhotoPh({ label, dark = false, className = "" }: { label: string; dark?: boolean; className?: string }) {
-  return (
-    <div
-      className={`flex items-center justify-center p-4 ${dark ? "bg-ink/5" : "bg-card"} ${className}`}
-      style={{
-        backgroundImage: dark
-          ? "repeating-linear-gradient(135deg, rgb(244 242 238 / 0.05) 0 12px, transparent 12px 24px)"
-          : "repeating-linear-gradient(135deg, rgb(40 40 40 / 0.05) 0 12px, transparent 12px 24px)",
-      }}
-    >
-      <Ph kind="DA FORNIRE" dark={dark} className="max-w-[16rem] text-xs sm:text-sm">
-        {label}
-      </Ph>
-    </div>
-  );
-}
-
-function PlayCircle({ small = false }: { small?: boolean }) {
-  return (
-    <span
-      className={`flex items-center justify-center rounded-full bg-primary text-[#282828] ${small ? "h-11 w-11" : "h-14 w-14 sm:h-20 sm:w-20"}`}
-      aria-hidden
-    >
-      <svg viewBox="0 0 24 24" className={`${small ? "h-5 w-5" : "h-6 w-6 sm:h-9 sm:w-9"} ml-0.5`} fill="currentColor">
-        <path d="M8 5v14l11-7z" />
-      </svg>
-    </span>
-  );
-}
 
 /* ---------------------------------------------------------------- 1. Header fisso */
 
@@ -328,7 +151,7 @@ function Header() {
 
 function VideoIntro() {
   return (
-    <section id="top" className="bg-background px-5 pb-16 pt-28 sm:pb-20 sm:pt-36">
+    <section className="bg-background px-5 py-16 sm:py-24">
       <div className="mx-auto max-w-4xl">
         <Appear>
           <h2 className="text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
@@ -367,7 +190,7 @@ function VideoIntro() {
 
 function Hero() {
   return (
-    <section id="hero" className="relative flex min-h-svh items-center overflow-hidden bg-secondary px-5 py-24 sm:py-28">
+    <section id="hero" className="relative flex min-h-svh scroll-mt-0 items-center overflow-hidden bg-secondary px-5 py-24 sm:py-28">
       {/* Da telefono la foto sta dietro a tutto con il velo scuro; da computer occupa
           la parte destra, così il titolo non finisce sopra Carlotta. */}
       <div className="absolute inset-0 md:left-auto md:w-[62%]">
@@ -420,8 +243,6 @@ function Hero() {
 
 /* ---------------------------------------------------------------- 4. Filtro d'apertura */
 
-const P_LIGHT = "text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-semibold [&_strong]:text-foreground";
-const P_DARK = "text-base leading-relaxed text-ink/75 sm:text-lg [&_strong]:font-semibold [&_strong]:text-ink";
 
 function OpeningFilter() {
   return (
@@ -1960,11 +1781,11 @@ function Footer() {
 
 function Ambiziosa2027() {
   return (
-    <div className="theme-ambiziosa-2027 bg-background text-foreground">
+    <div id="top" className="theme-ambiziosa-2027 bg-background text-foreground">
       <Header />
       <main>
-        <VideoIntro />
         <Hero />
+        <VideoIntro />
         <OpeningFilter />
         <AfterNobodyTells />
         <WhatWeBuild />
