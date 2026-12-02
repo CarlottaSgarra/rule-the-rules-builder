@@ -9,10 +9,10 @@ import {
   P_DARK,
   P_LIGHT,
   Ph,
+  PhotoPh,
   TICKET_LINKS,
   type VariantSection,
 } from "@/components/ambiziosa-2027/kit";
-import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import proof3 from "@/assets/social-proof-3.jpg";
 import proof5 from "@/assets/social-proof-5.jpg";
@@ -33,22 +33,22 @@ const VIP_ITEMS: React.ReactNode[] = [
     <Ph dark inline>cosa viene registrato e per quanto tempo resta disponibile</Ph>
   </>,
   <>
-    <strong>Tutti i miei corsi.</strong>{" "}
+    <strong>Tutti i miei corsi</strong>:{" "}
     <Ph dark inline kind="DA FORNIRE">elenco dei corsi di Carlotta su Systeme, da Andrea</Ph>
   </>,
   <>
-    <strong>La call del workbook</strong>, qualche giorno dopo l'evento.
+    <strong>La call del workbook sulla tua attività</strong>, qualche giorno dopo l'evento.
   </>,
 ];
 
 const CALL_STEPS: React.ReactNode[] = [
-  <>La domenica compili il workbook con il tuo gruppo.</>,
+  <>Dopo Genova compili il workbook sulla tua attività.</>,
   <>
     Qualche giorno dopo l'evento lo riprendiamo insieme in call.{" "}
-    <Ph dark inline>data, durata e se la call è individuale o di gruppo</Ph>
+    <Ph dark inline>data, durata e se la call è di gruppo</Ph>
   </>,
-  <>Il team lo corregge.</>,
-  <>Torni al lavoro con il workbook corretto.</>,
+  <>Il team lo corregge, ognuno per la sua parte.</>,
+  <>Torni al lavoro con il workbook della tua attività corretto.</>,
 ];
 
 const PREMIUM_ITEMS: React.ReactNode[] = [
@@ -59,8 +59,9 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>Il privé</strong>, dal vivo all'evento. <Ph dark inline>cosa succede nel privé, quando e per quanto tempo</Ph>
   </>,
   <>
-    <strong>La mastermind</strong>: tre ore online, di gruppo, dopo l'evento.{" "}
-    <Ph dark inline>data della mastermind e chi partecipa</Ph>
+    <strong>La mastermind con tutto il mio team</strong>, circa un mese dopo l'evento: una sera di circa tre ore in cui
+    correggiamo il progetto di ognuna, uno alla volta, davanti al gruppo e sui numeri della sua attività.{" "}
+    <Ph dark inline>online o in presenza; data</Ph>
   </>,
 ];
 
@@ -82,8 +83,8 @@ const TICKETS: Ticket[] = [
     full: "357 €",
     price: "321 €",
     features: [
-      "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica",
-      "Il workbook con gli esercizi della domenica sui temi del sabato",
+      "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica con la correzione del team",
+      "Il workbook per gli appunti del sabato e il lavoro della domenica",
       "Il pranzo del sabato e l'aperitivo della domenica",
       "Lo speed date del sabato sera",
       "Il gruppo WhatsApp riservato a chi ha il biglietto",
@@ -101,7 +102,7 @@ const TICKETS: Ticket[] = [
       "Un posto nelle prime file",
       "Le registrazioni degli interventi",
       "Tutti i corsi di Carlotta",
-      "La call del workbook, qualche giorno dopo l'evento, con la correzione del team",
+      "La call del workbook sulla tua attività, qualche giorno dopo l'evento, con la correzione del team",
     ],
     cta: "Prenota il VIP",
     href: TICKET_LINKS.vip,
@@ -114,7 +115,7 @@ const TICKETS: Ticket[] = [
     features: [
       "Tutto quello che c'è nel VIP",
       "Il privé, dal vivo all'evento",
-      "La mastermind di gruppo di tre ore, online, dopo l'evento",
+      "La mastermind con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
     ],
     cta: "Prenota il Premium",
     href: TICKET_LINKS.premium,
@@ -139,19 +140,18 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
         Scegli il tuo biglietto per <span className={GOLD}>Ambiziosa 2027</span>.
       </h2>
       <p className={`mt-6 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
-        I posti sono 100 in tutto: ho voluto un evento piccolo, con gruppi di lavoro ristretti, così nessuna si perde in
-        sala.
+        I posti sono 100 in tutto: ho voluto un evento piccolo, così il mio team riesce a correggere il lavoro di tutti i
+        gruppi e nessuna si perde in sala.
       </p>
       <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
           Early ticket fino al 31 dicembre 2026 · -10% per la community
         </span>
-        <p className="text-sm italic leading-relaxed text-foreground/75 sm:text-base">
-          Il -10% della community vale per tutte le prenotazioni fatte da questa pagina.
-        </p>
-        <Ph className="max-w-2xl text-left">
-          che lo sconto del 10% finisca il 31 dicembre e quali prezzi valgono dal 1° gennaio 2027
-        </Ph>
+        <div className="space-y-1 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
+          <p>Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31 dicembre.</p>
+          <p>Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.</p>
+          <p>Puoi pagare con PayPal, anche a rate con PayPal o con Klarna.</p>
+        </div>
       </div>
     </Appear>
   );
@@ -180,7 +180,7 @@ const FAQS: Faq[] = [
     q: "Quando e dove si svolge Ambiziosa 2027?",
     a: (
       <p>
-        Sabato 6 e domenica 7 febbraio 2027 a Genova.
+        Sabato 6 e domenica 7 febbraio 2027 a Genova, in <Ph inline>nome e indirizzo della location</Ph>.
       </p>
     ),
   },
@@ -191,6 +191,49 @@ const FAQS: Faq[] = [
         Il sabato dalle 9:30 alle 18, con lo speed date dalle 19:30.
         <br />
         La domenica dalle 9 alle 16, poi l'aperitivo con il team.
+      </p>
+    ),
+  },
+  {
+    q: "La domenica lavoro sulla mia attività?",
+    a: (
+      <p>
+        Lavorerai in gruppo su un progetto preparato dal mio team, scelto tra le professioni più vicine a quelle di chi
+        partecipa, quindi pratico e simile al tuo lavoro.
+        <br />
+        Per la tua attività c'è la call del workbook del biglietto VIP, qualche giorno dopo l'evento.
+        <br />
+        Con 100 persone in sala è il modo in cui ognuno del team riesce a correggere la sua parte per tutti i gruppi.
+      </p>
+    ),
+  },
+  {
+    q: "321 € sono tanti per due giorni?",
+    a: (
+      <p>
+        Facciamo due conti insieme.
+        <br />
+        Con lo Standard, che da questa pagina costa 321 € fino al 31 dicembre, hai un sabato intero di formazione con
+        me, Sharon, Vito, Matteo e Andrea: identità, contenuti, ads, fisco, offerte, funnel, team e previsionale.
+        <br />
+        Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro del tuo gruppo, più il
+        workbook, il pranzo del sabato, l'aperitivo della domenica, lo speed date e il gruppo WhatsApp con le altre
+        partecipanti.
+        <br />
+        Se ti è più comodo, puoi anche pagarlo a rate.
+        <br />
+        Io, per non aver fatto i conti prima, mi sono ritrovata con un F24 da 51 mila euro (diciamo che due giorni a
+        Genova costano un po' meno).
+      </p>
+    ),
+  },
+  {
+    q: "Posso pagare a rate?",
+    a: (
+      <p>
+        Sì.
+        <br />
+        Paghi con PayPal e puoi scegliere di pagare a rate, con PayPal o con Klarna.
       </p>
     ),
   },
@@ -220,7 +263,7 @@ const FAQS: Faq[] = [
     q: "Ho la giornata già piena: dove li trovo due giorni?",
     a: (
       <p>
-        Ti capisco, è la giornata della guerriera.
+        Ti capisco, perché è proprio la giornata della guerriera, quella che non si ferma mai.
         <br />
         Sono un sabato e una domenica di febbraio, quindi puoi bloccarli in agenda già da adesso.
         <br />
@@ -234,8 +277,8 @@ const FAQS: Faq[] = [
       <p>
         Sì.
         <br />
-        Prima dell'evento entrerai nel gruppo WhatsApp di chi ha il biglietto, il sabato sera ci sarà lo speed date e la
-        domenica lavorerai in gruppo.
+        Prima dell'evento entrerai nel gruppo WhatsApp di chi ha il biglietto, il sabato sera ci sarà lo speed date e
+        la domenica lavorerai in gruppo.
         <br />
         Insomma, ci arrivi da sola ma ti ritrovi già in compagnia di persone con il tuo stesso obiettivo.
       </p>
@@ -245,7 +288,9 @@ const FAQS: Faq[] = [
     q: "Cosa devo portare?",
     a: (
       <p>
-        Il computer, perché ti servirà per tutta la giornata.
+        Il computer, che è obbligatorio.
+        <br />
+        Ti servirà il sabato per prendere appunti sul workbook e la domenica per tutto il laboratorio.
         <br />
         Il resto te lo diamo noi.
       </p>
@@ -259,7 +304,7 @@ const FAQS: Faq[] = [
     q: "Dove posso dormire?",
     a: (
       <p>
-        Ci sono degli hotel convenzionati.
+        Ci sono degli hotel convenzionati: <Ph inline kind="DA FORNIRE">elenco degli hotel e come prenotare</Ph>.
       </p>
     ),
   },
@@ -280,16 +325,20 @@ const FAQS: Faq[] = [
 
 // Gruppi della variante 21A: indici delle domande in FAQS.
 const FAQ_GROUPS: { label: string; items: number[] }[] = [
-  { label: "Logistica", items: [0, 1, 6, 7, 8] },
-  { label: "Fa per me?", items: [2, 3, 4, 5] },
-  { label: "Il biglietto", items: [9, 10] },
+  { label: "Logistica", items: [0, 1, 9, 10, 11] },
+  { label: "Fa per me?", items: [2, 5, 6, 7, 8] },
+  { label: "Il biglietto", items: [3, 4, 12, 13] },
 ];
 
 function ClosingText({ dark = true }: { dark?: boolean }) {
   return (
     <div className={`space-y-5 ${dark ? P_DARK : P_LIGHT}`}>
-      <p>L'anno scorso ho fatto la prima edizione e quest'anno la rifaccio.</p>
-      <p>Questa volta l'ho voluta più pratica, con meno palco e più tempo per lavorare insieme.</p>
+      <p>
+        L'anno scorso ho fatto la prima edizione e sul palco c'erano soprattutto ospiti esterni.
+        <br />
+        Quest'anno l'ho voluta diversa: sul palco ci siamo io, la mia azienda e il mio team, che la domenica corregge tutto
+        quello che costruisci.
+      </p>
       <p>
         È per chi ha già dei clienti e vuole un'azienda che regga, per chi preferisce decidere con altre persone accanto
         invece che da sola alle 23 e per chi vuole far crescere il fatturato senza perdere se stessa (e divertendosi
@@ -321,7 +370,7 @@ function Signature({ dark = true, className = "" }: { dark?: boolean; className?
 
 /* ============================================================ 16. VIP e Premium */
 
-function VipA() {
+export function VipA() {
   // Striscia di foto a tutta larghezza, poi i due biglietti fianco a fianco e la call come percorso orizzontale.
   return (
     <section className="bg-secondary pb-24 sm:pb-32">
@@ -341,12 +390,12 @@ function VipA() {
             Solo per i biglietti VIP e Premium
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Con VIP e Premium il lavoro continua <span className="text-primary">anche dopo Genova</span>.
+            Con VIP e Premium il team lavora <span className="text-primary">sulla tua attività quando torni a casa</span>.
           </h2>
           <p className={`mt-6 ${P_DARK}`}>
-            Il lavoro della domenica è un inizio.
+            La domenica ti alleni con il tuo gruppo su un progetto preparato dal mio team.
             <br />
-            Il bello arriva quando lo applichi e ti vengono i primi dubbi.
+            Il bello arriva quando torni a casa e ti metti sulla tua attività, perché è lì che ti vengono i primi dubbi.
           </p>
         </Appear>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -502,17 +551,15 @@ function WorkbookDoc({ dark = false }: { dark?: boolean }) {
             <>
               L'abbiamo costruito io e il mio team su Notion.
               <br />
-              Per quasi tutti i temi del sabato c'è un esercizio che farai la domenica, al computer, nel laboratorio pratico
-              in gruppo.
-            </>,
-            <>
-              Te lo consegneremo il sabato, alla fine dell'ora di domande e risposte.
+              Il sabato ci scriverai gli appunti di ogni intervento, dall'identità al previsionale.
               <br />
-              La domenica lo compilerai insieme al tuo gruppo.
+              La domenica lo riempirai con il tuo gruppo per il progetto del laboratorio e il mio team lo correggerà, una
+              parte alla volta.
             </>,
             <>
-              Quando chiuderai il computer, alle 16, <strong>avrai in mano il workbook compilato</strong>, scritto da te e
-              discusso con il tuo gruppo.
+              Quando chiuderai il computer, alle 16,{" "}
+              <strong>avrai in mano il workbook con i tuoi appunti e le correzioni del team</strong>, da riprendere a casa
+              sulla tua attività.
             </>,
           ].map((t, i) => (
             <div key={i} className="flex gap-3">
@@ -521,7 +568,7 @@ function WorkbookDoc({ dark = false }: { dark?: boolean }) {
             </div>
           ))}
         </div>
-        <Ph className="mt-6">domenica su propria azienda o su progetti definiti prima, da Carlotta</Ph>
+        <Ph className="mt-6">quando arriva il workbook, prima dell'evento o il sabato mattina</Ph>
         <Ph kind="DA FORNIRE" className="mt-4">
           mockup del workbook su Notion
         </Ph>
@@ -530,7 +577,7 @@ function WorkbookDoc({ dark = false }: { dark?: boolean }) {
   );
 }
 
-function WorkbookA() {
+export function WorkbookA() {
   return (
     <section className="bg-card px-5 py-24 sm:py-32">
       <Appear className="mx-auto max-w-3xl">
@@ -627,10 +674,10 @@ function Check({ on, dark = false }: { on: boolean; dark?: boolean }) {
   );
 }
 
-function TicketsA() {
+export function TicketsA() {
   // Tabella di confronto: righe di voci, tre colonne di spunte, prezzi e bottoni in testa.
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
+    <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         <Appear className="mt-14">
@@ -788,7 +835,7 @@ function TicketsB() {
 
 function Sky() {
   return HOTEL_PHOTO ? (
-    <img src={HOTEL_PHOTO} alt="L'hotel di Ambiziosa 2027 a Genova" className="absolute inset-0 h-full w-full object-cover" />
+    <img src={HOTEL_PHOTO} alt="La location di Ambiziosa 2027 a Genova" className="absolute inset-0 h-full w-full object-cover" />
   ) : (
     <div className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]" aria-hidden />
   );
@@ -801,6 +848,9 @@ function LocationTitle() {
         Ci vediamo a <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">Genova</span>, il 6
         e 7 febbraio 2027.
       </h2>
+      <p className="mt-5 text-base leading-loose text-[#282828] sm:text-lg">
+        <Ph inline>nome della location</Ph> · <Ph inline>indirizzo completo</Ph>
+      </p>
     </Appear>
   );
 }
@@ -808,7 +858,7 @@ function LocationTitle() {
 const WHATSAPP_LINE =
   "Se arrivi da fuori, nel gruppo WhatsApp potrai organizzarti con le altre partecipanti per il viaggio e per dormire.";
 
-function LocationA() {
+export function LocationA() {
   // Cartolina: a sinistra il messaggio, a destra le righe "dell'indirizzo" con date e orari, e il francobollo.
   return (
     <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
@@ -837,7 +887,7 @@ function LocationA() {
                     <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16, poi aperitivo con il team
                   </>,
                   <>
-                    <span className="font-semibold">Dormire</span> · Hotel convenzionati
+                    <span className="font-semibold">Dormire</span> · Hotel convenzionati:{" "}
                     <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
                   </>,
                 ].map((line, i) => (
@@ -851,7 +901,7 @@ function LocationA() {
         </Appear>
         {!HOTEL_PHOTO ? (
           <Ph kind="DA FORNIRE" className="mt-10 max-w-md bg-background/85">
-            foto dell'hotel a tutta sezione con cielo azzurro
+            foto della location a tutta sezione con cielo azzurro
           </Ph>
         ) : null}
       </div>
@@ -907,7 +957,7 @@ function LocationB() {
           <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
             <p className="font-display text-xl">Dormire</p>
             <p className="mt-2">
-              Ci sono degli hotel convenzionati.
+              Hotel convenzionati:{" "}
               <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
             </p>
           </div>
@@ -917,7 +967,7 @@ function LocationB() {
         </Appear>
         {!HOTEL_PHOTO ? (
           <Ph kind="DA FORNIRE" className="mt-10 max-w-md bg-background/85">
-            foto dell'hotel a tutta sezione con cielo azzurro
+            foto della location a tutta sezione con cielo azzurro
           </Ph>
         ) : null}
       </div>
@@ -927,10 +977,10 @@ function LocationB() {
 
 /* ============================================================ 21. Domande frequenti */
 
-function FaqA() {
+export function FaqA() {
   // Tre colonne per argomento, con domande e risposte tutte aperte: si scorre con gli occhi.
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section id="domande" className="scroll-mt-28 bg-background px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-6xl">
@@ -1027,7 +1077,7 @@ function ClosingA() {
   );
 }
 
-function ClosingB() {
+export function ClosingB() {
   // Titolo enorme a tutta larghezza su chiaro, poi il testo in due colonne con una polaroid di Carlotta appuntata.
   return (
     <section className="overflow-hidden bg-card px-5 py-24 sm:py-32">
@@ -1037,17 +1087,21 @@ function ClosingB() {
             Perché ho deciso di rifare <span className={GOLD}>Ambiziosa</span>?
           </h2>
         </Appear>
-        <div className="mt-14 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+        {/* Da telefono: testo, foto dell'angelo, firma. Da computer la foto sta a destra su tutta l'altezza. */}
+        <div className="mt-14 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-x-16 md:gap-y-10">
           <Appear>
             <div className="md:columns-2 md:gap-10 [&_p]:break-inside-avoid">
               <ClosingText dark={false} />
             </div>
-            <Signature dark={false} className="mt-10" />
           </Appear>
-          <Appear>
+          <Appear className="md:col-start-2 md:row-span-2 md:row-start-1">
             <figure className="mx-auto w-60 rotate-3 bg-white p-3 pb-10 shadow-xl md:w-full">
-              <img src={carlottaStage} alt="Carlotta sul palco ad Ambiziosa" className="aspect-[4/5] w-full object-cover object-[60%_30%]" />
+              {/* Foto manifesto dell'angelo. */}
+              <PhotoPh label="foto angelo" className="aspect-[4/5] w-full" />
             </figure>
+          </Appear>
+          <Appear className="md:col-start-1 md:row-start-2">
+            <Signature dark={false} />
           </Appear>
         </div>
       </div>

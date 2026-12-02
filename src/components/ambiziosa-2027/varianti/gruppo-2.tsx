@@ -80,7 +80,7 @@ function HostCover() {
 // B: il percorso come linea del tempo, con i numeri della sua storia in grande a sinistra.
 const HOST_MARKS = ["", "", "800 €", "70.000 €", "", "1.500", ""];
 
-function HostTimeline() {
+export function HostTimeline() {
   return (
     <section className="bg-card px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl">
@@ -131,8 +131,8 @@ function HostTimeline() {
 const TEAM: { name: string; role: string; line: string; bio?: string; photo?: string; photoPos?: string }[] = [
   {
     name: "Sharon",
-    role: "Contenuti",
-    line: "Ti mostra dal vivo come si costruisce una strategia di contenuti tua.",
+    role: "Contenuti e organico",
+    line: "Ti mostra dal vivo come si costruisce una strategia di contenuti tua per crescere in organico.",
     bio: "una riga di bio con una credenziale di Sharon",
     photo: sharonSpeaking,
     photoPos: "35% 40%",
@@ -140,7 +140,7 @@ const TEAM: { name: string; role: string; line: string; bio?: string; photo?: st
   {
     name: "Vito",
     role: "Ads",
-    line: "Spiega come far arrivare persone nuove con le ads.",
+    line: "La mattina spiega come far arrivare persone nuove con le ads, il pomeriggio come collegarle al tuo funnel.",
     bio: "una riga di bio con una credenziale di Vito",
   },
   {
@@ -167,14 +167,15 @@ function TeamTitle({ dark = false }: { dark?: boolean }) {
         <span className={dark ? "text-primary" : GOLD}>il team che fa funzionare la mia azienda</span>.
       </h2>
       <p className={`mt-6 ${dark ? P_DARK : P_LIGHT}`}>
-        Sono le persone che conoscono la mia azienda dall'interno e che ti guideranno nei temi dei due giorni.
+        Sono le persone che conoscono la mia azienda dall'interno: il sabato saliranno sul palco con i loro interventi e la
+        domenica correggeranno il lavoro del tuo gruppo.
       </p>
     </>
   );
 }
 
 // A: locandina, il team come elenco del cast di uno spettacolo. Nessuna card, nessuna freccia.
-function TeamCast() {
+export function TeamCast() {
   return (
     <section className="bg-secondary px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl">
@@ -317,8 +318,8 @@ const YES = [
 ];
 const NO = [
   "Non hai ancora venduto niente: prima ti servono i primi clienti, poi la struttura.",
-  "Cerchi un evento in cui stare seduta in sala ad ascoltare: qui la domenica lavorerai al computer.",
-  "Speri che due giorni sistemino tutto da soli (magari fosse così, lo vorrei anch'io).",
+  "Cerchi un evento in cui stare seduta ad ascoltare con il telefono in mano: qui si viene con il computer e la domenica si lavora.",
+  "Speri che due giorni sistemino tutto da soli (magari fosse così, perché lo vorrei anch'io per prima).",
 ];
 
 function ForWhoTitle({ center = false }: { center?: boolean }) {
@@ -370,7 +371,7 @@ function CheckRow({ text, delay, yes }: { text: string; delay: number; yes: bool
 }
 
 // A: una checklist sola che si spunta mentre scorri, poi sotto le tre crocette.
-function ForWhoChecklist() {
+export function ForWhoChecklist() {
   return (
     <section className="bg-background px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl">
@@ -478,7 +479,7 @@ function VideoTitle({ dark = false, center = true }: { dark?: boolean; center?: 
 const VIDEO_PH = "video interviste dell'edizione 2026, con nome, mestiere e una frase per ognuna";
 
 // A: un video grande in primo piano con accanto la fila dei prossimi, su chiaro.
-function VideoFeatured() {
+export function VideoFeatured() {
   return (
     <section className="bg-background px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
@@ -568,7 +569,7 @@ function VideoPolaroid() {
 function TransTitle({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
     <h2 className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"} ${className}`}>
-      Domenica alle 16 saprai da dove ripartire lunedì{" "}
+      Domenica alle 16 avrai il workbook per ripartire lunedì sulla tua attività{" "}
       <span className={dark ? "text-primary" : GOLD}>e ci sarai arrivata insieme ad altre imprenditrici.</span>
     </h2>
   );
@@ -598,16 +599,15 @@ const SCENE: React.ReactNode[] = [
     non si spegne mai e sotto sotto c'è la paura di perdere te stessa e la tua libertà.
   </>,
   <>
-    Ad Ambiziosa la guerriera resta, ci mancherebbe.
-    <br />
-    Le diamo una struttura, così smette di reggere tutto da sola e lascia spazio anche all'angelo.
+    Ad Ambiziosa la guerriera resta eccome, solo che le diamo una struttura, così smette di reggere tutto da sola e lascia
+    spazio anche all'angelo.
   </>,
   <>
-    Domenica pomeriggio, alle 15:30, sarai seduta con il tuo gruppo e il workbook aperto.
+    Domenica pomeriggio vedrai salire sul palco la capogruppo della tua squadra, con il progetto che hai costruito
+    insieme alle altre e che il mio team ha corretto pezzo per pezzo (e magari la capogruppo sarai proprio tu).
     <br />
-    Dentro ci saranno gli esercizi che avrai fatto sui temi del sabato: <strong>offerte, funnel, previsionale e visione</strong>.
-    <br />
-    Racconterai ad alta voce al tuo gruppo cosa porti a casa.
+    Sul workbook avrai gli appunti del sabato e le correzioni della domenica:{" "}
+    <strong>identità, offerte, funnel, ads e previsionale</strong>.
     <br />E il prossimo preventivo che ti arriverà alle 23 lo guarderai con un metodo in più.
   </>,
 ];
@@ -630,10 +630,11 @@ function MartinaStory({ dark = false }: { dark?: boolean }) {
 function MartinaNote({ dark = false }: { dark?: boolean }) {
   return (
     <p className={`text-[15px] leading-relaxed sm:text-base ${dark ? "text-ink/65" : "text-foreground/65"}`}>
-      Te lo dico per correttezza: Martina ha fatto con me un percorso di mentorship, che è un'altra cosa rispetto a due
-      giorni a Genova, quindi i suoi numeri non te li prometto.
+      Te lo dico per correttezza: Martina ha fatto con me un percorso di mentorship, un lavoro molto più lungo di due
+      giorni a Genova, quindi i suoi numeri sono suoi.
       <br />
-      Partiamo però dallo stesso punto, cioè guardare la tua attività da imprenditrice e darle una struttura.
+      Te li racconto per farti vedere da dove si parte, cioè guardare la tua attività da imprenditrice e darle una
+      struttura.
     </p>
   );
 }
@@ -653,9 +654,9 @@ function FinalWish({ dark = false, big = false }: { dark?: boolean; big?: boolea
 }
 
 // A: la giornata scandita dagli orari che il testo già nomina, poi Martina come intervista da rivista.
-const TIMES = ["Ore 10", "Ore 23", "", "", "", "Domenica 15:30"];
+const TIMES = ["Ore 10", "Ore 23", "", "", "", "Domenica pomeriggio"];
 
-function TransTimeline() {
+export function TransTimeline() {
   return (
     <section className="bg-background px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl">
@@ -670,13 +671,22 @@ function TransTimeline() {
                   i === 4 || i === 5 ? "bg-secondary text-ink" : i === 2 || i === 3 ? "bg-card" : ""
                 }`}
               >
-                <p
-                  className={`font-condensed text-sm uppercase tracking-[0.2em] ${
-                    i >= 4 ? "text-primary" : GOLD
-                  }`}
-                >
-                  {TIMES[i]}
-                </p>
+                <div>
+                  <p
+                    className={`font-condensed text-sm uppercase tracking-[0.2em] ${
+                      i >= 4 ? "text-primary" : GOLD
+                    }`}
+                  >
+                    {TIMES[i]}
+                  </p>
+                  {/* Foto manifesto: la guerriera accanto alla scena del prima, l'angelo accanto alla guerriera che resta. */}
+                  {i === 1 ? (
+                    <PhotoPh label="foto guerriera" className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full" />
+                  ) : null}
+                  {i === 4 ? (
+                    <PhotoPh label="foto angelo" dark className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full" />
+                  ) : null}
+                </div>
                 <p className={i >= 4 ? P_DARK : P_LIGHT}>{p}</p>
               </div>
             </Appear>
@@ -706,7 +716,7 @@ function TransTimeline() {
 }
 
 // B: prima e dopo diviso in due metà, scuro per la guerriera e chiaro per quello che cambia.
-function TransSplit() {
+export function TransSplit() {
   return (
     <section>
       <div className="bg-background px-5 pb-12 pt-20 sm:pt-28">
@@ -784,13 +794,16 @@ const NET_BLOCKS: React.ReactNode[] = [
   <p key="c">
     Quando prenoti, ti chiederemo di rispondere a un quiz: ci serve per abbinarti alle professioniste giuste per te.
     <br />
-    Così la domenica lavorerai in un piccolo gruppo di imprenditrici con professioni diverse che si completano, dove{" "}
+    Così la domenica lavorerai in un gruppo di imprenditrici con professioni diverse che si completano, dove{" "}
     <strong>ognuna porta un punto di vista che tu non hai</strong>.
     <br />
-    Faremo in modo che nello stesso gruppo non ci sia una tua concorrente (niente due social media manager allo stesso
-    tavolo, per capirci).
+    Faremo il possibile perché nello stesso gruppo non ci siano tue concorrenti dirette (niente due social media manager
+    una accanto all'altra, per capirci).
   </p>,
-  <Ph key="d">come funziona il matching, da Carlotta: app o no, quando arriva l'abbinamento</Ph>,
+  <Ph key="d">
+    come funziona il matching, da Carlotta: app o no, quando arriva l'abbinamento e se la regola dei non concorrenti
+    regge con gruppi da circa 20
+  </Ph>,
   <p key="e">Il sabato sera ci sarà lo speed date e la domenica si chiuderà con l'aperitivo insieme a me e al team.</p>,
   <p key="f">
     Prima ancora di partire, poi, entrerai nel <strong>gruppo WhatsApp riservato a chi ha il biglietto</strong>.
@@ -801,7 +814,7 @@ const NET_BLOCKS: React.ReactNode[] = [
 ];
 
 // A: foto a tutta larghezza con il titolo sopra, poi il testo in due colonne con una foto rotonda incastrata.
-function NetFullBleed() {
+export function NetFullBleed() {
   return (
     <section className="bg-background">
       <div className="relative min-h-[34rem] overflow-hidden sm:min-h-[40rem]">
@@ -838,7 +851,7 @@ function NetFullBleed() {
 }
 
 // B: cerchi che si sovrappongono come un gruppo che si stringe, testo centrato sotto.
-function NetCircles() {
+export function NetCircles() {
   const photos = [
     { src: proof7, alt: "Partecipanti di Ambiziosa 2026 insieme" },
     { src: proof1, alt: "Partecipanti di Ambiziosa 2026 sorridenti" },

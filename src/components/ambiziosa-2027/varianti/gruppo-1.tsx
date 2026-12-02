@@ -9,6 +9,7 @@ import {
   P_DARK,
   P_LIGHT,
   Ph,
+  PhotoPh,
   PlayCircle,
   PRESENTATION_VIDEO_EMBED,
   type VariantSection,
@@ -38,7 +39,8 @@ function HeroTitle({ dark = false, className = "" }: { dark?: boolean; className
 
 const HERO_SUB_1 =
   "Due giorni in cui mettere a terra la struttura per fare il grande passo e trasformare la tua attività attuale in un'azienda stabile e che fattura: offerte, funnel di vendita, fisco, gestione clienti.";
-const HERO_SUB_2 = "Un sabato di formazione e una domenica di laboratorio pratico in gruppo, con 100 posti in tutto.";
+const HERO_SUB_2 =
+  "Un sabato di formazione con me e il mio team, poi una domenica di laboratorio pratico su un progetto vicino alla tua professione, in cui il team corregge tutto quello che costruisci con il tuo gruppo.";
 
 function VideoBox({ className = "" }: { className?: string }) {
   return (
@@ -55,7 +57,7 @@ function VideoBox({ className = "" }: { className?: string }) {
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 sm:gap-5">
           <PlayCircle />
           <Ph kind="DA FORNIRE" dark className="max-w-md text-xs sm:text-sm">
-            video di presentazione orizzontale 16:9, da Carlotta
+            video di presentazione orizzontale 16:9, montato da Thomas
           </Ph>
         </div>
       )}
@@ -66,7 +68,7 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Se cerchi un evento in cui applaudire e prendere appunti, <span className={GOLD}>Ambiziosa non fa per te</span> :)
+      Se cerchi un evento in cui applaudire e tornare a casa con un quaderno pieno di appunti, <span className={GOLD}>Ambiziosa non fa per te</span> :)
     </h2>
   );
 }
@@ -81,9 +83,13 @@ function FilterBody() {
         hai ancora più dubbi di prima.
       </p>
       <p>
-        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui <strong>si lavora</strong>: il sabato ti
-        mostreremo come si costruisce un'azienda e la domenica ci metteremo all'opera, al computer, in un laboratorio
-        pratico insieme a un piccolo gruppo di altre imprenditrici.
+        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui <strong>si lavora</strong>.
+        <br />
+        Il sabato ti mostreremo come si costruisce un'azienda e gli appunti li prenderai anche qui, però sul workbook,
+        perché la domenica ti serviranno subito.
+        <br />
+        Ci metteremo all'opera al computer in un laboratorio pratico in gruppo e il mio team correggerà tutto quello che
+        costruisci.
       </p>
       <p>
         Niente regia, niente sigle, niente "entra lo speaker" con le luci che si abbassano.
@@ -135,7 +141,7 @@ function AfterIntro() {
         Oltre quella riga ci sono i funnel di vendita, cioè il percorso che porta una persona dal tuo profilo
         all'acquisto, poi le ads, il previsionale, il fisco, il team e, in cima, la visione della tua azienda.
         <br />
-        Quella parte non te la spiega mai nessuno.
+        Di quella parte, però, si parla pochissimo.
       </p>
     </>
   );
@@ -180,13 +186,13 @@ function AfterStoryEnd() {
         <br />
         Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.
         <br />
-        Ti manca la struttura, perché nessuno te l'ha mai insegnata.
+        Ti manca la struttura e la struttura si impara.
       </p>
       <p>
         <strong>Ad Ambiziosa 2027 ti porto la mia azienda</strong>: gli errori, le notti insonni e le persone che la
         fanno funzionare ogni giorno.
         <br />
-        Poi la domenica ci mettiamo al lavoro insieme, in un laboratorio pratico.
+        Poi la domenica passiamo alla pratica, con il mio team che corregge ogni pezzo del lavoro del tuo gruppo.
       </p>
     </>
   );
@@ -205,17 +211,19 @@ const STAIRS_UP = [
 
 const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
   {
-    title: "Chi sei e come comunichi",
+    title: "Chi sei e come ti fai trovare",
     body: (
       <>
         <p>
-          Si parte da te, perché un'azienda regge solo se sopra c'è una persona riconoscibile.
+          Si parte da te e da come ti racconti.
           <br />
-          Ti racconterò com'è stato passare da freelance ad azienda senza perdere me stessa: è stato molto difficile, te
-          lo assicuro.
+          Ti racconterò com'è stato passare da freelance ad azienda senza perdere me stessa, un passaggio che per me è
+          stato molto difficile.
           <br />
-          Poi Sharon ti mostrerà dal vivo come si costruisce una strategia di contenuti tua, con un metodo che potrai
-          rifare da sola ogni volta che ti servirà.
+          Poi Sharon ti mostrerà dal vivo come si costruisce una strategia di contenuti tua per crescere in organico,
+          cioè senza pagare la pubblicità, con un metodo che potrai rifare da sola ogni volta che ti servirà.
+          <br />
+          Subito dopo Vito ti spiegherà come far arrivare persone nuove con le ads.
         </p>
         <p>
           <strong>Un'azienda regge solo se la costruisci sulla persona che sei.</strong>
@@ -224,50 +232,54 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
     ),
   },
   {
-    title: "Come arrivano i clienti",
+    title: "Il fisco, prima che arrivi l'F24",
     body: (
       <p>
-        Trovi clienti ogni mese, ma sei sicura di trovarli anche fra due mesi?
+        Prima di pranzo sale sul palco il commercialista Matteo Pesce.
         <br />
-        Vito ti spiegherà come far arrivare persone nuove con le ads.
+        Ti spiegherà quando conviene passare da freelance a società, cosa cambia e quanto si paga di tasse (so che è un
+        argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
         <br />
-        Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo all'acquisto e come organizzi
-        l'apertura delle vendite di una tua offerta.
-        <br />
-        <strong>Uscirai sapendo da dove vuoi far arrivare i clienti del mese prossimo</strong>, invece di sperarci.
-      </p>
-    ),
-    close: "Da qui in poi non si va più a fortuna.",
-  },
-  {
-    title: "Le offerte e il fisco",
-    body: (
-      <p>
-        Da freelance basta un'offerta, una call e via.
-        <br />
-        Da azienda servono più offerte che girano insieme: una più accessibile che porta da te persone nuove, una
-        intermedia e una più importante.
-        <br />
-        Il commercialista Matteo Pesce ti spiegherà quando conviene passare da freelance a società, cosa cambia e quanto
-        si paga di tasse (so che è un argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
-        <br />
-        <strong>Saprai cosa vendere e cosa cambia con le tasse se passi a società</strong>, prima che te lo dica un F24.
+        <strong>Saprai cosa cambia con le tasse se passi a società</strong>, prima che te lo dica un F24.
       </p>
     ),
     close: "I conti, da adesso, li fai prima di vendere.",
   },
   {
-    title: "Il team, il previsionale e la visione",
+    title: "Cosa vendi e come lo vendi",
     body: (
       <p>
-        Nel pomeriggio del sabato ti farò vedere come si costruisce un team: a chi passare una parte del lavoro, quanto
-        chiedere e come tenerlo organizzato.
+        Trovi clienti ogni mese, ma sei sicura di trovarli anche fra due mesi?
         <br />
-        Poi ti racconterò le colonne portanti della mia azienda, cioè gli errori che ho fatto e i punti saldi che mi
-        tengono in piedi, perché per me il 90% del fare impresa è gestione emotiva (e di errori, credimi, ne ho fatti
-        parecchi).
+        Nel pomeriggio ti farò vedere cosa cambia fra vendere da freelance e vendere da azienda.
         <br />
-        Chiuderemo con il previsionale e la visione:{" "}
+        Da freelance basta un'offerta, una call e via.
+        <br />
+        Da azienda servono più offerte che girano insieme: una più accessibile che porta da te persone nuove, una
+        intermedia e una più importante.
+        <br />
+        Poi Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo all'acquisto e come
+        organizzi l'apertura delle vendite di una tua offerta.
+        <br />
+        Infine Vito tornerà sul palco per collegare le ads a quel percorso.
+        <br />
+        <strong>
+          Uscirai con le idee chiare su come impostare le tue offerte e da dove far arrivare i clienti dei prossimi
+          mesi
+        </strong>
+        , invece di sperarci.
+      </p>
+    ),
+    close: "Da qui in poi non si va più a fortuna.",
+  },
+  {
+    title: "Il team e il previsionale",
+    body: (
+      <p>
+        Per chiudere il sabato ti farò vedere come si costruisce un team: a chi passare una parte del lavoro, quanto
+        chiedere e come tenerlo organizzato (e di errori, credimi, ne ho fatti parecchi).
+        <br />
+        Poi faremo il previsionale:{" "}
         <strong>come si decide che fatturato fare nel 2027, con quali offerte e dove portare la tua azienda</strong>.
       </p>
     ),
@@ -551,7 +563,7 @@ function VideoB() {
 
 /* ================================================================ 4. Filtro d'apertura */
 
-function FilterA() {
+export function FilterA() {
   const strip = [
     { src: proof2, alt: "Partecipanti all'edizione 2026 di Ambiziosa" },
     { src: proof11, alt: "Una partecipante prende appunti ad Ambiziosa 2026" },
@@ -587,12 +599,19 @@ function FilterA() {
             Ah, dentro ogni imprenditrice ci sono due parti.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <p className="rounded-3xl bg-secondary p-6 text-base leading-relaxed text-ink/80 sm:p-8 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-primary">
-              {GUERRIERA}
-            </p>
-            <p className="rounded-3xl border-2 border-primary/50 bg-card p-6 text-base leading-relaxed text-foreground/80 sm:p-8 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-[var(--gold-text)]">
-              {ANGELO}
-            </p>
+            {/* Le due foto manifesto di Greta La Rosa accanto a guerriera e angelo. */}
+            <div className="grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-3xl bg-secondary p-5 sm:grid-cols-[9rem_1fr] sm:p-7">
+              <PhotoPh label="foto guerriera" dark className="aspect-[3/4] w-full rounded-2xl !p-1.5" />
+              <p className="text-base leading-relaxed text-ink/80 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-primary">
+                {GUERRIERA}
+              </p>
+            </div>
+            <div className="grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-3xl border-2 border-primary/50 bg-card p-5 sm:grid-cols-[9rem_1fr] sm:p-7">
+              <PhotoPh label="foto angelo" className="aspect-[3/4] w-full rounded-2xl !p-1.5" />
+              <p className="text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-[var(--gold-text)]">
+                {ANGELO}
+              </p>
+            </div>
           </div>
           <p className="mt-8 text-center text-lg text-foreground">Ora, scommetto che oggi in te lavora SOLO la guerriera.</p>
           <p className="mt-2 text-center italic text-foreground/70">Ne riparliamo più giù, promesso.</p>
@@ -703,7 +722,7 @@ function StepsRising() {
   );
 }
 
-function AfterA() {
+export function AfterA() {
   return (
     <section className="bg-background px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
@@ -846,7 +865,7 @@ function BuildA() {
   );
 }
 
-function BuildB() {
+export function BuildB() {
   const tones = ["bg-background", "bg-card", "bg-secondary", "bg-card"];
   return (
     <section>

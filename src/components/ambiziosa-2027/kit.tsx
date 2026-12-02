@@ -13,7 +13,7 @@ export const PRESENTATION_VIDEO_EMBED: string | null = null;
 // SEGNAPOSTO: foto dell'hotel con il cielo azzurro (import da src/assets), quando c'è.
 export const HOTEL_PHOTO: string | null = null;
 
-export const MICROCOPY = "100 posti in tutto · prezzi IVA inclusa · early ticket fino al 31 dicembre";
+export const MICROCOPY = "100 posti in tutto · da 321 € IVA inclusa, anche a rate · early ticket fino al 31 dicembre";
 
 /* ---------------------------------------------------------------- Utilità */
 
