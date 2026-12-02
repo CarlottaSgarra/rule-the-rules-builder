@@ -1087,12 +1087,12 @@ function TicketsC() {
   );
 }
 
-function TicketsD() {
+export function TicketsD() {
   // Biglietti con la testata colorata e il bordo smerlato (come Marketers Village): prezzo grande al centro, poi le voci.
   const heads = ["bg-[#e9e1d3] text-[#282828]", "text-[#282828]", "bg-secondary text-ink"];
   const tilt = ["md:-rotate-2", "md:-translate-y-4", "md:rotate-2"];
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
+    <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">

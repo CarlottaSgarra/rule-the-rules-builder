@@ -11,6 +11,7 @@ import {
   useInView,
   useIsDesktop,
   useReducedMotion,
+  LogoGradini,
 } from "@/components/ambiziosa-2027/kit";
 import { AfterA, BuildB, FilterA } from "@/components/ambiziosa-2027/varianti/gruppo-1";
 import {
@@ -25,7 +26,7 @@ import {
   ClosingB,
   FaqA,
   LocationA,
-  TicketsA,
+  TicketsD,
   VipA,
   WorkbookA,
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
@@ -101,8 +102,8 @@ function Header() {
       <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-primary bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#top" className="min-w-0">
-            <span className="block whitespace-nowrap font-display text-lg leading-none text-foreground sm:text-2xl">
-              Ambiziosa <span className={GOLD}>2027</span>
+            <span className="block whitespace-nowrap text-lg leading-none sm:text-2xl">
+              <LogoGradini />
             </span>
             <span className="mt-1 block whitespace-nowrap font-condensed text-[10px] uppercase tracking-[0.14em] text-foreground/60 sm:text-xs sm:tracking-[0.18em]">
               <span className="sm:hidden">6 e 7 febbraio 2027 · Genova</span>
@@ -488,7 +489,9 @@ function Footer() {
     >
       <div className="mx-auto max-w-3xl space-y-6">
         <p className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-0">
-          <span className="font-display text-xl text-primary">Ambiziosa 2027</span>
+          <span className="text-2xl">
+            <LogoGradini dark />
+          </span>
           <span className="mx-2 text-ink/40 max-sm:hidden" aria-hidden>
             ·
           </span>
@@ -550,7 +553,7 @@ function Ambiziosa2027() {
         <SpeedDate />
         <VipA />
         <WorkbookA />
-        <TicketsA />
+        <TicketsD />
         <LocationA />
         <Meals />
         <FaqA />

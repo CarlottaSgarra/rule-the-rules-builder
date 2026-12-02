@@ -274,3 +274,34 @@ export type VariantSection = {
   chiara: string; // cosa del design attuale è uguale alla pagina di Chiara
   variants: Variant[];
 };
+
+// Logo Ambiziosa (variante Gradini): tre gradini oro, una lineetta, la scritta AMBIZIOSA in oro.
+export function LogoGradini({ dark = false, year = true, className = "" }: { dark?: boolean; year?: boolean; className?: string }) {
+  const stops = dark ? ["#b8914a", "#f0dca6", "#c9a45c"] : ["#8a6a2c", "#c9a45c", "#9a7634"];
+  const text = dark
+    ? "linear-gradient(100deg,#b8914a 0%,#e6cf95 45%,#c9a45c 70%,#b8914a 100%)"
+    : "linear-gradient(100deg,#8a6a2c 0%,#b8914a 50%,#9a7634 100%)";
+  const id = dark ? "logo-gradini-d" : "logo-gradini-l";
+  return (
+    <span className={`inline-flex items-center gap-[0.28em] leading-none ${className}`}>
+      <svg viewBox="0 0 100 100" className="h-[0.62em] w-[0.62em] shrink-0" aria-hidden>
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={stops[0]} />
+            <stop offset=".5" stopColor={stops[1]} />
+            <stop offset="1" stopColor={stops[2]} />
+          </linearGradient>
+        </defs>
+        <path fill={`url(#${id})`} d="M0 100 V72 H30 V44 H60 V16 H100 V100 Z" />
+      </svg>
+      <span className="h-[0.8em] w-px shrink-0 opacity-50" style={{ background: stops[2] }} aria-hidden />
+      <span
+        className="font-display uppercase tracking-[-0.01em]"
+        style={{ backgroundImage: text, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
+      >
+        Ambiziosa
+        {year && <span className="ml-[0.25em] font-condensed font-normal tracking-[0.08em]">2027</span>}
+      </span>
+    </span>
+  );
+}
