@@ -10,10 +10,32 @@ type Biglietto = "standard" | "vip" | "premium";
 // Prezzo pieno dei biglietti (lo stesso della pagina pubblica).
 const PIENO: Record<Biglietto, number> = { standard: 357, vip: 427, premium: 857 };
 
-// [DA CONFERMARE] Nomi dei tag su Systeme per ogni gruppo (si confrontano senza maiuscole).
+// Tag su Systeme per ogni gruppo, letti dall'account di Carlotta il 02/12/2026
+// (si confrontano senza maiuscole). [DA CONFERMARE con Andrea]
 const TAG_GRUPPO: Record<Gruppo, string[]> = {
-  lista: ["DA-CONFERMARE-tag-lista-attesa-ambiziosa-2027"],
-  clienti: ["DA-CONFERMARE-tag-clienti", "DA-CONFERMARE-tag-partecipanti-ambiziosa-2026"],
+  lista: ["AMBIZIOSA - LISTA ATTESA OPTIN"],
+  clienti: [
+    // Partecipanti di Ambiziosa 2026
+    "AMBIZIOSA STANDARD",
+    "AMBIZIOSA VIP",
+    // Acquisti dei prodotti di Carlotta
+    "RTR26 - PURCHASE STANDARD",
+    "RTR26 - PURCHASE VIP",
+    "RTR26 - PURCHASE UPSELL 2",
+    "The Roadmap 2026 ACQUISTO",
+    "The Roadmap 2026 ACQUISTO VIP",
+    "The Roadmap VIP UPSELL STORYGOLD",
+    "The Content Playbook PURCHASE",
+    "Identity Code PURCHASE",
+    "STORY GOLD Acquisto",
+    "Story Gold AI ED. ACQUISTO",
+    "Clients Attraction UPSELL",
+    "CALL 1:1 UPSELL",
+    "Lady Offer UPSELL",
+    "LCK ACQUISTO",
+    "STGLD + LCK ORDER BUMP",
+    "Legacy (Authentica + Masterclass + LOffer Acquisto + LCK Optin)",
+  ],
 };
 
 // Se un contatto ha più tag vale il gruppo con lo sconto più forte.
