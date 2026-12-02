@@ -1,3 +1,1179 @@
-import type { VariantSection } from "@/components/ambiziosa-2027/kit";
+import { useState } from "react";
+import {
+  Appear,
+  BookCta,
+  Eyebrow,
+  GOLD,
+  GoldButton,
+  HOTEL_PHOTO,
+  P_DARK,
+  P_LIGHT,
+  Ph,
+  TICKET_LINKS,
+  type VariantSection,
+} from "@/components/ambiziosa-2027/kit";
+import carlottaStage from "@/assets/carlotta-presenting.jpg";
+import carlottaPointing from "@/assets/carlotta-pointing.jpg";
+import proof3 from "@/assets/social-proof-3.jpg";
+import proof5 from "@/assets/social-proof-5.jpg";
+import proof8 from "@/assets/social-proof-8.jpg";
+import proof13 from "@/assets/social-proof-13.jpg";
 
-export const GRUPPO_3: VariantSection[] = [];
+/* Varianti delle sezioni 16, 17, 18, 19, 21 e 22. Copy identico a src/routes/ambiziosa-2027.tsx:
+   cambia solo l'impaginazione. */
+
+/* ============================================================ Copy condiviso */
+
+const VIP_ITEMS: React.ReactNode[] = [
+  <>
+    <strong>Un posto nelle prime file.</strong> <Ph dark inline>se vale solo per la formazione del sabato</Ph>
+  </>,
+  <>
+    <strong>Le registrazioni</strong> degli interventi.{" "}
+    <Ph dark inline>cosa viene registrato e per quanto tempo resta disponibile</Ph>
+  </>,
+  <>
+    <strong>Tutti i miei corsi</strong>:{" "}
+    <Ph dark inline kind="DA FORNIRE">elenco dei corsi di Carlotta su Systeme, da Andrea</Ph>
+  </>,
+  <>
+    <strong>La call del workbook</strong>, qualche giorno dopo l'evento.
+  </>,
+];
+
+const CALL_STEPS: React.ReactNode[] = [
+  <>La domenica compili il workbook con il tuo gruppo.</>,
+  <>
+    Qualche giorno dopo l'evento lo riprendiamo insieme in call.{" "}
+    <Ph dark inline>data, durata e se la call è individuale o di gruppo</Ph>
+  </>,
+  <>Il team lo corregge.</>,
+  <>Torni al lavoro con il workbook corretto.</>,
+];
+
+const PREMIUM_ITEMS: React.ReactNode[] = [
+  <>
+    <strong>Tutto quello che c'è nel VIP.</strong>
+  </>,
+  <>
+    <strong>Il privé</strong>, dal vivo all'evento. <Ph dark inline>cosa succede nel privé, quando e per quanto tempo</Ph>
+  </>,
+  <>
+    <strong>La mastermind</strong>: tre ore online, di gruppo, dopo l'evento.{" "}
+    <Ph dark inline>data della mastermind e chi partecipa</Ph>
+  </>,
+];
+
+type Ticket = {
+  n: string;
+  name: string;
+  full: string;
+  price: string;
+  features: string[];
+  cta: string;
+  href: string;
+  badge?: string;
+};
+
+const TICKETS: Ticket[] = [
+  {
+    n: "01",
+    name: "Standard",
+    full: "357 €",
+    price: "321 €",
+    features: [
+      "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica",
+      "Il workbook con gli esercizi della domenica sui temi del sabato",
+      "Il pranzo del sabato e l'aperitivo della domenica",
+      "Lo speed date del sabato sera",
+      "Il gruppo WhatsApp riservato a chi ha il biglietto",
+    ],
+    cta: "Prenota lo Standard",
+    href: TICKET_LINKS.standard,
+  },
+  {
+    n: "02",
+    name: "VIP",
+    full: "427 €",
+    price: "384 €",
+    features: [
+      "Tutto quello che c'è nello Standard",
+      "Un posto nelle prime file",
+      "Le registrazioni degli interventi",
+      "Tutti i corsi di Carlotta",
+      "La call del workbook, qualche giorno dopo l'evento, con la correzione del team",
+    ],
+    cta: "Prenota il VIP",
+    href: TICKET_LINKS.vip,
+  },
+  {
+    n: "03",
+    name: "Premium",
+    full: "857 €",
+    price: "771 €",
+    features: [
+      "Tutto quello che c'è nel VIP",
+      "Il privé, dal vivo all'evento",
+      "La mastermind di gruppo di tre ore, online, dopo l'evento",
+    ],
+    cta: "Prenota il Premium",
+    href: TICKET_LINKS.premium,
+    badge: "Solo 10 posti",
+  },
+];
+
+// Righe della tabella di confronto: le voci dei tre biglietti senza i "tutto quello che c'è".
+const COMPARE_ROWS: { label: string; from: 0 | 1 | 2 }[] = [
+  ...TICKETS[0]!.features.map((label) => ({ label, from: 0 as const })),
+  ...TICKETS[1]!.features.slice(1).map((label) => ({ label, from: 1 as const })),
+  ...TICKETS[2]!.features.slice(1).map((label) => ({ label, from: 2 as const })),
+];
+
+function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
+  const c = align === "center";
+  return (
+    <Appear>
+      <h2
+        className={`max-w-3xl font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl ${c ? "mx-auto text-center" : ""}`}
+      >
+        Scegli il tuo biglietto per <span className={GOLD}>Ambiziosa 2027</span>.
+      </h2>
+      <p className={`mt-6 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
+        I posti sono 100 in tutto: ho voluto un evento piccolo, con gruppi di lavoro ristretti, così nessuna si perde in
+        sala.
+      </p>
+      <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
+        <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
+          Early ticket fino al 31 dicembre 2026 · -10% per la community
+        </span>
+        <p className="text-sm italic leading-relaxed text-foreground/75 sm:text-base">
+          Il -10% della community vale per tutte le prenotazioni fatte da questa pagina.
+        </p>
+        <Ph className="max-w-2xl text-left">
+          che lo sconto del 10% finisca il 31 dicembre e quali prezzi valgono dal 1° gennaio 2027
+        </Ph>
+      </div>
+    </Appear>
+  );
+}
+
+function TicketsOutro() {
+  return (
+    <Appear className="mt-10">
+      <Ph kind="DA FORNIRE" className="mx-auto max-w-2xl">
+        link di pagamento dei tre biglietti (ora i bottoni puntano a un link segnaposto)
+      </Ph>
+      <p className="mt-8 text-center text-base leading-relaxed text-foreground/80 sm:text-lg">
+        Hai un dubbio prima di scegliere?{" "}
+        <a href="#domande" className="font-medium text-foreground underline decoration-[#9a7634] decoration-2 underline-offset-4">
+          Leggi le domande frequenti
+        </a>
+      </p>
+    </Appear>
+  );
+}
+
+type Faq = { q: string; a: React.ReactNode };
+
+const FAQS: Faq[] = [
+  {
+    q: "Quando e dove si svolge Ambiziosa 2027?",
+    a: (
+      <p>
+        Sabato 6 e domenica 7 febbraio 2027 a Genova, in <Ph inline>nome e indirizzo dell'hotel</Ph>.
+      </p>
+    ),
+  },
+  {
+    q: "A che ora si inizia e si finisce?",
+    a: (
+      <p>
+        Il sabato dalle 9:30 alle 18, con lo speed date dalle 19:30.
+        <br />
+        La domenica dalle 9 alle 16, poi l'aperitivo con il team.
+      </p>
+    ),
+  },
+  {
+    q: "Sono agli inizi: ha senso che venga?",
+    a: (
+      <p>
+        Sì, se hai la visione in grande.
+        <br />
+        Anzi, Ambiziosa ti dà già tutta la strada tracciata e ti fa evitare un sacco di errori.
+        <br />
+        Se invece non hai ancora venduto niente, per ora ti conviene partire dai primi clienti.
+      </p>
+    ),
+  },
+  {
+    q: "I miei numeri sono ancora piccoli: non è un passo troppo grande?",
+    a: (
+      <p>
+        È proprio quando i numeri sono piccoli che conviene sapere dove stai andando.
+        <br />
+        Io la struttura l'ho capita dopo un F24 da 51 mila euro: se le scelte le fai prima, le decidi tu.
+      </p>
+    ),
+  },
+  {
+    q: "Ho la giornata già piena: dove li trovo due giorni?",
+    a: (
+      <p>
+        Ti capisco, è la giornata della guerriera.
+        <br />
+        Sono un sabato e una domenica di febbraio, quindi puoi bloccarli in agenda già da adesso.
+        <br />
+        Però una struttura che regge è proprio quella che ti restituisce il tempo che adesso non hai.
+      </p>
+    ),
+  },
+  {
+    q: "Vengo da sola: mi troverò bene?",
+    a: (
+      <p>
+        Sì.
+        <br />
+        Prima dell'evento entrerai nel gruppo WhatsApp di chi ha il biglietto, il sabato sera ci sarà lo speed date e la
+        domenica lavorerai in gruppo.
+        <br />
+        Insomma, ci arrivi da sola ma ti ritrovi già in compagnia di persone con il tuo stesso obiettivo.
+      </p>
+    ),
+  },
+  {
+    q: "Cosa devo portare?",
+    a: (
+      <p>
+        Il computer, perché ti servirà per tutta la giornata.
+        <br />
+        Il resto te lo diamo noi.
+      </p>
+    ),
+  },
+  {
+    q: "Il pranzo è incluso?",
+    a: <p>Sì, il pranzo del sabato e l'aperitivo della domenica sono inclusi in tutti i biglietti.</p>,
+  },
+  {
+    q: "Dove posso dormire?",
+    a: (
+      <p>
+        Ci sono degli hotel convenzionati: <Ph inline kind="DA FORNIRE">elenco degli hotel e come prenotare</Ph>.
+      </p>
+    ),
+  },
+  {
+    q: "E se poi non posso più venire?",
+    a: (
+      <>
+        <p>Puoi cambiare il nome sul biglietto e mandare al tuo posto un'altra persona.</p>
+        <Ph className="mt-3">con Carlotta: cambio nome, entro quando e come si chiede; rimborso sì o no</Ph>
+      </>
+    ),
+  },
+  {
+    q: "I prezzi sono IVA inclusa?",
+    a: <p>Sì, tutti i prezzi che vedi in questa pagina sono IVA inclusa.</p>,
+  },
+];
+
+// Gruppi della variante 21A: indici delle domande in FAQS.
+const FAQ_GROUPS: { label: string; items: number[] }[] = [
+  { label: "Logistica", items: [0, 1, 6, 7, 8] },
+  { label: "Fa per me?", items: [2, 3, 4, 5] },
+  { label: "Il biglietto", items: [9, 10] },
+];
+
+function ClosingText({ dark = true }: { dark?: boolean }) {
+  return (
+    <div className={`space-y-5 ${dark ? P_DARK : P_LIGHT}`}>
+      <p>L'anno scorso ho fatto la prima edizione e quest'anno la rifaccio.</p>
+      <p>Questa volta l'ho voluta più pratica, con meno palco e più tempo per lavorare insieme.</p>
+      <p>
+        È per chi ha già dei clienti e vuole un'azienda che regga, per chi preferisce decidere con altre persone accanto
+        invece che da sola alle 23 e per chi vuole far crescere il fatturato senza perdere se stessa (e divertendosi
+        ancora un po').
+      </p>
+      <p>
+        Porta la guerriera, che ti è servita tanto.
+        <br />
+        Questa volta però portati dietro anche l'angelo.
+      </p>
+      <p>Ci vediamo a Genova.</p>
+    </div>
+  );
+}
+
+// Firma "a mano": Svetze inclinata con un ricciolo d'oro disegnato sotto.
+function Signature({ dark = true, className = "" }: { dark?: boolean; className?: string }) {
+  return (
+    <div className={`inline-block -rotate-3 ${className}`}>
+      <p className={`font-display text-5xl italic leading-none sm:text-6xl ${dark ? "text-ink" : "text-foreground"}`}>
+        Carlotta 🌷
+      </p>
+      <svg viewBox="0 0 220 24" className="mt-1 h-5 w-48 text-primary" fill="none" aria-hidden>
+        <path d="M4 16 C 50 2, 90 24, 130 12 S 200 4, 216 14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
+/* ============================================================ 16. VIP e Premium */
+
+function VipA() {
+  // Striscia di foto a tutta larghezza, poi i due biglietti fianco a fianco e la call come percorso orizzontale.
+  return (
+    <section className="bg-secondary pb-24 sm:pb-32">
+      <div className="grid grid-cols-4 gap-1" aria-hidden={false}>
+        {[
+          [proof8, "Partecipanti di Ambiziosa 2026 in sala"],
+          [proof3, "Momento di confronto ad Ambiziosa 2026"],
+          [proof5, "Partecipanti di Ambiziosa 2026"],
+          [proof13, "Partecipanti in ascolto ad Ambiziosa 2026"],
+        ].map(([src, alt]) => (
+          <img key={src} src={src} alt={alt} className="h-28 w-full object-cover sm:h-56" loading="lazy" />
+        ))}
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
+        <Appear className="max-w-3xl">
+          <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary sm:text-sm">
+            Solo per i biglietti VIP e Premium
+          </p>
+          <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
+            Con VIP e Premium il lavoro continua <span className="text-primary">anche dopo Genova</span>.
+          </h2>
+          <p className={`mt-6 ${P_DARK}`}>
+            Il lavoro della domenica è un inizio.
+            <br />
+            Il bello arriva quando lo applichi e ti vengono i primi dubbi.
+          </p>
+        </Appear>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {[
+            { title: <>Con il biglietto VIP</>, items: VIP_ITEMS },
+            {
+              title: (
+                <>
+                  Con il biglietto Premium, <span className="text-primary">solo 10 posti</span>
+                </>
+              ),
+              items: PREMIUM_ITEMS,
+            },
+          ].map((b, bi) => (
+            <Appear key={bi}>
+              <div className={`h-full rounded-[2rem] p-6 sm:p-8 ${bi === 0 ? "bg-ink/[0.06]" : "border border-primary/50"}`}>
+                <h3 className="font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">{b.title}</h3>
+                <ul className={`mt-6 space-y-4 ${P_DARK}`}>
+                  {b.items.map((it, i) => (
+                    <li key={i} className="border-t border-ink/10 pt-4">
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Appear>
+          ))}
+        </div>
+        <Appear className="mt-14">
+          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/70 sm:text-sm">
+            Come funziona la call del workbook:
+          </p>
+          <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
+            <span className="absolute left-0 right-0 top-4 hidden h-px bg-primary/40 md:block" aria-hidden />
+            {CALL_STEPS.map((t, i) => (
+              <li key={i} className="relative flex gap-4 md:block">
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-condensed text-sm font-semibold text-[#282828]">
+                  {i + 1}
+                </span>
+                <p className="text-base leading-relaxed text-ink/80 md:mt-4">{t}</p>
+              </li>
+            ))}
+          </ol>
+        </Appear>
+        <div className="mt-14">
+          <BookCta dark align="left" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VipB() {
+  // Interruttore VIP / Premium: si legge un biglietto alla volta, con una sola foto tonda accanto al titolo.
+  const [tab, setTab] = useState<"vip" | "premium">("vip");
+  return (
+    <section className="bg-background px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-4xl">
+        <Appear>
+          <div className="flex items-center gap-4">
+            <img src={proof3} alt="Momento di confronto ad Ambiziosa 2026" className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20" />
+            <Eyebrow>Solo per i biglietti VIP e Premium</Eyebrow>
+          </div>
+          <h2 className="mt-6 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+            Con VIP e Premium il lavoro continua <span className={GOLD}>anche dopo Genova</span>.
+          </h2>
+          <p className={`mt-6 ${P_LIGHT}`}>
+            Il lavoro della domenica è un inizio.
+            <br />
+            Il bello arriva quando lo applichi e ti vengono i primi dubbi.
+          </p>
+        </Appear>
+        <div className="mt-10 inline-flex rounded-full bg-card p-1.5" role="tablist">
+          {(["vip", "premium"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              onClick={() => setTab(k)}
+              className={`rounded-full px-5 py-2.5 font-condensed text-xs uppercase tracking-[0.16em] transition-colors sm:px-8 sm:text-sm ${
+                tab === k ? "bg-secondary text-ink" : "text-foreground/70 hover:text-foreground"
+              }`}
+            >
+              {k === "vip" ? "VIP" : "Premium"}
+            </button>
+          ))}
+        </div>
+        <div className="mt-6 rounded-[2rem] bg-secondary p-6 text-ink sm:p-10">
+          {tab === "vip" ? (
+            <>
+              <h3 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">Con il biglietto VIP</h3>
+              <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${P_DARK}`}>
+                {VIP_ITEMS.map((it, i) => (
+                  <li key={i} className="rounded-2xl bg-ink/[0.05] p-4">
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 font-condensed text-xs uppercase tracking-[0.2em] text-primary sm:text-sm">
+                Come funziona la call del workbook:
+              </p>
+              <ol className="mt-5 space-y-3">
+                {CALL_STEPS.map((t, i) => (
+                  <li key={i} className="flex items-baseline gap-4 text-base leading-relaxed text-ink/80 sm:text-lg">
+                    <span className="font-condensed text-2xl font-semibold text-primary">{i + 1}</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <>
+              <h3 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
+                Con il biglietto Premium, <span className="text-primary">solo 10 posti</span>
+              </h3>
+              <ul className={`mt-6 grid gap-4 ${P_DARK}`}>
+                {PREMIUM_ITEMS.map((it, i) => (
+                  <li key={i} className="rounded-2xl bg-ink/[0.05] p-4">
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+        <div className="mt-10">
+          <BookCta align="left" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ 17. Workbook */
+
+function WorkbookDoc({ dark = false }: { dark?: boolean }) {
+  // Un foglio "Notion" che contiene il testo, senza mockup a parte.
+  return (
+    <div className={`rounded-[2rem] shadow-2xl ${dark ? "bg-background" : "bg-white"} overflow-hidden`}>
+      <div className="h-28 sm:h-40" style={{ backgroundImage: "var(--gradient-gold)" }} aria-hidden />
+      <div className="px-6 pb-8 sm:px-12 sm:pb-12">
+        <span className="-mt-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-md" aria-hidden>
+          📓
+        </span>
+        <Eyebrow className="mt-6">Per tutti i biglietti</Eyebrow>
+        <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+          Il workbook con cui <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>.
+        </h2>
+        <div className={`mt-8 space-y-4 ${P_LIGHT}`}>
+          {[
+            <>Che tu scelga lo Standard, il VIP o il Premium, il workbook ce l'hai.</>,
+            <>
+              L'abbiamo costruito io e il mio team su Notion.
+              <br />
+              Per quasi tutti i temi del sabato c'è un esercizio che farai la domenica, al computer, nel laboratorio pratico
+              in gruppo.
+            </>,
+            <>
+              Te lo consegneremo il sabato, alla fine dell'ora di domande e risposte.
+              <br />
+              La domenica lo compilerai insieme al tuo gruppo.
+            </>,
+            <>
+              Quando chiuderai il computer, alle 16, <strong>avrai in mano il workbook compilato</strong>, scritto da te e
+              discusso con il tuo gruppo.
+            </>,
+          ].map((t, i) => (
+            <div key={i} className="flex gap-3">
+              <span className="mt-1.5 h-4 w-4 shrink-0 rounded border-2 border-[#9a7634]" aria-hidden />
+              <p>{t}</p>
+            </div>
+          ))}
+        </div>
+        <Ph className="mt-6">domenica su propria azienda o su progetti definiti prima, da Carlotta</Ph>
+        <Ph kind="DA FORNIRE" className="mt-4">
+          mockup del workbook su Notion
+        </Ph>
+      </div>
+    </div>
+  );
+}
+
+function WorkbookA() {
+  return (
+    <section className="bg-card px-5 py-24 sm:py-32">
+      <Appear className="mx-auto max-w-3xl">
+        <WorkbookDoc />
+        <div className="mt-12">
+          <BookCta />
+        </div>
+      </Appear>
+    </section>
+  );
+}
+
+function WorkbookB() {
+  // Il percorso del workbook in tre momenti, con il mockup a tutta larghezza sotto.
+  const steps: { when: string; text: React.ReactNode }[] = [
+    {
+      when: "Sabato",
+      text: <>Te lo consegneremo il sabato, alla fine dell'ora di domande e risposte.</>,
+    },
+    { when: "Domenica", text: <>La domenica lo compilerai insieme al tuo gruppo.</> },
+    {
+      when: "Alle 16",
+      text: (
+        <>
+          Quando chiuderai il computer, alle 16, <strong>avrai in mano il workbook compilato</strong>, scritto da te e
+          discusso con il tuo gruppo.
+        </>
+      ),
+    },
+  ];
+  return (
+    <section className="bg-background px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <Appear className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-16">
+          <div>
+            <Eyebrow>Per tutti i biglietti</Eyebrow>
+            <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+              Il workbook con cui <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>.
+            </h2>
+          </div>
+          <div className={`space-y-4 ${P_LIGHT}`}>
+            <p>Che tu scelga lo Standard, il VIP o il Premium, il workbook ce l'hai.</p>
+            <p>
+              L'abbiamo costruito io e il mio team su Notion.
+              <br />
+              Per quasi tutti i temi del sabato c'è un esercizio che farai la domenica, al computer, nel laboratorio
+              pratico in gruppo.
+            </p>
+          </div>
+        </Appear>
+        <Ph className="mt-8 max-w-xl">domenica su propria azienda o su progetti definiti prima, da Carlotta</Ph>
+        <ol className="mt-14 grid gap-4 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <Appear key={s.when}>
+              <li className={`h-full rounded-[2rem] p-6 sm:p-8 ${i === 2 ? "bg-secondary text-ink" : "bg-card"}`}>
+                <p className={`font-condensed text-4xl font-semibold uppercase tracking-wide ${i === 2 ? "text-primary" : GOLD}`}>
+                  {s.when}
+                </p>
+                <p className={`mt-4 ${i === 2 ? P_DARK : P_LIGHT}`}>{s.text}</p>
+              </li>
+            </Appear>
+          ))}
+        </ol>
+        <div
+          className="mt-6 flex min-h-48 items-center justify-center rounded-[2rem] p-6"
+          style={{ backgroundImage: "repeating-linear-gradient(135deg, rgb(40 40 40 / 0.05) 0 12px, transparent 12px 24px)" }}
+        >
+          <Ph kind="DA FORNIRE" className="max-w-sm">
+            mockup del workbook su Notion
+          </Ph>
+        </div>
+        <div className="mt-12">
+          <BookCta />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ 18. Biglietti */
+
+function Check({ on, dark = false }: { on: boolean; dark?: boolean }) {
+  return on ? (
+    <span
+      className={`inline-flex h-7 w-7 items-center justify-center rounded-full ${dark ? "bg-primary text-[#282828]" : "bg-[#282828] text-primary"}`}
+      aria-label="incluso"
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+        <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  ) : (
+    <span className="inline-block h-px w-4 bg-foreground/25" aria-label="non incluso" />
+  );
+}
+
+function TicketsA() {
+  // Tabella di confronto: righe di voci, tre colonne di spunte, prezzi e bottoni in testa.
+  return (
+    <section className="bg-card px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <TicketsIntro />
+        <Appear className="mt-14">
+          {/* Da computer: tabella vera. */}
+          <div className="hidden overflow-hidden rounded-[2rem] bg-background shadow-xl md:block">
+            <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr]">
+              <div className="p-8" />
+              {TICKETS.map((t, i) => (
+                <div key={t.name} className={`flex flex-col items-start p-6 lg:p-8 ${i === 2 ? "bg-secondary text-ink" : i === 1 ? "bg-primary/15" : ""}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-3xl leading-none lg:text-4xl">{t.name}</h3>
+                    {t.badge ? (
+                      <span className="rounded-full bg-primary px-2.5 py-0.5 font-condensed text-[10px] font-semibold uppercase tracking-[0.14em] text-[#282828]">
+                        {t.badge}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <s className="font-condensed text-base opacity-60">{t.full}</s>
+                    <span className="font-condensed text-4xl font-semibold lg:text-5xl">{t.price}</span>
+                  </p>
+                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] opacity-60">IVA inclusa</p>
+                  <GoldButton href={t.href} className="mt-5 w-full !px-3 !text-xs">
+                    {t.cta}
+                  </GoldButton>
+                </div>
+              ))}
+              {COMPARE_ROWS.map((r) => (
+                <div key={r.label} className="contents">
+                  <div className="border-t border-border px-8 py-4 text-[15px] leading-relaxed text-foreground/85">{r.label}</div>
+                  {[0, 1, 2].map((c) => (
+                    <div
+                      key={c}
+                      className={`flex items-center justify-center border-t px-4 py-4 ${c === 2 ? "border-ink/10 bg-secondary" : c === 1 ? "border-border bg-primary/15" : "border-border"}`}
+                    >
+                      <Check on={c >= r.from} dark={c === 2} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* Da telefono: tre righe di prezzo e la lista con le spunte S V P. */}
+          <div className="md:hidden">
+            <div className="space-y-3">
+              {TICKETS.map((t, i) => (
+                <div key={t.name} className={`rounded-3xl p-5 ${i === 2 ? "bg-secondary text-ink" : i === 1 ? "bg-primary/20" : "bg-background"}`}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-3xl leading-none">{t.name}</h3>
+                    <p className="flex items-baseline gap-2">
+                      <s className="font-condensed text-sm opacity-60">{t.full}</s>
+                      <span className="font-condensed text-3xl font-semibold">{t.price}</span>
+                    </p>
+                  </div>
+                  {t.badge ? (
+                    <span className="mt-2 inline-block rounded-full bg-primary px-2.5 py-0.5 font-condensed text-[10px] font-semibold uppercase tracking-[0.14em] text-[#282828]">
+                      {t.badge}
+                    </span>
+                  ) : null}
+                  <GoldButton href={t.href} className="mt-4 w-full !px-3">
+                    {t.cta}
+                  </GoldButton>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 rounded-3xl bg-background p-5">
+              <div className="grid grid-cols-[1fr_repeat(3,2rem)] gap-x-2 pb-2 font-condensed text-[10px] uppercase tracking-[0.12em] text-foreground/60">
+                <span>IVA inclusa</span>
+                <span className="text-center">Std</span>
+                <span className="text-center">VIP</span>
+                <span className="text-center">Pre</span>
+              </div>
+              {COMPARE_ROWS.map((r) => (
+                <div key={r.label} className="grid grid-cols-[1fr_repeat(3,2rem)] items-center gap-x-2 border-t border-border py-3">
+                  <span className="text-sm leading-snug text-foreground/85">{r.label}</span>
+                  {[0, 1, 2].map((c) => (
+                    <span key={c} className="flex justify-center">
+                      <Check on={c >= r.from} />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Appear>
+        <TicketsOutro />
+      </div>
+    </section>
+  );
+}
+
+function TicketsB() {
+  // Tre livelli impilati come gradini: ogni biglietto è una fascia larga, più scura man mano che sale.
+  const tones = ["bg-background text-foreground", "text-[#282828]", "bg-secondary text-ink"];
+  return (
+    <section className="bg-card px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <TicketsIntro align="left" />
+        <div className="mt-14 space-y-4">
+          {TICKETS.map((t, i) => (
+            <Appear key={t.name}>
+              <article
+                className={`grid gap-6 rounded-[2rem] p-6 shadow-lg sm:p-8 md:grid-cols-[14rem_1fr_15rem] md:items-center md:gap-10 ${tones[i]}`}
+                style={{
+                  marginLeft: `min(${i * 4}%, ${i * 3}rem)`,
+                  ...(i === 1 ? { backgroundImage: "var(--gradient-gold)" } : {}),
+                }}
+              >
+                <div>
+                  <p className="font-condensed text-xs uppercase tracking-[0.2em] opacity-70">{t.n}</p>
+                  <h3 className="mt-2 font-display text-4xl leading-none tracking-tight sm:text-5xl">{t.name}</h3>
+                  {t.badge ? (
+                    <span className="mt-3 inline-block rounded-full bg-primary px-3 py-1 font-condensed text-[11px] font-semibold uppercase tracking-[0.16em] text-[#282828]">
+                      {t.badge}
+                    </span>
+                  ) : null}
+                </div>
+                <ul className="space-y-2">
+                  {t.features.map((f) => (
+                    <li key={f} className="flex gap-3 text-[15px] leading-relaxed opacity-90 sm:text-base">
+                      <span className={`mt-2 h-1.5 w-1.5 shrink-0 rotate-45 ${i === 1 ? "bg-[#282828]" : i === 2 ? "bg-primary" : "bg-[#9a7634]"}`} aria-hidden />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-col gap-3 md:items-end md:text-right">
+                  <p className="flex flex-wrap items-baseline gap-x-2 md:justify-end">
+                    <s className="font-condensed text-lg opacity-60">{t.full}</s>
+                    <span className="font-condensed text-5xl font-semibold leading-none">{t.price}</span>
+                  </p>
+                  <p className="font-condensed text-[11px] uppercase tracking-[0.16em] opacity-60">IVA inclusa</p>
+                  {i === 1 ? (
+                    <div className="rounded-full bg-secondary p-1">
+                      <GoldButton href={t.href} className="w-full !px-4">
+                        {t.cta}
+                      </GoldButton>
+                    </div>
+                  ) : (
+                    <GoldButton href={t.href} className="w-full !px-4">
+                      {t.cta}
+                    </GoldButton>
+                  )}
+                </div>
+              </article>
+            </Appear>
+          ))}
+        </div>
+        <TicketsOutro />
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ 19. Location */
+
+function Sky() {
+  return HOTEL_PHOTO ? (
+    <img src={HOTEL_PHOTO} alt="L'hotel di Ambiziosa 2027 a Genova" className="absolute inset-0 h-full w-full object-cover" />
+  ) : (
+    <div className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]" aria-hidden />
+  );
+}
+
+function LocationTitle() {
+  return (
+    <Appear className="max-w-2xl">
+      <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
+        Ci vediamo a <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">Genova</span>, il 6
+        e 7 febbraio 2027.
+      </h2>
+      <p className="mt-5 text-base leading-loose text-[#282828] sm:text-lg">
+        <Ph inline>nome dell'hotel</Ph> · <Ph inline>indirizzo completo</Ph>
+      </p>
+    </Appear>
+  );
+}
+
+const WHATSAPP_LINE =
+  "Se arrivi da fuori, nel gruppo WhatsApp potrai organizzarti con le altre partecipanti per il viaggio e per dormire.";
+
+function LocationA() {
+  // Cartolina: a sinistra il messaggio, a destra le righe "dell'indirizzo" con date e orari, e il francobollo.
+  return (
+    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+      <Sky />
+      <div className="relative mx-auto max-w-6xl">
+        <LocationTitle />
+        <Appear className="mt-12">
+          <div className="relative rotate-0 rounded-md bg-[#fbfaf6] p-6 shadow-2xl sm:p-10 md:-rotate-1">
+            {/* Francobollo */}
+            <div className="absolute right-5 top-5 flex h-20 w-16 flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#9a7634] bg-[#c9a45c]/15 text-center sm:right-8 sm:top-8 sm:h-24 sm:w-20">
+              <span className="font-display text-sm leading-tight text-[#282828]">Genova</span>
+              <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.12em] text-[#9a7634]">6 · 7 feb</span>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2 md:gap-0">
+              <div className="pr-20 md:border-r md:border-[#282828]/15 md:pr-10">
+                <p className="font-display text-2xl leading-snug text-[#282828] sm:text-3xl">Ambiziosa 2027</p>
+                <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">{WHATSAPP_LINE}</p>
+              </div>
+              <div className="md:pl-10 md:pt-24">
+                {[
+                  <>Sabato 6 e domenica 7 febbraio 2027</>,
+                  <>
+                    <span className="font-semibold">Sabato</span> · Formazione dalle 9:30 alle 18, speed date dalle 19:30
+                  </>,
+                  <>
+                    <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16, poi aperitivo con il team
+                  </>,
+                  <>
+                    <span className="font-semibold">Dormire</span> · Hotel convenzionati:{" "}
+                    <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
+                  </>,
+                ].map((line, i) => (
+                  <p key={i} className="border-b border-[#282828]/25 py-3 text-[15px] leading-relaxed text-[#282828] sm:text-base">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Appear>
+        {!HOTEL_PHOTO ? (
+          <Ph kind="DA FORNIRE" className="mt-10 max-w-md bg-background/85">
+            foto dell'hotel a tutta sezione con cielo azzurro
+          </Ph>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+function LocationB() {
+  // Linea del tempo del weekend in orizzontale (in verticale da telefono), dormire e WhatsApp in due note sotto.
+  const days: { day: string; stops: { time: string; what: string }[] }[] = [
+    {
+      day: "Sabato 6 febbraio",
+      stops: [
+        { time: "9:30", what: "Formazione dalle 9:30 alle 18" },
+        { time: "19:30", what: "speed date dalle 19:30" },
+      ],
+    },
+    {
+      day: "Domenica 7 febbraio",
+      stops: [
+        { time: "9", what: "Laboratorio dalle 9 alle 16" },
+        { time: "16", what: "poi aperitivo con il team" },
+      ],
+    },
+  ];
+  return (
+    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+      <Sky />
+      <div className="relative mx-auto max-w-6xl">
+        <LocationTitle />
+        <Appear className="mt-14">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-6">
+            {days.map((d) => (
+              <div key={d.day}>
+                <p className="font-display text-2xl text-[#282828] sm:text-3xl">{d.day}</p>
+                <ol className="relative mt-6 space-y-6 border-l-2 border-[#282828]/30 pl-6 md:flex md:gap-6 md:space-y-0 md:border-l-0 md:border-t-2 md:pl-0 md:pt-6">
+                  {d.stops.map((s) => (
+                    <li key={s.time} className="relative md:flex-1">
+                      <span
+                        className="absolute -left-[1.95rem] top-1 h-3.5 w-3.5 rounded-full bg-[#282828] ring-4 ring-[#b9daf3] md:-top-[2.05rem] md:left-0"
+                        aria-hidden
+                      />
+                      <p className="font-condensed text-4xl font-semibold leading-none text-[#282828]">{s.time}</p>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">{s.what}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </Appear>
+        <Appear className="mt-12 grid gap-4 md:grid-cols-2">
+          <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
+            <p className="font-display text-xl">Dormire</p>
+            <p className="mt-2">
+              Hotel convenzionati:{" "}
+              <Ph inline kind="DA FORNIRE">elenco degli hotel convenzionati e come prenotare, da Andrea</Ph>
+            </p>
+          </div>
+          <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
+            <p>{WHATSAPP_LINE}</p>
+          </div>
+        </Appear>
+        {!HOTEL_PHOTO ? (
+          <Ph kind="DA FORNIRE" className="mt-10 max-w-md bg-background/85">
+            foto dell'hotel a tutta sezione con cielo azzurro
+          </Ph>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ 21. Domande frequenti */
+
+function FaqA() {
+  // Tre colonne per argomento, con domande e risposte tutte aperte: si scorre con gli occhi.
+  return (
+    <section className="bg-background px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Appear>
+          <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-6xl">
+            Domande <span className={GOLD}>frequenti</span>
+          </h2>
+        </Appear>
+        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          {FAQ_GROUPS.map((g) => (
+            <Appear key={g.label}>
+              <p className="border-b-2 border-[#282828] pb-3 font-condensed text-sm uppercase tracking-[0.2em] text-foreground">
+                {g.label}
+              </p>
+              <div className="divide-y divide-border">
+                {g.items.map((i) => {
+                  const f = FAQS[i]!;
+                  return (
+                    <div key={f.q} className="py-5">
+                      <h3 className="font-display text-lg leading-snug text-foreground sm:text-xl">{f.q}</h3>
+                      <div className="mt-2 text-[15px] leading-relaxed text-foreground/75">{f.a}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </Appear>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FaqB() {
+  // Indice delle domande a sinistra e risposta grande a destra (da telefono: le domande scorrono in orizzontale).
+  const [active, setActive] = useState(0);
+  const f = FAQS[active]!;
+  return (
+    <section className="bg-secondary px-5 py-20 text-ink sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Appear>
+          <h2 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
+            Domande <span className="text-primary">frequenti</span>
+          </h2>
+        </Appear>
+        <div className="mt-10 grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
+          <ol className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:block md:space-y-1 md:overflow-visible md:px-0">
+            {FAQS.map((x, i) => (
+              <li key={x.q} className="shrink-0 snap-start md:shrink">
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`flex w-64 gap-3 rounded-2xl px-4 py-3 text-left text-sm leading-snug transition-colors md:w-full md:text-base ${
+                    i === active ? "bg-primary text-[#282828]" : "bg-ink/[0.05] text-ink/80 hover:bg-ink/10"
+                  }`}
+                >
+                  <span className="font-condensed font-semibold">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{x.q}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-[2rem] bg-background p-6 text-foreground sm:p-10 md:sticky md:top-24 md:self-start">
+            <p className={`font-condensed text-sm uppercase tracking-[0.2em] ${GOLD}`}>
+              Domanda {String(active + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-3 font-display text-2xl leading-snug sm:text-3xl">{f.q}</h3>
+            <div className={`mt-5 ${P_LIGHT}`}>{f.a}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ 22. Chiusura */
+
+function ClosingA() {
+  // Foto di Carlotta a tutta altezza accanto al testo allineato a sinistra e firma inclinata.
+  return (
+    <section className="grid bg-secondary md:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative h-80 md:h-auto">
+        <img src={carlottaPointing} alt="Carlotta durante Ambiziosa" className="absolute inset-0 h-full w-full object-cover object-[50%_25%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#282828] to-transparent md:bg-gradient-to-l" aria-hidden />
+      </div>
+      <Appear className="px-5 py-16 sm:px-10 sm:py-24 md:px-14 lg:px-20">
+        <h2 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
+          Perché ho deciso di rifare <span className="text-primary">Ambiziosa</span>?
+        </h2>
+        <div className="mt-8">
+          <ClosingText />
+        </div>
+        <Signature className="mt-10" />
+      </Appear>
+    </section>
+  );
+}
+
+function ClosingB() {
+  // Titolo enorme a tutta larghezza su chiaro, poi il testo in due colonne con una polaroid di Carlotta appuntata.
+  return (
+    <section className="overflow-hidden bg-card px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <Appear>
+          <h2 className="font-display text-[2.6rem] leading-[1.02] tracking-tight text-foreground sm:text-7xl lg:text-8xl">
+            Perché ho deciso di rifare <span className={GOLD}>Ambiziosa</span>?
+          </h2>
+        </Appear>
+        <div className="mt-14 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+          <Appear>
+            <div className="md:columns-2 md:gap-10 [&_p]:break-inside-avoid">
+              <ClosingText dark={false} />
+            </div>
+            <Signature dark={false} className="mt-10" />
+          </Appear>
+          <Appear>
+            <figure className="mx-auto w-60 rotate-3 bg-white p-3 pb-10 shadow-xl md:w-full">
+              <img src={carlottaStage} alt="Carlotta sul palco ad Ambiziosa" className="aspect-[4/5] w-full object-cover object-[60%_30%]" />
+            </figure>
+          </Appear>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================ Elenco */
+
+export const GRUPPO_3: VariantSection[] = [
+  {
+    n: 16,
+    name: "VIP e Premium",
+    chiara:
+      "masonry di foto a sinistra e testo a destra su fondo scuro, con etichetta dei biglietti in alto: è la stessa impaginazione delle tavole rotonde.",
+    variants: [
+      {
+        key: "A",
+        title: "Striscia di foto e due colonne",
+        idea: "Le foto diventano una striscia a tutta larghezza in testa, VIP e Premium stanno affiancati e la call del workbook è un percorso orizzontale in 4 passi: niente masonry e niente colonna di testo singola.",
+        render: () => <VipA />,
+      },
+      {
+        key: "B",
+        title: "Interruttore VIP / Premium",
+        idea: "Su fondo chiaro si legge un biglietto alla volta con un interruttore: è un pezzo interattivo che Chiara non ha e accorcia la sezione.",
+        render: () => <VipB />,
+      },
+    ],
+  },
+  {
+    n: 17,
+    name: "Workbook",
+    chiara: "mockup del manuale a sinistra e testo con bottone a destra, come il bonus del manuale di 150 pagine.",
+    variants: [
+      {
+        key: "A",
+        title: "La sezione è una pagina di Notion",
+        idea: "Il testo sta dentro un foglio stile Notion con copertina oro, icona e caselle da spuntare: il workbook si vede usandolo, senza mockup a parte.",
+        render: () => <WorkbookA />,
+      },
+      {
+        key: "B",
+        title: "Sabato, domenica, alle 16",
+        idea: "Il workbook raccontato in tre momenti affiancati (l'ultimo scuro, il risultato) e il mockup a tutta larghezza sotto: si legge come un percorso e non come un prodotto.",
+        render: () => <WorkbookB />,
+      },
+    ],
+  },
+  {
+    n: 18,
+    name: "Biglietti",
+    chiara: "tre card uguali a forma di biglietto con tacche e perforazione e quella centrale a colore pieno, come Standard, Round Table e Mastermind.",
+    variants: [
+      {
+        key: "A",
+        title: "Tabella di confronto",
+        idea: "Una tabella con le voci in riga e i tre biglietti in colonna (spunte): si vede subito cosa aggiunge ogni biglietto; da telefono prezzi in alto e lista con spunte S V P.",
+        render: () => <TicketsA />,
+      },
+      {
+        key: "B",
+        title: "Livelli a gradini",
+        idea: "Tre fasce larghe impilate e sfalsate come gradini, dalla chiara allo scuro: il biglietto è un livello da salire e non un tagliando.",
+        render: () => <TicketsB />,
+      },
+    ],
+  },
+  {
+    n: 19,
+    name: "Dove ci vediamo",
+    chiara: "card con tabella etichetta e valore in stile scheda tecnica (date, sabato, domenica, dormire), come la card scura di Chiara.",
+    variants: [
+      {
+        key: "A",
+        title: "Cartolina da Genova",
+        idea: "Sopra il cielo azzurro le informazioni stanno su una cartolina con francobollo: messaggio a sinistra e righe dell'indirizzo a destra, niente tabella.",
+        render: () => <LocationA />,
+      },
+      {
+        key: "B",
+        title: "Linea del tempo del weekend",
+        idea: "Gli orari diventano una linea del tempo con i numeri grandi (9:30, 19:30, 9, 16): si vede la giornata e non si legge una scheda.",
+        render: () => <LocationB />,
+      },
+    ],
+  },
+  {
+    n: 21,
+    name: "Domande frequenti",
+    chiara: "accordion stretto e centrato con titolo centrato sopra, come la FAQ di Chiara.",
+    variants: [
+      {
+        key: "A",
+        title: "Tre colonne per argomento",
+        idea: "Domande divise in Logistica, Fa per me? e Il biglietto (etichette nuove da approvare), con le risposte già aperte: niente accordion.",
+        render: () => <FaqA />,
+      },
+      {
+        key: "B",
+        title: "Indice e risposta grande",
+        idea: "Su fondo scuro, l'elenco delle domande a sinistra e la risposta in una card chiara grande a destra; da telefono le domande scorrono in orizzontale.",
+        render: () => <FaqB />,
+      },
+    ],
+  },
+  {
+    n: 22,
+    name: "Chiusura",
+    chiara: "lettera centrata su fondo scuro con righe brevi e firma sotto, come la chiusura \"Sei Unconventional?\".",
+    variants: [
+      {
+        key: "A",
+        title: "Foto di Carlotta e firma",
+        idea: "Metà sezione è la foto di Carlotta a tutta altezza, il testo è allineato a sinistra e la firma è inclinata con un ricciolo d'oro.",
+        render: () => <ClosingA />,
+      },
+      {
+        key: "B",
+        title: "Titolo gigante e polaroid",
+        idea: "Su chiaro, la domanda a caratteri enormi a tutta larghezza, il testo in due colonne e una polaroid di Carlotta appuntata di lato.",
+        render: () => <ClosingB />,
+      },
+    ],
+  },
+];
