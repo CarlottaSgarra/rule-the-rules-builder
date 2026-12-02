@@ -161,12 +161,11 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
       </p>
       <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
-          Early ticket fino al 31 dicembre 2026 · -10% per la community
+          Early ticket fino al 31 dicembre 2026
         </span>
         <div className="space-y-3 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
           <p>
-            Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31
-            dicembre.
+            Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.
           </p>
           <p>
             Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
@@ -1073,8 +1072,7 @@ function TicketsC() {
           </article>
           <div className="mt-8 space-y-2 text-center text-xs italic leading-relaxed text-ink/65 sm:text-sm">
             <p>
-              Il -10% della community vale per le prenotazioni fatte da questa pagina fino al 31
-              dicembre.
+              Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.
             </p>
             <p>
               Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
@@ -1237,7 +1235,7 @@ function TicketsE() {
 function TicketsF() {
   // I lotti di prezzo in fila (come Connect): l'early ticket è acceso, gennaio e febbraio spenti, e per ogni biglietto i due prezzi a confronto.
   const phases = [
-    { when: "Fino al 31 dicembre 2026", what: "Early ticket · -10% per la community", on: true },
+    { when: "Fino al 31 dicembre 2026", what: "Early ticket", on: true },
     { when: "Da gennaio", what: "Torna il prezzo pieno", on: false },
     { when: "Verso febbraio", what: "Più ci avviciniamo, più il prezzo sale", on: false },
   ];

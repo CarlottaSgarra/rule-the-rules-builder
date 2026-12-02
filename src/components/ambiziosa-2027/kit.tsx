@@ -14,7 +14,7 @@ export const PRESENTATION_VIDEO_EMBED: string | null = null;
 export const HOTEL_PHOTO: string | null = null;
 
 export const MICROCOPY =
-  "100 posti in tutto · da 321 € IVA inclusa, anche a rate · early ticket fino al 31 dicembre";
+  "100 posti in tutto · early ticket fino al 31 dicembre";
 
 /* ---------------------------------------------------------------- Utilità */
 
