@@ -204,10 +204,20 @@ const FAQS: Faq[] = [
   {
     q: "Quando e dove si svolge Ambiziosa 2027?",
     a: (
-      <p>
-        Sabato 6 e domenica 7 febbraio 2027 a Genova, in{" "}
-        <Ph inline>nome e indirizzo della location</Ph>.
-      </p>
+      <>
+        <p>
+          Sabato 6 e domenica 7 febbraio 2027 a Genova, da <strong>Space4Business</strong> in Viale
+          Brigata Bisagno 2/25.
+        </p>
+        <p>
+          Lo speed date del sabato sera è al <strong>Mentelocale Bistrot di Palazzo Ducale</strong>,
+          in Piazza Matteotti 5: sono 15 minuti a piedi.
+        </p>
+        <p>
+          Sei nel pieno centro di Genova e la stazione più comoda è <strong>Genova Brignole</strong>.
+          Se arrivi a Piazza Principe, fai una sola fermata di treno fino a Brignole.
+        </p>
+      </>
     ),
   },
   {
@@ -1334,11 +1344,19 @@ function TicketsF() {
 
 function Sky() {
   return HOTEL_PHOTO ? (
-    <img
-      src={HOTEL_PHOTO}
-      alt="La location di Ambiziosa 2027 a Genova"
-      className="absolute inset-0 h-full w-full object-cover"
-    />
+    <>
+      <img
+        src={HOTEL_PHOTO}
+        alt="La sala di Space4Business a Genova, dove si tiene Ambiziosa 2027"
+        className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+      />
+      {/* Velo chiaro: il titolo scuro resta leggibile sopra la foto */}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-[#fbfaf6]/75 via-[#fbfaf6]/25 to-transparent"
+        aria-hidden
+      />
+    </>
   ) : (
     <div
       className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]"
@@ -1358,11 +1376,25 @@ function LocationTitle() {
         , il 6 e 7 febbraio 2027.
       </h2>
       <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
-        <Ph inline>nome della location</Ph> · <Ph inline>indirizzo completo</Ph>
+        <strong>Space4Business</strong> ·{" "}
+        <a
+          href={MAPS_SPACE4BUSINESS}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-[#282828]/40 underline-offset-4 hover:decoration-[#282828]"
+        >
+          Viale Brigata Bisagno 2/25, Genova
+        </a>
       </p>
     </Appear>
   );
 }
+
+const MAPS_SPACE4BUSINESS =
+  "https://www.google.com/maps/search/?api=1&query=Space4Business%2C+Viale+Brigata+Bisagno+2%2F25%2C+Genova";
+
+export const MAPS_SPEED_DATE =
+  "https://www.google.com/maps/search/?api=1&query=Mentelocale+Bistrot+Palazzo+Ducale%2C+Piazza+Matteotti+5%2C+Genova";
 
 const WHATSAPP_LINE =
   "Se arrivi da fuori, nel gruppo WhatsApp potrai organizzarti con le altre partecipanti per il viaggio e per dormire.";
@@ -1384,11 +1416,22 @@ export function LocationA() {
               </span>
             </div>
             <div className="grid gap-8 md:grid-cols-2 md:gap-0">
-              <div className="pr-20 md:border-r md:border-[#282828]/15 md:pr-10">
-                <p className="font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
-                  Ambiziosa 2027
+              <div className="md:border-r md:border-[#282828]/15 md:pr-10">
+                {/* Solo titolo e prima frase lasciano spazio al francobollo */}
+                <div className="pr-20 md:pr-0">
+                  <p className="font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
+                    Ambiziosa 2027
+                  </p>
+                  <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                    Siamo <strong>nel pieno centro di Genova</strong>, a pochi passi dalla
+                    stazione di <strong>Genova Brignole</strong>: è quella che ti consiglio.
+                  </p>
+                </div>
+                <p className="mt-4 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                  Se il tuo treno arriva a <strong>Genova Piazza Principe</strong>, prendi un
+                  treno regionale e fai <strong>una sola fermata</strong> fino a Brignole.
                 </p>
-                <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                <p className="mt-4 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
                   {WHATSAPP_LINE}
                 </p>
               </div>
@@ -1397,7 +1440,7 @@ export function LocationA() {
                   <>Sabato 6 e domenica 7 febbraio 2027</>,
                   <>
                     <span className="font-semibold">Sabato</span> · Formazione dalle 9:30 alle 18,
-                    speed date dalle 19:30
+                    speed date dalle 19:30 a Palazzo Ducale, a 15 minuti a piedi
                   </>,
                   <>
                     <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16,

@@ -26,6 +26,7 @@ import {
   ClosingB,
   FaqA,
   LocationA,
+  MAPS_SPEED_DATE,
   TicketsD,
   VipA,
   WorkbookA,
@@ -45,6 +46,7 @@ import proof7 from "@/assets/social-proof-7.jpg";
 import proof8 from "@/assets/social-proof-8.jpg";
 import proof11 from "@/assets/social-proof-11.jpg";
 import proof13 from "@/assets/social-proof-13.jpg";
+import fotoSpeedDate from "@/assets/ambiziosa-speed-date-mentelocale.webp";
 
 /* ----------------------------------------------------------------------------
    Sales page dell'evento dal vivo Ambiziosa 2027 (Genova, 6 e 7 febbraio 2027).
@@ -414,46 +416,115 @@ function Reviews() {
 /* ---------------------------------------------------------------- 15. Speed date */
 
 function SpeedDate() {
+  // Cartolina come quella della location: foto del bistrot sotto, a sinistra come funziona, a destra dove e quando.
   const steps = [
     "Ti siedi davanti a un'altra partecipante.",
     "Hai un minuto per raccontarle chi sei e cosa fai, poi tocca a lei.",
     "Finito il tempo si cambia e via con la prossima.",
   ];
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
-      <div className="mx-auto max-w-5xl">
-        <Appear>
-          <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+      <img
+        src={fotoSpeedDate}
+        alt="La sala del Mentelocale Bistrot a Palazzo Ducale, dove si fa lo speed date"
+        className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-[#fbfaf6]/90 via-[#fbfaf6]/65 to-[#fbfaf6]/30"
+        aria-hidden
+      />
+      <div className="relative mx-auto max-w-6xl">
+        <Appear className="max-w-2xl">
+          <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
             Sabato sera conosci le altre imprenditrici{" "}
-            <span className={GOLD}>con lo speed date</span>.
+            <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
+              con lo speed date
+            </span>
+            .
           </h2>
-          <p className={`mx-auto mt-6 max-w-2xl text-center ${P_LIGHT}`}>
-            Al posto della solita serata libera, in cui ognuna finisce a cena con chi conosce già,
-            alle 19:30 ci ritroveremo per lo speed date.
+          <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
+            <strong>Mentelocale Bistrot, Palazzo Ducale</strong> ·{" "}
+            <a
+              href={MAPS_SPEED_DATE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-[#282828]/40 underline-offset-4 hover:decoration-[#282828]"
+            >
+              Piazza Matteotti 5, Genova
+            </a>
           </p>
-          <p className={`mt-8 text-center ${P_LIGHT}`}>Funziona così:</p>
         </Appear>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <Appear key={s}>
-              <li className="h-full rounded-3xl bg-background p-6 sm:p-7">
-                <span
-                  className="flex h-11 w-11 items-center justify-center rounded-full font-condensed text-lg font-semibold text-[#282828]"
-                  style={{ backgroundImage: "var(--gradient-gold)" }}
-                >
-                  {i + 1}
-                </span>
-                <p className="mt-4 text-[15px] leading-relaxed text-foreground sm:text-[17px]">{s}</p>
-              </li>
-            </Appear>
-          ))}
-        </ol>
-        <Appear className="mt-6">
-          <Ph className="mx-auto max-w-2xl">dove si fa lo speed date</Ph>
-          <p className={`mx-auto mt-8 max-w-2xl text-center ${P_LIGHT}`}>
-            Diciamo che è il modo più veloce che conosco per uscire dalla sala con qualche contatto
-            in più (e magari con la tua prossima collaboratrice).
-          </p>
+        <Appear className="mt-12">
+          <div className="relative rounded-md bg-[#fbfaf6] p-6 shadow-2xl sm:p-10 md:rotate-1">
+            {/* Francobollo */}
+            <div className="absolute right-5 top-5 flex h-20 w-16 flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#9a7634] bg-[#c9a45c]/15 text-center sm:right-8 sm:top-8 sm:h-24 sm:w-20">
+              <span className="font-display text-sm leading-tight text-[#282828]">Sabato</span>
+              <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.12em] text-[#9a7634]">
+                ore 19:30
+              </span>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2 md:gap-0">
+              <div className="md:border-r md:border-[#282828]/15 md:pr-10">
+                {/* Solo titolo e prima frase lasciano spazio al francobollo */}
+                <div className="pr-20 md:pr-0">
+                  <p className="font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
+                    Lo speed date
+                  </p>
+                  <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                    Al posto della solita serata libera, in cui ognuna finisce a cena con chi
+                    conosce già, <strong>alle 19:30 ci ritroveremo per lo speed date</strong>.
+                  </p>
+                </div>
+                <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                  <strong>Funziona così:</strong>
+                </p>
+                <ol className="mt-4 space-y-4">
+                  {steps.map((step, i) => (
+                    <li key={step} className="flex gap-4">
+                      <span
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-condensed text-base font-semibold text-[#282828]"
+                        style={{ backgroundImage: "var(--gradient-gold)" }}
+                      >
+                        {i + 1}
+                      </span>
+                      <p className="pt-1 text-[15px] leading-relaxed text-[#282828] sm:text-base">
+                        {step}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="md:pl-10 md:pt-24">
+                {[
+                  <>
+                    <span className="font-semibold">Quando</span> · Sabato 6 febbraio, dalle 19:30
+                  </>,
+                  <>
+                    <span className="font-semibold">Dove</span> · Mentelocale Bistrot, dentro
+                    Palazzo Ducale, in Piazza Matteotti 5
+                  </>,
+                  <>
+                    <span className="font-semibold">Come arrivi</span> · Sono{" "}
+                    <strong>15 minuti a piedi</strong> dalla sala di Ambiziosa, nel pieno centro di
+                    Genova
+                  </>,
+                ].map((line, i) => (
+                  <p
+                    key={i}
+                    className="border-b border-[#282828]/25 py-3 text-[15px] leading-relaxed text-[#282828] sm:text-base"
+                  >
+                    {line}
+                  </p>
+                ))}
+                <p className="mt-6 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
+                  Diciamo che è il modo più veloce che conosco per uscire dalla sala con{" "}
+                  <strong>qualche contatto in più</strong> (e magari con la tua prossima
+                  collaboratrice).
+                </p>
+              </div>
+            </div>
+          </div>
         </Appear>
       </div>
     </section>
