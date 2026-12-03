@@ -80,7 +80,7 @@ function FilterTitle({ className = "" }: { className?: string }) {
 function FilterBody() {
   return (
     <>
-      <p>Così ci capiamo subito.</p>
+      <p>Capiamoci subito.</p>
       <p>
         In qualsiasi evento di marketing ti spiegano i ganci, gli script, i Reel e come scrivere il
         post "giusto".
