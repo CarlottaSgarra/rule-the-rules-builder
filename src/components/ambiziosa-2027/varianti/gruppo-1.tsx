@@ -184,8 +184,8 @@ const PRIMA_DOPO: { ora: React.ReactNode; poi: React.ReactNode }[] = [
   {
     ora: (
       <>
-        <strong>Fai tutto tu</strong>, dai messaggi alle fatture: se ti fermi una settimana si
-        ferma tutto.
+        <strong>Fai tutto tu</strong>, dai messaggi alle fatture: se ti fermi una settimana si ferma
+        tutto.
       </>
     ),
     poi: (
@@ -297,9 +297,18 @@ function AfterStoryEnd() {
         <strong>Mi mancava la struttura</strong> che mi dicesse quanto avrei pagato, quando e cosa
         mi sarebbe rimasto in tasca.
       </p>
+      <AfterClose />
+    </>
+  );
+}
+
+// Chiusura della sezione senza la storia dell'F24.
+function AfterClose() {
+  return (
+    <>
       <p>
-        Ecco perché, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, non è
-        colpa tua.
+        Quindi, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, non è colpa
+        tua.
       </p>
       <p>Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.</p>
       <p>Ti manca la struttura e la struttura si impara.</p>
@@ -892,18 +901,10 @@ export function AfterA() {
         <Appear>
           <PrimaDopo />
         </Appear>
-        <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
-          <Appear className={`space-y-5 ${P_LIGHT}`}>
-            <AfterStoryStart />
-          </Appear>
-          <Appear>
-            <blockquote className="space-y-4 border-l-4 border-primary pl-5 font-display text-xl leading-snug text-foreground sm:text-2xl">
-              <AfterStoryDad />
-            </blockquote>
-          </Appear>
-        </div>
-        <Appear className={`mt-10 max-w-3xl space-y-5 ${P_LIGHT}`}>
-          <AfterStoryEnd />
+        {/* Storia dell'F24 (AfterStoryStart, AfterStoryDad e AfterStoryEnd) tolta il 03/12: Andrea la rivede.
+            Per rimetterla basta sostituire AfterClose con quei tre blocchi. */}
+        <Appear className={`max-w-3xl space-y-5 ${P_LIGHT}`}>
+          <AfterClose />
         </Appear>
       </div>
     </section>
