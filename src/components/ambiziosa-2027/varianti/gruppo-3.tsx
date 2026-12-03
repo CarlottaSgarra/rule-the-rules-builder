@@ -18,9 +18,6 @@ import {
 } from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import proof3 from "@/assets/social-proof-3.jpg";
-import proof5 from "@/assets/social-proof-5.jpg";
-import proof8 from "@/assets/social-proof-8.jpg";
-import proof13 from "@/assets/social-proof-13.jpg";
 
 /* Varianti delle sezioni 16, 17, 18, 19, 21 e 22. Copy identico a src/routes/ambiziosa-2027.tsx:
    cambia solo l'impaginazione. */
@@ -453,26 +450,10 @@ function Signature({ dark = true, className = "" }: { dark?: boolean; className?
 /* ============================================================ 16. VIP e Premium */
 
 export function VipA() {
-  // Striscia di foto a tutta larghezza, poi i due biglietti fianco a fianco e la call come percorso orizzontale.
+  // I due biglietti fianco a fianco e la call come percorso orizzontale (striscia di foto tolta il 03/12: le foto stanno già nello speed date).
   return (
-    <section className="bg-secondary pb-24 sm:pb-32">
-      <div className="grid grid-cols-4 gap-1" aria-hidden={false}>
-        {[
-          [proof8, "Partecipanti di Ambiziosa 2026 in sala"],
-          [proof3, "Momento di confronto ad Ambiziosa 2026"],
-          [proof5, "Partecipanti di Ambiziosa 2026"],
-          [proof13, "Partecipanti in ascolto ad Ambiziosa 2026"],
-        ].map(([src, alt]) => (
-          <img
-            key={src}
-            src={src}
-            alt={alt}
-            className="h-28 w-full object-cover sm:h-56"
-            loading="lazy"
-          />
-        ))}
-      </div>
-      <div className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
+    <section className="bg-secondary py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5">
         <Appear className="max-w-3xl">
           <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary sm:text-sm">
             Solo per i biglietti VIP e Premium
