@@ -1339,25 +1339,29 @@ function TicketsF() {
 /* ============================================================ 19. Location */
 
 function Sky() {
-  // La foto parte a metà cartolina e continua sotto: il titolo resta su fondo chiaro.
-  return HOTEL_PHOTO ? (
-    <div className="absolute inset-x-0 bottom-0 h-[62%] sm:h-[68%]">
-      <img
-        src={HOTEL_PHOTO}
-        alt="Piazza della Vittoria a Genova, a due passi dalla sala di Ambiziosa 2027"
-        className="h-full w-full object-cover object-[center_60%]"
-        loading="lazy"
-      />
-      <p className="absolute bottom-2 right-3 text-[10px] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
-        Piazza della Vittoria · foto di Zairon, CC BY-SA 4.0
-      </p>
-    </div>
-  ) : (
+  // Cielo azzurro dietro la cartolina; la foto di Genova sta dentro la cartolina.
+  return (
     <div
       className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]"
       aria-hidden
     />
   );
+}
+
+function FotoGenova() {
+  return HOTEL_PHOTO ? (
+    <figure className="mt-8">
+      <img
+        src={HOTEL_PHOTO}
+        alt="Piazza della Vittoria a Genova, a due passi dalla sala di Ambiziosa 2027"
+        className="aspect-[4/3] w-full rounded-2xl object-cover"
+        loading="lazy"
+      />
+      <figcaption className="mt-2 text-[11px] text-[#282828]/55">
+        Piazza della Vittoria, a due passi dalla sala · foto di Zairon, CC BY-SA 4.0
+      </figcaption>
+    </figure>
+  ) : null;
 }
 
 function LocationTitle() {
@@ -1397,7 +1401,7 @@ const WHATSAPP_LINE =
 export function LocationA() {
   // Cartolina: a sinistra il messaggio, a destra le righe "dell'indirizzo" con date e orari, e il francobollo.
   return (
-    <section className="relative overflow-hidden bg-background px-5 pb-72 pt-24 sm:pb-72 sm:pt-32">
+    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
       <Sky />
       <div className="relative mx-auto max-w-6xl">
         <LocationTitle />
@@ -1429,6 +1433,7 @@ export function LocationA() {
                 <p className="mt-4 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
                   {WHATSAPP_LINE}
                 </p>
+                <FotoGenova />
               </div>
               <div className="md:pl-10 md:pt-24">
                 {[
@@ -1488,7 +1493,7 @@ function LocationB() {
     },
   ];
   return (
-    <section className="relative overflow-hidden bg-background px-5 pb-72 pt-24 sm:pb-72 sm:pt-32">
+    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
       <Sky />
       <div className="relative mx-auto max-w-6xl">
         <LocationTitle />

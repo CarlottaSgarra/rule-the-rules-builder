@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Appear,
-  BookCta,
   GOLD,
   GoldButton,
   P_LIGHT,
@@ -12,6 +11,7 @@ import {
   useIsDesktop,
   useReducedMotion,
   LogoGradini,
+  MICROCOPY,
 } from "@/components/ambiziosa-2027/kit";
 import { AfterA, BuildB, FilterA } from "@/components/ambiziosa-2027/varianti/gruppo-1";
 import {
@@ -46,10 +46,11 @@ import proof7 from "@/assets/social-proof-7.jpg";
 import proof8 from "@/assets/social-proof-8.jpg";
 import proof11 from "@/assets/social-proof-11.jpg";
 import proof13 from "@/assets/social-proof-13.jpg";
-import fotoSpeedDate from "@/assets/ambiziosa-speed-date-mentelocale.webp";
 import fotoBrindisi from "@/assets/ambiziosa-networking-brindisi.webp";
 import fotoChiacchiere from "@/assets/ambiziosa-networking-chiacchiere.webp";
 import fotoAbbraccio from "@/assets/ambiziosa-networking-abbraccio.webp";
+import sharonCarlottaRidono from "@/assets/ambiziosa-sharon-carlotta-web.jpg";
+import carlottaAbbraccio from "@/assets/carlotta-hug.jpg";
 
 /* ----------------------------------------------------------------------------
    Sales page dell'evento dal vivo Ambiziosa 2027 (Genova, 6 e 7 febbraio 2027).
@@ -220,13 +221,13 @@ function Hero() {
         <img
           src={carlottaStage}
           alt="Carlotta sul palco durante Ambiziosa"
-          className="absolute inset-0 h-full w-full object-cover object-[70%_30%] md:object-[85%_30%]"
+          className="absolute inset-x-0 top-0 h-[30rem] w-full object-cover object-[27%_30%] sm:h-[36rem] sm:object-[35%_30%] [mask-image:linear-gradient(to_bottom,black_65%,transparent)] xl:inset-y-0 xl:left-[30%] xl:h-full xl:w-[70%] xl:object-[30%_30%] xl:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/85 to-[#282828]/30 md:bg-gradient-to-r md:from-[#282828] md:via-[#282828]/90 md:to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/85 to-[#282828]/20 xl:bg-gradient-to-r xl:from-[#282828] xl:via-[#282828]/90 xl:to-transparent"
           aria-hidden
         />
-        <div className="relative w-full px-5 pb-10 pt-56 sm:px-10 sm:pb-16 md:max-w-[min(46rem,60%)] md:py-16">
+        <div className="relative w-full px-5 pb-10 pt-64 sm:px-10 sm:pb-16 sm:pt-[26rem] xl:max-w-[min(46rem,60%)] xl:py-16">
           <Appear>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink/20 pb-4 font-condensed text-xs uppercase tracking-[0.2em] text-ink/75">
               <span className="text-primary">Da freelance ad azienda</span>
@@ -251,7 +252,18 @@ function Hero() {
             </p>
           </Appear>
           <Appear className="mt-8">
-            <BookCta dark align="left" />
+            <div className="flex flex-col items-start gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <GoldButton>Prenota il tuo biglietto</GoldButton>
+                <a
+                  href="#programma"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-full border-2 border-primary px-7 py-3 font-condensed text-sm font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-[#282828] sm:px-10"
+                >
+                  Scopri il programma
+                </a>
+              </div>
+              <p className="text-xs italic leading-relaxed text-ink/70 sm:text-sm">{MICROCOPY}</p>
+            </div>
           </Appear>
         </div>
       </div>
@@ -263,7 +275,7 @@ function Hero() {
 
 function TwoDays() {
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
+    <section id="programma" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
@@ -420,81 +432,65 @@ function Reviews() {
 
 /* ---------------------------------------------------------------- 15. Speed date */
 
+const FOTO_NETWORKING = [
+  { src: fotoChiacchiere, alt: "Due partecipanti che chiacchierano sorridendo" },
+  { src: fotoBrindisi, alt: "Carlotta che brinda con una cliente al tavolo" },
+  { src: proof4, alt: "Partecipanti che si conoscono durante una pausa" },
+  { src: fotoAbbraccio, alt: "Due imprenditrici che si salutano con un abbraccio" },
+  { src: sharonCarlottaRidono, alt: "Sharon e Carlotta che ridono insieme" },
+  { src: carlottaAbbraccio, alt: "Carlotta che abbraccia una partecipante" },
+];
+
+// Striscia infinita: le foto sono ripetute due volte e scorrono verso destra.
+function FotoCheScorrono({ foto }: { foto: { src: string; alt: string }[] }) {
+  return (
+    <div className="marquee-destra overflow-hidden" aria-label="Foto delle partecipanti">
+      <div className="marquee-destra-track flex w-max gap-3 sm:gap-4">
+        {[...foto, ...foto].map((f, i) => (
+          <img
+            key={i}
+            src={f.src}
+            alt={i < foto.length ? f.alt : ""}
+            aria-hidden={i >= foto.length || undefined}
+            className="h-48 w-auto shrink-0 rounded-2xl object-cover sm:h-64"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SpeedDate() {
-  // Cartolina come quella della location: foto del bistrot sotto, a sinistra come funziona, a destra dove e quando.
+  // Cartolina: a sinistra come funziona, a destra dove e quando. Sotto, le foto delle partecipanti che scorrono.
   const steps = [
     "Ti siedi davanti a un'altra partecipante.",
     "Hai un minuto per raccontarle chi sei e cosa fai, poi tocca a lei.",
     "Finito il tempo si cambia e via con la prossima.",
   ];
   return (
-    <section className="relative overflow-hidden bg-card px-5 pb-72 pt-24 sm:pb-72 sm:pt-32">
-      {/* La foto del bistrot parte a metà cartolina e continua sotto */}
-      <div className="absolute inset-x-0 bottom-0 h-[55%] sm:h-[62%]">
-        <img
-          src={fotoSpeedDate}
-          alt="La sala del Mentelocale Bistrot a Palazzo Ducale, dove si fa lo speed date"
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
-      </div>
-      <div className="relative mx-auto max-w-6xl">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <Appear className="max-w-2xl">
-            <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
-              Sabato sera conosci le altre imprenditrici{" "}
-              <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
-                con lo speed date
-              </span>
-              .
-            </h2>
-            <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
-              <strong>Mentelocale Bistrot, Palazzo Ducale</strong> ·{" "}
-              <a
-                href={MAPS_SPEED_DATE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-[#282828]/40 underline-offset-4 hover:decoration-[#282828]"
-              >
-                Piazza Matteotti 5, Genova
-              </a>
-            </p>
-          </Appear>
-          {/* Polaroid: persone che si conoscono e chiacchierano */}
-          <Appear>
-            <div className="flex justify-center gap-3 sm:gap-5" aria-label="Foto di networking">
-              {[
-                {
-                  src: fotoChiacchiere,
-                  alt: "Due partecipanti che chiacchierano sorridendo",
-                  rot: "-rotate-3",
-                },
-                {
-                  src: fotoBrindisi,
-                  alt: "Carlotta che brinda con una cliente al tavolo",
-                  rot: "rotate-2 translate-y-3",
-                },
-                {
-                  src: fotoAbbraccio,
-                  alt: "Due imprenditrici che si salutano con un abbraccio",
-                  rot: "-rotate-1",
-                },
-              ].map((f) => (
-                <figure
-                  key={f.alt}
-                  className={`w-[30%] max-w-[150px] bg-white p-1.5 pb-5 shadow-xl sm:p-2 sm:pb-7 ${f.rot}`}
-                >
-                  <img
-                    src={f.src}
-                    alt={f.alt}
-                    className="aspect-[4/5] w-full object-cover"
-                    loading="lazy"
-                  />
-                </figure>
-              ))}
-            </div>
-          </Appear>
-        </div>
+    <section className="overflow-hidden bg-card py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5">
+        <Appear className="max-w-2xl">
+          <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
+            Sabato sera conosci le altre imprenditrici{" "}
+            <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
+              con lo speed date
+            </span>
+            .
+          </h2>
+          <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
+            <strong>Mentelocale Bistrot, Palazzo Ducale</strong> ·{" "}
+            <a
+              href={MAPS_SPEED_DATE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-[#282828]/40 underline-offset-4 hover:decoration-[#282828]"
+            >
+              Piazza Matteotti 5, Genova
+            </a>
+          </p>
+        </Appear>
         <Appear className="mt-12">
           <div className="relative rounded-md bg-[#fbfaf6] p-6 shadow-2xl sm:p-10 md:rotate-1">
             {/* Francobollo */}
@@ -567,6 +563,10 @@ function SpeedDate() {
           </div>
         </Appear>
       </div>
+      {/* Foto delle partecipanti che scorrono da sinistra a destra */}
+      <Appear className="mt-14">
+        <FotoCheScorrono foto={FOTO_NETWORKING} />
+      </Appear>
     </section>
   );
 }
@@ -675,8 +675,8 @@ function Ambiziosa2027() {
         <SpeedDate />
         <VipA />
         <WorkbookA />
-        <TicketsD riservati={riservati} />
         <LocationA />
+        <TicketsD riservati={riservati} />
         <Meals />
         <FaqA />
         <ClosingB />

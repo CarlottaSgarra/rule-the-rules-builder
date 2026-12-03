@@ -70,34 +70,42 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Se cerchi un evento in cui applaudire e tornare a casa con un quaderno pieno di appunti,{" "}
-      <span className={GOLD}>Ambiziosa non fa per te</span> :)
+      Per diventare un'azienda i contenuti non bastano.{" "}
+      <span className={GOLD}>Serve tutto il resto</span>.
     </h2>
   );
 }
 
-// Paragrafi del filtro, prima della parte su guerriera e angelo.
+// Paragrafi del filtro d'apertura.
 function FilterBody() {
   return (
     <>
       <p>Così ci capiamo subito.</p>
       <p>
-        Mi sono rotta le palle degli eventi in cui si applaude tanto, si scrivono appunti e poi,
-        quando torni a casa, <strong>hai ancora più dubbi di prima</strong>.
+        In qualsiasi evento di marketing ti spiegano i ganci, gli script, i Reel e come scrivere il
+        post "giusto".
       </p>
       <p>
-        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui <strong>si lavora</strong>
-        .
+        Va benissimo, perché è la parte che ti porta i clienti.{" "}
+        <strong>Però un'azienda non sta in piedi con i contenuti.</strong>
       </p>
       <p>
-        Il sabato ti mostreremo come si costruisce un'azienda e gli appunti li prenderai anche qui,
-        però sul workbook, perché la domenica ti serviranno subito.
+        Sta in piedi con offerte che si vendono, un funnel che lavora anche quando tu non ci sei,
+        numeri che sai leggere, un fisco che non ti prende alla sprovvista e persone che lavorano
+        con te (di solito te ne accorgi quando è già tardi).
+      </p>
+      <p>
+        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui costruiamo proprio{" "}
+        <strong>QUESTA parte</strong>.
+      </p>
+      <p>
+        Il sabato ti mostreremo come si costruisce un'azienda e gli appunti li prenderai sul
+        workbook, perché la domenica ti serviranno subito.
       </p>
       <p>
         Ci metteremo all'opera al computer in un laboratorio pratico in gruppo e{" "}
         <strong>il mio team correggerà tutto quello che costruisci</strong>.
       </p>
-      <p>Niente regia, niente sigle, niente "entra lo speaker" con le luci che si abbassano.</p>
       <p>
         <strong>Un proiettore, le slide e tanto lavoro</strong> (tipo università, ma con l'aperitivo
         alla fine).
@@ -132,7 +140,7 @@ const ANGELO = (
 );
 
 const AFTER_TITLE_A = "Tutti ti insegnano a trovare clienti.";
-const AFTER_TITLE_B = "Nessuno ti spiega cosa fare quando arrivano.";
+const AFTER_TITLE_B = "Nessuno ti insegna a farli arrivare ogni mese, senza doverci sperare.";
 
 function AfterIntro() {
   return (
@@ -459,7 +467,9 @@ function HeroA() {
         </Appear>
         <div className="mt-16 grid gap-8 md:grid-cols-[1.3fr_1fr] md:gap-16">
           <Appear>
-            <p className="text-[16px] leading-relaxed text-foreground/85 sm:text-[19px]">{HERO_SUB_1}</p>
+            <p className="text-[16px] leading-relaxed text-foreground/85 sm:text-[19px]">
+              {HERO_SUB_1}
+            </p>
             <p className="mt-4 text-[15px] leading-relaxed text-foreground/70 sm:text-[17px]">
               {HERO_SUB_2}
             </p>
@@ -514,7 +524,9 @@ function HeroB() {
             </div>
             <Eyebrow className="mt-8">Da freelance ad azienda</Eyebrow>
             <HeroTitle className="mt-4 text-[2.1rem] leading-[1.1] sm:text-5xl" />
-            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-foreground/85">{HERO_SUB_1}</p>
+            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-foreground/85">
+              {HERO_SUB_1}
+            </p>
             <p className="mt-4 text-base leading-relaxed text-foreground/70">{HERO_SUB_2}</p>
           </Appear>
           <Appear className="mt-8">
@@ -539,7 +551,9 @@ function HeroC() {
                 <span>Genova</span>
               </div>
               <HeroTitle dark className="mt-8 text-[2.1rem] leading-[1.1] sm:text-6xl" />
-              <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">{HERO_SUB_1}</p>
+              <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
+                {HERO_SUB_1}
+              </p>
               <p className="mt-4 text-base leading-relaxed text-ink/70">{HERO_SUB_2}</p>
             </Appear>
             <Appear className="mt-8">
@@ -651,38 +665,7 @@ export function FilterA() {
           ))}
         </div>
       </Appear>
-      <div className="mx-auto mt-14 max-w-6xl px-5">
-        <Appear>
-          <p className="text-center font-display text-2xl text-foreground sm:text-3xl">
-            Ah, dentro ogni imprenditrice ci sono due parti.
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {/* Le due foto manifesto di Greta La Rosa accanto a guerriera e angelo. */}
-            <div className="grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-3xl bg-secondary p-5 sm:grid-cols-[9rem_1fr] sm:p-7">
-              <PhotoPh
-                label="foto guerriera"
-                dark
-                className="aspect-[3/4] w-full rounded-2xl !p-1.5"
-              />
-              <p className="text-base leading-relaxed text-ink/80 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-primary">
-                {GUERRIERA}
-              </p>
-            </div>
-            <div className="grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-3xl border-2 border-primary/50 bg-card p-5 sm:grid-cols-[9rem_1fr] sm:p-7">
-              <PhotoPh label="foto angelo" className="aspect-[3/4] w-full rounded-2xl !p-1.5" />
-              <p className="text-base leading-relaxed text-foreground/80 sm:text-lg [&_strong]:font-display [&_strong]:text-2xl [&_strong]:font-normal [&_strong]:text-[var(--gold-text)]">
-                {ANGELO}
-              </p>
-            </div>
-          </div>
-          <p className="mt-8 text-center text-[16px] sm:text-[18px] text-foreground">
-            Ora, scommetto che oggi in te lavora SOLO la guerriera.
-          </p>
-          <p className="mt-4 text-center italic text-foreground/70">
-            Ne riparliamo più giù, promesso.
-          </p>
-        </Appear>
-      </div>
+      {/* Blocco "dentro ogni imprenditrice ci sono due parti" tolto il 03/12 su richiesta di Andrea. */}
     </section>
   );
 }

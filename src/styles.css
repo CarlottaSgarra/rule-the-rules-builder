@@ -648,3 +648,14 @@
 .theme-ambiziosa-2027 label[for] {
   cursor: pointer;
 }
+
+/* Ambiziosa 2027: striscia di foto che scorre da sinistra a destra */
+@keyframes marquee-destra {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-destra-track { animation: marquee-destra 45s linear infinite; }
+.marquee-destra:hover .marquee-destra-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-destra-track { animation: none; }
+}
