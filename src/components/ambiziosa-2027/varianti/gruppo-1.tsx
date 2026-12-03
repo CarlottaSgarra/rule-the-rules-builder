@@ -146,26 +146,118 @@ const AFTER_TITLE_B = "Nessuno ti insegna a farli arrivare ogni mese, senza dove
 function AfterIntro() {
   return (
     <>
-      <p>I contenuti ti portano persone nuove e qualcuna diventa cliente.</p>
       <p>
-        Però, se dietro non c'è un sistema, <strong>i clienti arrivano a ondate</strong>: un mese
-        hai l'agenda piena, quello dopo è vuota e passi le giornate a sperare che qualcuno ti
-        scriva.
-      </p>
-      <p>Pensa a come cresce un'attività come la tua, un gradino alla volta.</p>
-      <p>Sul primo gradino ci sono i contenuti, i ganci, gli script e le prime offerte.</p>
-      <p>È la parte che ti porta i clienti ed è quella di cui parlano tutti.</p>
-      <p>
-        Subito sopra c'è una riga tratteggiata, quella in cui{" "}
-        <strong>si fermano quasi tutte</strong>.
+        I clienti che arrivano ogni mese, in modo prevedibile,{" "}
+        <strong>non sono una botta di c**o</strong>.
       </p>
       <p>
-        Oltre quella riga ci sono i funnel di vendita, cioè il percorso che porta una persona dal
-        tuo profilo all'acquisto, poi le ads, il previsionale, il fisco, il team e, in cima, la
-        visione della tua azienda.
+        Non sono nemmeno il Reel che ti va virale una volta all'anno (e poi per tre mesi più
+        niente).
       </p>
-      <p>Di quella parte, però, si parla pochissimo.</p>
+      <p>
+        Sono il frutto di <strong>un SISTEMA e di una struttura</strong>.
+      </p>
+      <p>
+        La stessa struttura che poi ti permette di crescere, di espanderti e di{" "}
+        <strong>trasformare la tua attività da freelance in un'azienda</strong>.
+      </p>
     </>
+  );
+}
+
+// "Adesso sei qui" a sinistra, "Ma tu vuoi essere qui" a destra, con una freccia in mezzo.
+const PRIMA_DOPO: { ora: React.ReactNode; poi: React.ReactNode }[] = [
+  {
+    ora: (
+      <>
+        <strong>I clienti arrivano a ondate</strong>: un mese hai l'agenda piena, quello dopo è
+        vuota e speri che qualcuno ti scriva.
+      </>
+    ),
+    poi: (
+      <>
+        <strong>Sai quanti clienti arrivano ogni mese</strong> e da dove, grazie a offerte e funnel
+        che lavorano anche quando non pubblichi.
+      </>
+    ),
+  },
+  {
+    ora: (
+      <>
+        <strong>Fai tutto tu</strong>, dai messaggi alle fatture: se ti fermi una settimana si
+        ferma tutto.
+      </>
+    ),
+    poi: (
+      <>
+        <strong>Hai un team e dei processi</strong> che mandano avanti il lavoro anche quando non ci
+        sei.
+      </>
+    ),
+  },
+  {
+    ora: (
+      <>
+        <strong>Scopri quanto ti resta in tasca</strong> solo quando arriva l'F24.
+      </>
+    ),
+    poi: (
+      <>
+        <strong>Hai un previsionale</strong>: sai quanto pagherai, quando e quanto ti resta per
+        crescere.
+      </>
+    ),
+  },
+];
+
+function FrecciaOro({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#282828] ${className}`}
+      style={{ backgroundImage: "var(--gradient-gold)" }}
+      aria-hidden
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5 max-md:rotate-90" fill="none">
+        <path
+          d="M5 12h14M13 6l6 6-6 6"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+function PrimaDopo() {
+  const etichetta = "font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm";
+  return (
+    <div className="mt-12 mb-16">
+      {/* Titoletti delle due colonne (da telefono stanno dentro ogni riquadro) */}
+      <div className="hidden grid-cols-[1fr_2.75rem_1fr] gap-5 md:grid">
+        <p className={`${etichetta} text-foreground/55`}>Adesso sei qui</p>
+        <span />
+        <p className={`${etichetta} text-[var(--gold-text)]`}>Ma tu vuoi essere qui</p>
+      </div>
+      <ol className="mt-4 space-y-8 md:space-y-5">
+        {PRIMA_DOPO.map((r, i) => (
+          <li key={i} className="grid items-center gap-3 md:grid-cols-[1fr_2.75rem_1fr] md:gap-5">
+            <div className="h-full rounded-3xl bg-card p-6 text-[15px] leading-relaxed text-foreground/75 sm:text-[17px] [&_strong]:text-foreground">
+              <p className={`${etichetta} mb-2 text-foreground/55 md:hidden`}>Adesso sei qui</p>
+              {r.ora}
+            </div>
+            <FrecciaOro className="mx-auto" />
+            <div className="h-full rounded-3xl bg-background p-6 text-[15px] leading-relaxed text-foreground ring-2 ring-primary/60 sm:text-[17px]">
+              <p className={`${etichetta} mb-2 text-[var(--gold-text)] md:hidden`}>
+                Ma tu vuoi essere qui
+              </p>
+              {r.poi}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -798,7 +890,7 @@ export function AfterA() {
           <AfterIntro />
         </Appear>
         <Appear>
-          <StepsRising />
+          <PrimaDopo />
         </Appear>
         <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <Appear className={`space-y-5 ${P_LIGHT}`}>
