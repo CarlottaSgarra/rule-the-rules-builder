@@ -139,12 +139,19 @@ const ANGELO = (
   </>
 );
 
-const AFTER_TITLE_A = "Tutti ti insegnano a trovare clienti.";
+const AFTER_TITLE_0 = "Tutti ti insegnano a fare contenuti.";
+const AFTER_TITLE_A = "Qualcuno ti insegna a trovare clienti.";
 const AFTER_TITLE_B = "Nessuno ti insegna a farli arrivare ogni mese, senza doverci sperare.";
 
 function AfterIntro() {
   return (
     <>
+      <p>I contenuti ti portano persone nuove e qualcuna diventa cliente.</p>
+      <p>
+        Però, se dietro non c'è un sistema, <strong>i clienti arrivano a ondate</strong>: un mese
+        hai l'agenda piena, quello dopo è vuota e passi le giornate a sperare che qualcuno ti
+        scriva.
+      </p>
       <p>Pensa a come cresce un'attività come la tua, un gradino alla volta.</p>
       <p>Sul primo gradino ci sono i contenuti, i ganci, gli script e le prime offerte.</p>
       <p>È la parte che ti porta i clienti ed è quella di cui parlano tutti.</p>
@@ -782,6 +789,7 @@ export function AfterA() {
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
+            <span className="block text-foreground/30">{AFTER_TITLE_0}</span>
             <span className="block text-foreground/45">{AFTER_TITLE_A}</span>
             <span className="block">{AFTER_TITLE_B}</span>
           </h2>
@@ -816,7 +824,7 @@ function AfterB() {
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="max-w-4xl font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            {AFTER_TITLE_A} <span className="text-primary">{AFTER_TITLE_B}</span>
+            {AFTER_TITLE_0} {AFTER_TITLE_A} <span className="text-primary">{AFTER_TITLE_B}</span>
           </h2>
         </Appear>
         <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
