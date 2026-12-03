@@ -1,6 +1,6 @@
 /* Pezzi comuni della sales page Ambiziosa 2027 e della pagina delle varianti. */
 import { useEffect, useRef, useState } from "react";
-import fotoSpace4business from "@/assets/ambiziosa-location-space4business.webp";
+import fotoPiazzaVittoria from "@/assets/ambiziosa-location-piazza-vittoria.webp";
 
 export const TICKET_LINKS = {
   standard: "#link-checkout-standard-da-fornire",
@@ -11,8 +11,8 @@ export const TICKET_LINKS = {
 // SEGNAPOSTO: URL dell'embed del video di presentazione (Vimeo o YouTube), quando c'è.
 export const PRESENTATION_VIDEO_EMBED: string | null = null;
 
-// Foto della sala di Space4Business, dal sito della location.
-export const HOTEL_PHOTO: string | null = fotoSpace4business;
+// Piazza della Vittoria, in fondo a Viale Brigata Bisagno. Foto di Zairon, CC BY-SA 4.0 (Wikimedia Commons).
+export const HOTEL_PHOTO: string | null = fotoPiazzaVittoria;
 
 export const MICROCOPY =
   "100 posti in tutto · early ticket fino al 31 dicembre";

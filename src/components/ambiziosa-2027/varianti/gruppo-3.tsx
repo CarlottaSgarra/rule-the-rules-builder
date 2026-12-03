@@ -166,9 +166,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
           Early ticket fino al 31 dicembre 2026
         </span>
         <div className="space-y-3 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
-          <p>
-            Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.
-          </p>
+          <p>Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.</p>
           <p>
             Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
           </p>
@@ -214,8 +212,8 @@ const FAQS: Faq[] = [
           in Piazza Matteotti 5: sono 15 minuti a piedi.
         </p>
         <p>
-          Sei nel pieno centro di Genova e la stazione più comoda è <strong>Genova Brignole</strong>.
-          Se arrivi a Piazza Principe, fai una sola fermata di treno fino a Brignole.
+          Sei nel pieno centro di Genova e la stazione più comoda è <strong>Genova Brignole</strong>
+          . Se arrivi a Piazza Principe, fai una sola fermata di treno fino a Brignole.
         </p>
       </>
     ),
@@ -1083,9 +1081,7 @@ function TicketsC() {
             </div>
           </article>
           <div className="mt-8 space-y-2 text-center text-xs italic leading-relaxed text-ink/65 sm:text-sm">
-            <p>
-              Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.
-            </p>
+            <p>Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.</p>
             <p>
               Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
             </p>
@@ -1343,20 +1339,19 @@ function TicketsF() {
 /* ============================================================ 19. Location */
 
 function Sky() {
+  // La foto parte a metà cartolina e continua sotto: il titolo resta su fondo chiaro.
   return HOTEL_PHOTO ? (
-    <>
+    <div className="absolute inset-x-0 bottom-0 h-[62%] sm:h-[68%]">
       <img
         src={HOTEL_PHOTO}
-        alt="La sala di Space4Business a Genova, dove si tiene Ambiziosa 2027"
-        className="absolute inset-0 h-full w-full object-cover"
+        alt="Piazza della Vittoria a Genova, a due passi dalla sala di Ambiziosa 2027"
+        className="h-full w-full object-cover object-[center_60%]"
         loading="lazy"
       />
-      {/* Velo chiaro: il titolo scuro resta leggibile sopra la foto */}
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-[#fbfaf6]/75 via-[#fbfaf6]/25 to-transparent"
-        aria-hidden
-      />
-    </>
+      <p className="absolute bottom-2 right-3 text-[10px] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
+        Piazza della Vittoria · foto di Zairon, CC BY-SA 4.0
+      </p>
+    </div>
   ) : (
     <div
       className="absolute inset-0 bg-gradient-to-b from-[#7fb6e6] via-[#b9daf3] to-[#e8f2f8]"
@@ -1402,7 +1397,7 @@ const WHATSAPP_LINE =
 export function LocationA() {
   // Cartolina: a sinistra il messaggio, a destra le righe "dell'indirizzo" con date e orari, e il francobollo.
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+    <section className="relative overflow-hidden bg-background px-5 pb-72 pt-24 sm:pb-72 sm:pt-32">
       <Sky />
       <div className="relative mx-auto max-w-6xl">
         <LocationTitle />
@@ -1423,13 +1418,13 @@ export function LocationA() {
                     Ambiziosa 2027
                   </p>
                   <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
-                    Siamo <strong>nel pieno centro di Genova</strong>, a pochi passi dalla
-                    stazione di <strong>Genova Brignole</strong>: è quella che ti consiglio.
+                    Siamo <strong>nel pieno centro di Genova</strong>, a pochi passi dalla stazione
+                    di <strong>Genova Brignole</strong>: è quella che ti consiglio.
                   </p>
                 </div>
                 <p className="mt-4 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
-                  Se il tuo treno arriva a <strong>Genova Piazza Principe</strong>, prendi un
-                  treno regionale e fai <strong>una sola fermata</strong> fino a Brignole.
+                  Se il tuo treno arriva a <strong>Genova Piazza Principe</strong>, prendi un treno
+                  regionale e fai <strong>una sola fermata</strong> fino a Brignole.
                 </p>
                 <p className="mt-4 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
                   {WHATSAPP_LINE}
@@ -1493,7 +1488,7 @@ function LocationB() {
     },
   ];
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+    <section className="relative overflow-hidden bg-background px-5 pb-72 pt-24 sm:pb-72 sm:pt-32">
       <Sky />
       <div className="relative mx-auto max-w-6xl">
         <LocationTitle />

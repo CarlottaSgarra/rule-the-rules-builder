@@ -47,6 +47,9 @@ import proof8 from "@/assets/social-proof-8.jpg";
 import proof11 from "@/assets/social-proof-11.jpg";
 import proof13 from "@/assets/social-proof-13.jpg";
 import fotoSpeedDate from "@/assets/ambiziosa-speed-date-mentelocale.webp";
+import fotoBrindisi from "@/assets/ambiziosa-networking-brindisi.webp";
+import fotoChiacchiere from "@/assets/ambiziosa-networking-chiacchiere.webp";
+import fotoAbbraccio from "@/assets/ambiziosa-networking-abbraccio.webp";
 
 /* ----------------------------------------------------------------------------
    Sales page dell'evento dal vivo Ambiziosa 2027 (Genova, 6 e 7 febbraio 2027).
@@ -69,7 +72,9 @@ export const Route = createFileRoute("/ambiziosa-2027")({
   }),
   // ?accesso=... è il link personale dei prezzi riservati (dal popup o dalle email).
   validateSearch: (search: Record<string, unknown>): { accesso?: string } =>
-    typeof search["accesso"] === "string" && search["accesso"] ? { accesso: search["accesso"] } : {},
+    typeof search["accesso"] === "string" && search["accesso"]
+      ? { accesso: search["accesso"] }
+      : {},
   loaderDeps: ({ search }) => ({ accesso: search.accesso }),
   loader: async ({ deps }) =>
     deps.accesso ? await prezziDaAccesso({ data: { accesso: deps.accesso } }) : null,
@@ -423,38 +428,73 @@ function SpeedDate() {
     "Finito il tempo si cambia e via con la prossima.",
   ];
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
-      <img
-        src={fotoSpeedDate}
-        alt="La sala del Mentelocale Bistrot a Palazzo Ducale, dove si fa lo speed date"
-        className="absolute inset-0 h-full w-full object-cover"
-        loading="lazy"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-[#fbfaf6]/90 via-[#fbfaf6]/65 to-[#fbfaf6]/30"
-        aria-hidden
-      />
+    <section className="relative overflow-hidden bg-card px-5 pb-72 pt-24 sm:pb-72 sm:pt-32">
+      {/* La foto del bistrot parte a metà cartolina e continua sotto */}
+      <div className="absolute inset-x-0 bottom-0 h-[55%] sm:h-[62%]">
+        <img
+          src={fotoSpeedDate}
+          alt="La sala del Mentelocale Bistrot a Palazzo Ducale, dove si fa lo speed date"
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
       <div className="relative mx-auto max-w-6xl">
-        <Appear className="max-w-2xl">
-          <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
-            Sabato sera conosci le altre imprenditrici{" "}
-            <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
-              con lo speed date
-            </span>
-            .
-          </h2>
-          <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
-            <strong>Mentelocale Bistrot, Palazzo Ducale</strong> ·{" "}
-            <a
-              href={MAPS_SPEED_DATE}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-[#282828]/40 underline-offset-4 hover:decoration-[#282828]"
-            >
-              Piazza Matteotti 5, Genova
-            </a>
-          </p>
-        </Appear>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <Appear className="max-w-2xl">
+            <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
+              Sabato sera conosci le altre imprenditrici{" "}
+              <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
+                con lo speed date
+              </span>
+              .
+            </h2>
+            <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
+              <strong>Mentelocale Bistrot, Palazzo Ducale</strong> ·{" "}
+              <a
+                href={MAPS_SPEED_DATE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[#282828]/40 underline-offset-4 hover:decoration-[#282828]"
+              >
+                Piazza Matteotti 5, Genova
+              </a>
+            </p>
+          </Appear>
+          {/* Polaroid: persone che si conoscono e chiacchierano */}
+          <Appear>
+            <div className="flex justify-center gap-3 sm:gap-5" aria-label="Foto di networking">
+              {[
+                {
+                  src: fotoChiacchiere,
+                  alt: "Due partecipanti che chiacchierano sorridendo",
+                  rot: "-rotate-3",
+                },
+                {
+                  src: fotoBrindisi,
+                  alt: "Carlotta che brinda con una cliente al tavolo",
+                  rot: "rotate-2 translate-y-3",
+                },
+                {
+                  src: fotoAbbraccio,
+                  alt: "Due imprenditrici che si salutano con un abbraccio",
+                  rot: "-rotate-1",
+                },
+              ].map((f) => (
+                <figure
+                  key={f.alt}
+                  className={`w-[30%] max-w-[150px] bg-white p-1.5 pb-5 shadow-xl sm:p-2 sm:pb-7 ${f.rot}`}
+                >
+                  <img
+                    src={f.src}
+                    alt={f.alt}
+                    className="aspect-[4/5] w-full object-cover"
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
+            </div>
+          </Appear>
+        </div>
         <Appear className="mt-12">
           <div className="relative rounded-md bg-[#fbfaf6] p-6 shadow-2xl sm:p-10 md:rotate-1">
             {/* Francobollo */}
