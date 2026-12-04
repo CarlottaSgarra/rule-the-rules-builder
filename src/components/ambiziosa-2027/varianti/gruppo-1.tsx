@@ -17,6 +17,7 @@ import {
   type VariantSection,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
+import fotoDomenica from "@/assets/domenica-lavoro-gruppo.webp";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import proof2 from "@/assets/social-proof-2.jpg";
 import avatarCarlotta from "@/assets/carlotta-call-avatar.jpg";
@@ -1565,7 +1566,82 @@ export function BuildB() {
           </div>
         );
       })}
+      <Domenica />
     </section>
+  );
+}
+
+const DOMENICA_PUNTI: React.ReactNode[] = [
+  <>
+    Ti siedi al tavolo con il tuo gruppo e lavorate su{" "}
+    <strong>un progetto specifico che il mio team ha preparato prima</strong>, con numeri e
+    situazioni vere.
+  </>,
+  <>
+    Mettete giù <strong>tutta la struttura dell'azienda nella pratica</strong>: le offerte, il
+    funnel, come arrivano i clienti, chi fa cosa nel team.
+  </>,
+  <>
+    Riempite il workbook con quello che hai sentito il sabato, così le cose che hai preso di appunti
+    diventano <strong>passaggi concreti</strong>.
+  </>,
+  <>
+    Il mio team gira tra i tavoli e <strong>vi corregge</strong>, ognuno sulla sua parte,
+    dall'identità del brand fino al funnel.
+  </>,
+  <>
+    Ogni gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
+    <strong>quello più convincente vince un premio</strong>.
+  </>,
+  <>
+    Torni a casa con uno schema già provato che puoi{" "}
+    <strong>replicare sulla tua azienda</strong> appena rientri.
+  </>,
+];
+
+function Domenica() {
+  return (
+    <div className="bg-background px-5 py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Appear>
+          <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
+            Domenica, invece, <span className={GOLD}>ecco cosa farai</span>
+          </h2>
+          <p className={`mt-5 max-w-3xl ${P_LIGHT}`}>
+            Il sabato ascolti, la domenica <strong>si lavora in gruppo</strong>. Dalle 9 alle 16
+            prendiamo tutto quello che abbiamo visto e lo mettiamo in pratica, insieme.
+          </p>
+        </Appear>
+        <div className="mt-10 grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <Appear>
+            <img
+              src={fotoDomenica}
+              alt="Un gruppo di donne che lavora insieme attorno a un tavolo con i computer"
+              className="aspect-[4/5] w-full rounded-[2rem] object-cover object-center shadow-xl"
+              loading="lazy"
+            />
+          </Appear>
+          <Appear>
+            <ul className="space-y-5">
+              {DOMENICA_PUNTI.map((punto, i) => (
+                <li key={i} className="flex gap-4">
+                  <span
+                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-condensed text-sm font-semibold text-[#282828]"
+                    style={{ backgroundImage: "var(--gradient-gold)" }}
+                  >
+                    {i + 1}
+                  </span>
+                  <p className={P_LIGHT}>{punto}</p>
+                </li>
+              ))}
+            </ul>
+            <p className={`mt-8 ${P_LIGHT}`}>
+              Alle 16 chiudiamo con <strong>l'aperitivo tutte insieme</strong>.
+            </p>
+          </Appear>
+        </div>
+      </div>
+    </div>
   );
 }
 
