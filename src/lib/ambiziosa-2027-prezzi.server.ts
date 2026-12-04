@@ -118,9 +118,22 @@ export function creaToken(g: Gruppo): string | null {
   return `${payload}.${firma(payload, s)}`;
 }
 
+// Codice corto per gruppo (8 caratteri), da usare nei link sul dominio di Systeme:
+// ambiziosa.carlottasgarra.it/iscriviti-ambiziosa-2027?accesso=XXXXXXXX
+// È derivato dal segreto, quindi non si indovina; vale fino alla stessa SCADENZA del token.
+export function codiceCorto(g: Gruppo): string | null {
+  const s = segreto();
+  if (!s) return null;
+  return firma(`corto:${g}`, s).replace(/[-_]/g, "").slice(0, 8);
+}
+
 export function leggiToken(token: string): Gruppo | null {
   const s = segreto();
   if (!s) return null;
+  if (!token.includes(".")) {
+    if (Date.now() > SCADENZA) return null;
+    return (["lista", "clienti"] as const).find((g) => codiceCorto(g) === token) ?? null;
+  }
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
   const atteso = Buffer.from(firma(payload, s));

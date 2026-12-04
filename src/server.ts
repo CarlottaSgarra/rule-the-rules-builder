@@ -51,8 +51,8 @@ async function linkCortoAmbiziosa(request: Request): Promise<Response | null> {
   const url = new URL(request.url);
   const m = url.pathname.match(/^\/ambiziosa-2027\/(lista|clienti)\/?$/);
   if (!m) return null;
-  const { creaToken } = await import("./lib/ambiziosa-2027-prezzi.server");
-  const token = creaToken(m[1] as "lista" | "clienti");
+  const { codiceCorto } = await import("./lib/ambiziosa-2027-prezzi.server");
+  const token = codiceCorto(m[1] as "lista" | "clienti");
   const dest = new URL(PAGINA_AMBIZIOSA);
   url.searchParams.forEach((v, k) => dest.searchParams.set(k, v));
   if (token) dest.searchParams.set("accesso", token);
