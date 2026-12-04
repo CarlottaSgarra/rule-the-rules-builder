@@ -659,3 +659,13 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-destra-track { animation: none; }
 }
+
+/* Campanella del popup prezzi riservati: un piccolo trillo ogni tanto. */
+@keyframes campanella {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(14deg); }
+  78% { transform: rotate(-12deg); }
+  82% { transform: rotate(9deg); }
+  86% { transform: rotate(-6deg); }
+  90% { transform: rotate(3deg); }
+}

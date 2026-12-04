@@ -3,16 +3,16 @@
    Parte come pillola (così non copre testo né bottoni) e si apre al tocco in una piccola scheda.
    L'email va al server, che controlla i tag su Systeme e rimanda alla pagina con ?accesso=... */
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { BellRing, X } from "lucide-react";
 import { cercaAccesso } from "@/lib/ambiziosa-2027-accesso";
 
 // Testi del popup (copywriter, controllati dal verificatore).
 export const COPY_PREZZI = {
-  pill: "Sei iscritta in lista d'attesa o sei già stata mia cliente?",
+  pill: "In lista d'attesa o già mia cliente?",
   title: "Già cliente o in lista d'attesa?",
-  body: "Scrivi l'email con cui sei entrata in lista d'attesa o hai acquistato da me: se ci sono prezzi riservati a te, te li mostro qui.",
+  body: "Scrivi l'email con cui sei in lista d'attesa o hai già acquistato da me: se c'è un'offerta per te, te la mostro qui.",
   placeholder: "La tua email",
-  submit: "Vedi i miei prezzi",
+  submit: "Accedi all'offerta per te",
   loading: "Un attimo...",
   generic:
     "Con questa email non vedo prezzi riservati, quindi valgono quelli qui sotto. Se pensi sia un errore, prova con l'altra email che usi o scrivimi a info@carlottasgarra.it.",
@@ -153,7 +153,7 @@ export function PrezziRiservatiPopup() {
               placeholder={COPY_PREZZI.placeholder}
               aria-invalid={stato === "invalid"}
               aria-describedby="prezzi-riservati-msg"
-              className="h-11 w-full rounded-full border border-border bg-card px-4 text-base text-foreground placeholder:text-foreground/45 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+              className="h-11 w-full rounded-full border border-border bg-card px-4 text-[13px] text-foreground placeholder:text-foreground/45 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
             <button
               type="submit"
@@ -184,10 +184,17 @@ export function PrezziRiservatiPopup() {
           type="button"
           onClick={apri}
           tabIndex={pillShown ? undefined : -1}
-          className={`min-h-12 w-[15.5rem] cursor-pointer rounded-3xl border-2 border-primary bg-background px-5 py-2.5 text-left font-condensed text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-foreground shadow-lg transition-opacity duration-200 sm:w-[17rem] sm:text-[12px] ${
+          className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-2 border-primary bg-background py-2.5 pl-3 pr-5 text-left font-condensed text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-foreground shadow-lg transition-opacity duration-200 sm:text-[12px] ${
             pillShown ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
+          <span
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#282828]"
+            style={{ backgroundImage: "var(--gradient-gold)" }}
+            aria-hidden
+          >
+            <BellRing className="h-4 w-4 origin-top motion-safe:animate-[campanella_2.4s_ease-in-out_infinite]" />
+          </span>
           {COPY_PREZZI.pill}
         </button>
       )}

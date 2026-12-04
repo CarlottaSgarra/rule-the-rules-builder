@@ -1128,7 +1128,7 @@ export function AfterA() {
     <section className="bg-background px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <Appear>
-          <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
+          <h2 className="mx-auto max-w-5xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
             <span className="block text-foreground/30">{AFTER_TITLE_0}</span>
             <span className="block text-foreground/45">{AFTER_TITLE_A}</span>
             <span className="block">{AFTER_TITLE_B}</span>
@@ -1229,28 +1229,34 @@ function NumeroTappa({
   const refSopra = useRef<HTMLSpanElement>(null);
   const refCerchio = useRef<HTMLDivElement>(null);
   const refSotto = useRef<HTMLSpanElement>(null);
+  const refArco = useRef<SVGCircleElement>(null);
   const reduced = useReducedMotion();
-  const [f, setF] = useState({ sopra: 0, cerchio: 0, sotto: 0 });
   useEffect(() => {
+    // Si scrive direttamente sugli elementi (niente setState a ogni frame) e si misura l'altezza vera
+    // con offsetHeight: getBoundingClientRect include lo scaleY e creava un circolo che faceva tremolare la riga.
+    const applica = (punta: number | null) => {
+      const quota = (el: HTMLElement | SVGElement | null) => {
+        if (!el || punta === null) return 1;
+        const top = el.getBoundingClientRect().top;
+        const h = el instanceof HTMLElement ? el.offsetHeight : el.getBoundingClientRect().height;
+        if (h === 0) return punta > top ? 1 : 0;
+        return Math.min(1, Math.max(0, (punta - top) / h));
+      };
+      const sopra = refSopra.current;
+      if (sopra) sopra.style.transform = `translateX(-50%) scaleY(${quota(sopra)})`;
+      const sotto = refSotto.current;
+      if (sotto) sotto.style.transform = `scaleY(${quota(sotto)})`;
+      const arco = refArco.current;
+      if (arco) arco.style.strokeDashoffset = String(1 - quota(refCerchio.current));
+    };
     if (reduced) {
-      setF({ sopra: 1, cerchio: 1, sotto: 1 });
+      applica(null);
       return;
     }
     let raf = 0;
-    const riempi = (el: HTMLElement | null, punta: number) => {
-      if (!el) return 0;
-      const r = el.getBoundingClientRect();
-      if (r.height === 0) return punta > r.top ? 1 : 0;
-      return Math.min(1, Math.max(0, (punta - r.top) / r.height));
-    };
     const calcola = () => {
       raf = 0;
-      const punta = window.innerHeight * 0.6;
-      setF({
-        sopra: riempi(refSopra.current, punta),
-        cerchio: riempi(refCerchio.current, punta),
-        sotto: riempi(refSotto.current, punta),
-      });
+      applica(window.innerHeight * 0.6);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(calcola);
@@ -1264,9 +1270,6 @@ function NumeroTappa({
       if (raf) cancelAnimationFrame(raf);
     };
   }, [reduced]);
-  const sopra = primo ? 0 : f.sopra;
-  const cerchio = f.cerchio;
-  const sotto = ultimo ? 0 : f.sotto;
   const colore = dark ? "var(--primary)" : "var(--foreground)";
   return (
     <div className="relative flex flex-col items-start md:items-center">
@@ -1274,7 +1277,7 @@ function NumeroTappa({
         <span
           ref={refSopra}
           className="absolute bottom-full left-1/2 hidden h-14 w-0.5 origin-top sm:h-20 md:block"
-          style={{ background: colore, transform: `translateX(-50%) scaleY(${sopra})` }}
+          style={{ background: colore, transform: "translateX(-50%) scaleY(0)" }}
           aria-hidden
         />
       )}
@@ -1292,7 +1295,8 @@ function NumeroTappa({
             strokeWidth="1.5"
             pathLength={1}
             strokeDasharray="1"
-            strokeDashoffset={1 - cerchio}
+            strokeDashoffset={1}
+            ref={refArco}
             transform="rotate(-90 50 50)"
           />
         </svg>
@@ -1309,7 +1313,7 @@ function NumeroTappa({
         <span
           ref={refSotto}
           className="-mb-14 hidden w-0.5 flex-1 origin-top sm:-mb-20 md:block"
-          style={{ background: colore, transform: `scaleY(${sotto})` }}
+          style={{ background: colore, transform: "scaleY(0)" }}
           aria-hidden
         />
       )}
