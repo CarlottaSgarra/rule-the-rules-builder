@@ -18,6 +18,8 @@ import {
 } from "@/components/ambiziosa-2027/kit";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import fotoDomenica from "@/assets/domenica-lavoro-gruppo.webp";
+import fotoVito from "@/assets/vito-longo.webp";
+import fotoAndrea from "@/assets/andrea-bonomo.webp";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import proof2 from "@/assets/social-proof-2.jpg";
 import avatarCarlotta from "@/assets/carlotta-call-avatar.jpg";
@@ -583,9 +585,9 @@ const STAIRS_UP = [
 type Relatore = { nome: string; ruolo: string; foto?: string };
 const R_CARLOTTA: Relatore = { nome: "Carlotta Sgarra", ruolo: "Fondatrice", foto: avatarCarlotta };
 const R_SHARON: Relatore = { nome: "Sharon", ruolo: "Contenuti e organico", foto: avatarSharon };
-const R_VITO: Relatore = { nome: "Vito", ruolo: "Ads" };
+const R_VITO: Relatore = { nome: "Vito Longo", ruolo: "Ads", foto: fotoVito };
 const R_MATTEO: Relatore = { nome: "Matteo Pesce", ruolo: "Commercialista" };
-const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci" };
+const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci", foto: fotoAndrea };
 const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA, R_SHARON, R_VITO],
   [R_MATTEO],

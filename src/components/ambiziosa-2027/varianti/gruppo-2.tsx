@@ -16,6 +16,8 @@ import {
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import carlottaPorto from "@/assets/carlotta-porto.webp";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
+import fotoVito from "@/assets/vito-longo.webp";
+import fotoAndrea from "@/assets/andrea-bonomo.webp";
 import proof1 from "@/assets/social-proof-1.jpg";
 import proof5 from "@/assets/social-proof-5.jpg";
 import proof7 from "@/assets/social-proof-7.jpg";
@@ -172,27 +174,31 @@ const TEAM: {
     name: "Sharon",
     role: "Contenuti e organico",
     line: "Ti mostra dal vivo come si costruisce una strategia di contenuti tua per crescere in organico.",
-    bio: "una riga di bio con una credenziale di Sharon",
+    bio: "Content creation expert: segue strategia, riprese, montaggio e identità dei contenuti. Ti aiuta a creare quello che le altre non hanno il coraggio di pubblicare.",
     photo: sharonSpeaking,
     photoPos: "35% 40%",
   },
   {
-    name: "Vito",
+    name: "Vito Longo",
     role: "Ads",
     line: "La mattina spiega come far arrivare persone nuove con le ads, il pomeriggio come collegarle al tuo funnel.",
-    bio: "una riga di bio con una credenziale di Vito",
+    bio: "Si definisce l'advertiser cantastorie: fa pubblicità raccontando storie e usa l'AI per farle arrivare a più persone.",
+    photo: fotoVito,
+    photoPos: "50% 35%",
   },
   {
     name: "Matteo Pesce",
     role: "Commercialista",
     line: "Chiarisce quando conviene passare da freelance a società, cosa cambia e quanto si paga di tasse.",
-    bio: "una riga di bio con una credenziale di Matteo",
+    bio: "Commercialista. È quello che ti mette davanti i conti veri: forfettario, società, tasse e quanto ti resta davvero in tasca.",
   },
   {
     name: "Andrea Bonomo",
     role: "Funnel e lanci",
     line: "Fa vedere come si porta una persona dal tuo profilo all'acquisto e come si organizza un lancio.",
-    bio: "una riga di bio con una credenziale di Andrea",
+    bio: "Funnel e launch strategist: lancia percorsi e videocorsi insieme a professioniste e creator, senza ansia e senza stress.",
+    photo: fotoAndrea,
+    photoPos: "50% 35%",
   },
 ];
 
@@ -254,9 +260,7 @@ export function TeamCast() {
                     {m.line}
                   </p>
                   {m.bio ? (
-                    <Ph kind="DA FORNIRE" dark className="mt-3 max-w-md text-xs sm:text-sm">
-                      {m.bio}
-                    </Ph>
+                    <p className="mt-2 max-w-xl text-sm italic leading-relaxed text-ink/60">{m.bio}</p>
                   ) : null}
                 </div>
                 <p className="font-condensed text-sm uppercase tracking-[0.25em] text-primary sm:text-right">
