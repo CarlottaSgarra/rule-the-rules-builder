@@ -39,7 +39,8 @@ const HOST_PARAS: React.ReactNode[] = [
   </>,
   <>
     Lavoravo dieci ore al giorno e a fine mese sul conto c'erano sempre gli stessi{" "}
-    <strong>800 euro</strong>.
+    <strong>800 euro</strong>. Più di una volta mi sono chiesta se fosse un lavoro vero o solo una
+    passione che mi costava un sacco.
   </>,
   <>
     Allora mi sono messa a studiare tantissimo: in formazione ho speso{" "}

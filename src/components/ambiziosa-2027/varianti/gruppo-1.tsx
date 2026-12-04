@@ -469,6 +469,59 @@ function MappaAzienda({ voci }: { voci: string[] }) {
   );
 }
 
+// Il passaggio dal forfettario all'azienda: la struttura va pronta prima del tetto.
+function Forfettario() {
+  return (
+    <div className="mx-auto mt-16 max-w-4xl rounded-[2rem] bg-card p-6 ring-1 ring-foreground/10 sm:p-10">
+      <p className={`font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm ${GOLD}`}>
+        Se sei in regime forfettario
+      </p>
+      <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight text-foreground sm:text-4xl">
+        C'è una cosa che devi sapere prima di diventare un'azienda.
+      </h3>
+      <div className={`mt-6 space-y-4 ${P_LIGHT}`}>
+        <p>
+          Il forfettario ha un tetto: oggi puoi incassare <strong>fino a 85.000 euro l'anno</strong>,
+          poi ne esci e cambia tutto, dalle tasse a come ti devi organizzare.
+        </p>
+        <p>
+          Tantissime ci pensano solo quando quel tetto l'hanno già superato e a quel punto si
+          ritrovano a fare l'azienda di corsa, senza averla mai preparata.
+        </p>
+        <p>
+          La struttura invece va costruita <strong>molto prima</strong>: devi sapere già quali
+          offerte lanci, come le hai pianificate durante l'anno, che team ti serve e cosa deleghi,
+          quali funnel metti in piedi, quando fai i lanci e quanto investi in sponsorizzate.
+        </p>
+        <p>
+          Così quando arrivi al tetto l'azienda ce l'hai già pronta e non devi inventarti niente
+          all'ultimo momento.
+        </p>
+        <p>
+          <strong>Ad Ambiziosa lavoriamo proprio su questo</strong> (e il sabato Matteo ti spiega
+          nel dettaglio cosa succede con le tasse quando esci dal forfettario).
+        </p>
+      </div>
+      <div className="mt-10" aria-hidden>
+        <div className="relative h-3 rounded-full bg-foreground/10">
+          <div
+            className="absolute inset-y-0 left-[35%] right-[12%] rounded-full"
+            style={{ backgroundImage: "var(--gradient-gold)" }}
+          />
+          <span className="absolute -top-1.5 right-0 h-6 w-1 rounded-full bg-foreground" />
+        </div>
+        <div className="mt-3 grid grid-cols-[35%_53%_12%] text-[11px] leading-tight sm:text-sm">
+          <span className="text-foreground/60">Oggi, da forfettaria</span>
+          <span className="text-center font-semibold text-[var(--gold-text)]">
+            Qui costruisci la struttura
+          </span>
+          <span className="text-right font-semibold text-foreground">85.000 €</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SchemiFreelanceAzienda() {
   const etichetta = "font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm";
   return (
@@ -526,6 +579,34 @@ const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA],
 ];
 
+// Le domande vere (dal questionario di chi si è iscritta) a cui risponde ogni tappa.
+function DomandeTappa({ domande, dark }: { domande: string[]; dark: boolean }) {
+  return (
+    <div
+      className={`mt-8 max-w-3xl rounded-2xl border-l-4 border-primary p-5 sm:p-6 ${dark ? "bg-ink/10" : "bg-background ring-1 ring-foreground/10"}`}
+    >
+      <p
+        className={`font-condensed text-xs uppercase tracking-[0.2em] ${dark ? "text-primary" : GOLD}`}
+      >
+        Le domande a cui rispondiamo
+      </p>
+      <ul className="mt-4 space-y-2.5">
+        {domande.map((d) => (
+          <li
+            key={d}
+            className={`flex gap-3 text-[15px] italic leading-snug sm:text-base ${dark ? "text-ink/90" : "text-foreground/85"}`}
+          >
+            <span className={`not-italic ${dark ? "text-primary" : GOLD}`} aria-hidden>
+              “
+            </span>
+            {d}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function RelatoriTappa({ relatori, dark }: { relatori: Relatore[]; dark: boolean }) {
   return (
     <div
@@ -574,7 +655,7 @@ function RelatoriTappa({ relatori, dark }: { relatori: Relatore[]; dark: boolean
   );
 }
 
-const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
+const STAGES: { title: string; body: React.ReactNode; close?: string; domande: string[] }[] = [
   {
     title: "Identità, contenuti e ads per far arrivare persone nuove",
     body: (
@@ -589,12 +670,23 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
           crescere in organico, cioè senza pagare la pubblicità, con un metodo che potrai rifare da
           sola ogni volta che ti servirà.
         </p>
+        <p>
+          Vedremo anche <strong>come farti riconoscere nel tuo settore</strong>, anche quando sembra
+          che tutte facciano la stessa identica cosa.
+        </p>
         <p>Subito dopo Vito ti spiegherà come far arrivare persone nuove con le ads.</p>
         <p>
           Eh sì, si parte proprio da te, perché l'azienda poi te la porti dietro tutti i giorni.
         </p>
       </>
     ),
+    domande: [
+      "Come porto i clienti dai social?",
+      "Come converto i follower in clienti?",
+      "Come faccio a farmi distinguere nel mio campo?",
+      "Cosa racconto di me senza sembrare uguale a tutte le altre?",
+      "Quanto devo investire in ads all'inizio per vedere qualcosa?",
+    ],
   },
   {
     title: "Quando passare a società e quanto pagherai di tasse",
@@ -612,6 +704,12 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
       </>
     ),
     close: "Così i conti li fai prima di vendere e non quando ti arriva la mail del commercialista.",
+    domande: [
+      "La mantengo in vita o torno dipendente dopo sei anni di partita IVA?",
+      "Sono forfettaria: cosa succede quando supero il tetto?",
+      "Quando mi conviene aprire una società?",
+      "Su 100 euro che incasso, quanti me ne restano davvero?",
+    ],
   },
   {
     title: "Le offerte, i funnel e i lanci della tua azienda",
@@ -624,7 +722,8 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
         <p>
           Finché sei freelance ti basta un'offerta, una call e via, quando diventi azienda invece ti
           servono più offerte che girano insieme: una più accessibile che porta da te persone
-          nuove, una intermedia e una più importante.
+          nuove (ed è anche il modo per farti provare da chi ancora non si fida), una intermedia e
+          una più importante.
         </p>
         <p>
           Poi Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo
@@ -641,6 +740,13 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
       </>
     ),
     close: "Insomma, basta andare a fortuna.",
+    domande: [
+      "Come trovo clienti costanti, invece di essere sempre in cerca?",
+      "Come trasmetto fiducia in un settore che pensa di sapere già tutto?",
+      "Cosa mi manca per avere più numeri?",
+      "Quante offerte mi servono e a che prezzo le metto?",
+      "Quanti lanci posso fare in un anno senza stancare chi mi segue?",
+    ],
   },
   {
     title: "Come costruire il team e fare il previsionale del 2027",
@@ -662,6 +768,13 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
       </>
     ),
     close: "Ed è qui che finalmente smetti di fare tutto da sola.",
+    domande: [
+      "Come cresco con un team non di tanti numeri, ma di persone che i numeri li fanno?",
+      "La mia attività può diventare un'azienda o è solo una passione costosa?",
+      "Riuscirò a investire su di me al 100%?",
+      "Chi assumo per prima e quanto la pago?",
+      "Come decido quanto voglio fatturare nel 2027 senza tirare a caso?",
+    ],
   },
 ];
 
@@ -1146,6 +1259,9 @@ export function AfterA() {
           <AfterClose />
         </Appear>
         <Appear>
+          <Forfettario />
+        </Appear>
+        <Appear>
           <SchemiFreelanceAzienda />
         </Appear>
       </div>
@@ -1417,6 +1533,7 @@ export function BuildB() {
                   {s.body}
                 </div>
                 {s.close ? <StageClose text={s.close} dark={dark} /> : null}
+                <DomandeTappa domande={s.domande} dark={dark} />
                 <RelatoriTappa relatori={RELATORI_TAPPE[i] ?? []} dark={dark} />
               </div>
             </Appear>
