@@ -473,7 +473,7 @@ function SchemiFreelanceAzienda() {
         <figcaption className="text-center">
           <p className={`${etichetta} text-foreground/55`}>Mentre sei freelance</p>
           <p className="mt-2 text-[15px] leading-relaxed text-foreground/70 sm:text-[17px]">
-            Diciamocelo, la testa ce l'hai già piena di roba così.
+            La situazione è più facile da gestire.
           </p>
         </figcaption>
         <div className="mt-6">

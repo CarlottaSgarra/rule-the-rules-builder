@@ -309,7 +309,7 @@ const FAQS: Faq[] = [
     a: (
       <>
         <p>
-          Ti capisco, perché è proprio la giornata della guerriera, quella che non si ferma mai.
+          Ti capisco, quando fai tutto tu la giornata non si ferma mai.
         </p>
         <p>
           Sono un sabato e una domenica di febbraio, quindi puoi bloccarli in agenda già da adesso.
@@ -410,9 +410,9 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
         altre persone accanto invece che da sola alle 23 e per chi vuole far crescere il fatturato
         senza perdere se stessa (e divertendosi ancora un po').
       </p>
-      <p>Porta la guerriera, che ti è servita tanto.</p>
       <p>
-        Questa volta però <strong>portati dietro anche l'angelo</strong>.
+        Porta il computer, la voglia di metterti in gioco e{" "}
+        <strong>tutte le domande che hai</strong>.
       </p>
       <p>Ci vediamo a Genova.</p>
     </div>
@@ -1647,7 +1647,7 @@ export function ClosingB() {
             Perché ho deciso di rifare <span className={GOLD}>Ambiziosa</span>?
           </h2>
         </Appear>
-        {/* Da telefono: testo, foto dell'angelo, firma. Da computer la foto sta a destra su tutta l'altezza. */}
+        {/* Da telefono: testo, foto, firma. Da computer la foto sta a destra su tutta l'altezza. */}
         <div className="mt-14 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-x-16 md:gap-y-10">
           <Appear>
             <div className="md:columns-2 md:gap-10 [&_p]:break-inside-avoid">
@@ -1656,8 +1656,8 @@ export function ClosingB() {
           </Appear>
           <Appear className="md:col-start-2 md:row-span-2 md:row-start-1">
             <figure className="mx-auto w-60 rotate-3 bg-white p-3 pb-10 shadow-xl md:w-full">
-              {/* Foto manifesto dell'angelo. */}
-              <PhotoPh label="foto angelo" className="aspect-[4/5] w-full" />
+              {/* Foto di chiusura. */}
+              <PhotoPh label="foto di Carlotta per la chiusura" className="aspect-[4/5] w-full" />
             </figure>
           </Appear>
           <Appear className="md:col-start-1 md:row-start-2">

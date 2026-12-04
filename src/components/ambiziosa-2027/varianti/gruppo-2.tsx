@@ -704,17 +704,17 @@ const SCENE: React.ReactNode[] = [
     Non c'è nessuno a cui girare la domanda, quindi decidi tu, come ogni volta.
   </>,
   <>
-    Ecco, quella è la guerriera.
-    <ParaGap />È lei che ti ha portata fin qui e meno male che c'è stata.
+    Ecco, ti ci ritrovi?
+    <ParaGap />È così che sei arrivata fin qui e, diciamocelo, hai fatto un gran lavoro.
   </>,
   <>
-    Il punto è che, mentre lei regge tutto, <strong>l'angelo resta senza voce</strong>: non hai
-    tempo per te, la testa non si spegne mai e sotto sotto c'è la paura di perdere te stessa e la
-    tua libertà.
+    Il punto è che, mentre reggi tutto da sola, <strong>per te non resta niente</strong>: non hai
+    tempo, la testa non si spegne mai e sotto sotto c'è la paura di perdere te stessa e la tua
+    libertà.
   </>,
   <>
-    Ad Ambiziosa la guerriera resta eccome, solo che le diamo una struttura, così smette di reggere
-    tutto da sola e lascia spazio anche all'angelo.
+    Ad Ambiziosa ti diamo una struttura, così smetti di reggere tutto da sola e ti ritrovi anche un
+    po' di spazio per te.
   </>,
   <>
     Domenica pomeriggio vedrai salire sul palco la capogruppo della tua squadra, con il progetto che
@@ -805,16 +805,16 @@ export function TransTimeline() {
                   >
                     {TIMES[i]}
                   </p>
-                  {/* Foto manifesto: la guerriera accanto alla scena del prima, l'angelo accanto alla guerriera che resta. */}
+                  {/* Foto manifesto: una accanto alla scena del prima, una accanto a quello che cambia. */}
                   {i === 1 ? (
                     <PhotoPh
-                      label="foto guerriera"
+                      label="foto della giornata da freelance"
                       className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full"
                     />
                   ) : null}
                   {i === 4 ? (
                     <PhotoPh
-                      label="foto angelo"
+                      label="foto di Carlotta con il team"
                       dark
                       className="mt-3 aspect-[3/4] w-32 rounded-2xl !p-1.5 sm:w-full"
                     />

@@ -327,3 +327,12 @@ export function LogoGradini({ dark = false, year = true, className = "" }: { dar
     </span>
   );
 }
+
+// Contatti della tendina "Hai una domanda?" nell'header.
+// WhatsApp: lo stesso numero del supporto clienti usato in /candidati-ambiziosa (risponde Matilde).
+const WHATSAPP_NUMERO = "393513728127";
+export const WHATSAPP_DOMANDE = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
+  "Ciao, ho una domanda su Ambiziosa 2027.",
+)}`;
+// Email: la stessa del footer del sito.
+export const EMAIL_DOMANDE = `mailto:info@carlottasgarra.it?subject=${encodeURIComponent("Domanda su Ambiziosa 2027")}`;
