@@ -38,6 +38,8 @@ import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riserva
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight, Mail } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
+import carlottaTalking from "@/assets/carlotta-talking.jpg";
+import fotoLaboratorio from "@/assets/team.jpg";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
 import proof1 from "@/assets/social-proof-1.jpg";
 import proof2 from "@/assets/social-proof-2.jpg";
@@ -330,6 +332,112 @@ function Hero() {
 
 /* ---------------------------------------------------------------- 7. Come funzionano i due giorni */
 
+// I due fogli di calendario in cima alla sezione, con gli orari della giornata.
+const GIORNI = [
+  {
+    giorno: "Sabato",
+    data: "06",
+    orari: [
+      ["9:30-18", "Formazione"],
+      ["19:30", "Speed date"],
+    ],
+  },
+  {
+    giorno: "Domenica",
+    data: "07",
+    orari: [
+      ["9-16", "Laboratorio"],
+      ["16", "Aperitivo"],
+    ],
+  },
+];
+
+function Calendario() {
+  return (
+    <div className="relative mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-4 sm:gap-10">
+      {/* Filo oro che unisce i due giorni */}
+      <span
+        className="absolute left-1/4 right-1/4 top-[3.25rem] hidden h-0.5 sm:block"
+        style={{ backgroundImage: "var(--gradient-gold)" }}
+        aria-hidden
+      />
+      {GIORNI.map((g) => (
+        <div key={g.giorno} className="relative flex flex-col items-center text-center">
+          <div className="w-28 overflow-hidden rounded-2xl bg-background shadow-lg ring-1 ring-foreground/10 sm:w-36">
+            <p
+              className="py-1.5 font-condensed text-xs uppercase tracking-[0.2em] text-[#282828] sm:text-sm"
+              style={{ backgroundImage: "var(--gradient-gold)" }}
+            >
+              {g.giorno}
+            </p>
+            <p className="font-condensed text-5xl font-semibold leading-none text-foreground sm:text-6xl">
+              <span className="block pt-3">{g.data}</span>
+            </p>
+            <p className="pb-3 pt-1 font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60">
+              Feb 2027
+            </p>
+          </div>
+          <ul className="mt-4 space-y-1.5">
+            {g.orari.map(([ora, cosa]) => (
+              <li key={cosa} className="text-[15px] text-foreground/80 sm:text-base">
+                <span className={`font-condensed uppercase tracking-[0.12em] ${GOLD}`}>{ora}</span>{" "}
+                · {cosa}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Riquadro con la foto di sfondo velata di nero, così il testo si legge sempre.
+function RiquadroFoto({
+  foto,
+  alt,
+  quando,
+  titolo,
+  className = "",
+  posizione = "center",
+  altezzaFoto = "h-full",
+  children,
+}: {
+  foto: string;
+  alt: string;
+  quando: string;
+  titolo: string;
+  className?: string;
+  posizione?: string;
+  altezzaFoto?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <article
+      className={`relative isolate flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-secondary p-6 sm:p-8 ${className}`}
+    >
+      <img
+        src={foto}
+        alt={alt}
+        className={`absolute inset-x-0 top-0 -z-20 w-full object-cover ${altezzaFoto}`}
+        style={{ objectPosition: posizione }}
+      />
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#282828] from-45% via-[#282828]/75 to-[#282828]/10"
+        aria-hidden
+      />
+      <p className="pt-40 font-condensed text-xs uppercase tracking-[0.2em] text-primary sm:pt-48 sm:text-sm">
+        {quando}
+      </p>
+      <h3 className="mt-2 font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+        {titolo}
+      </h3>
+      <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/85 sm:text-[17px] [&_strong]:text-ink">
+        {children}
+      </div>
+    </article>
+  );
+}
+
 function TwoDays() {
   return (
     <section id="programma" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
@@ -338,97 +446,92 @@ function TwoDays() {
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
             Come funzionano i due giorni di <span className={GOLD}>Ambiziosa 2027</span>?
           </h2>
+          <p className={`mx-auto mt-5 max-w-2xl text-center ${P_LIGHT}`}>
+            Un weekend intero a Genova, sabato e domenica. Ti racconto com'è fatta ogni giornata.
+          </p>
+        </Appear>
+        <Appear>
+          <Calendario />
         </Appear>
         {/* Sabato e sabato sera a sinistra, la domenica più grande a destra. */}
-        <div className="mt-12 grid gap-5 md:grid-cols-[0.85fr_1.15fr]">
+        <div className="mt-14 grid gap-5 md:grid-cols-[0.85fr_1.15fr]">
           <div className="grid gap-5">
-            <Appear>
-              <article className="h-full rounded-3xl bg-background p-6 sm:p-8">
-                <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground">
-                  Sabato 6 febbraio, dalle 9:30 alle 18: la formazione
-                </h3>
-                <p className={`mt-5 ${P_LIGHT}`}>
-                  Il sabato ti mostreremo come si costruisce un'azienda, un pezzo alla volta e in
-                  crescendo.
+            <Appear className="h-full">
+              <RiquadroFoto
+                foto={carlottaTalking}
+                alt="Carlotta sul palco durante Ambiziosa"
+                posizione="65% 30%"
+                quando="Sabato 6 febbraio · 9:30-18"
+                titolo="La formazione"
+              >
+                <p>
+                  Il sabato ti facciamo vedere come si costruisce un'azienda, un pezzo alla volta.
                 </p>
-                <p className={`mt-5 ${P_LIGHT}`}>
-                  La mattina partiremo da te: identità, contenuti e crescita in organico, ads e
-                  parte fiscale.
+                <p>
+                  La mattina si parte da te, con identità, contenuti, organico, ads e fisco. Dopo
+                  pranzo (che è incluso) passiamo alle offerte, ai funnel e alle ads collegate al
+                  funnel e alla fine chiudo io con il team e il previsionale.
                 </p>
-                <p className={`mt-5 ${P_LIGHT}`}>
-                  Dopo il pranzo, che è incluso, entreremo nell'azienda con il sistema di offerte,
-                  il funnel, le ads collegate al funnel e, per chiudere, il mio intervento sul team
-                  e sul previsionale.
+                <p>
+                  Gli appunti li prendi <strong>direttamente sul workbook</strong>, che tanto la
+                  domenica ti serve subito.
                 </p>
-                <p className={`mt-5 ${P_LIGHT}`}>
-                  Tu ascolterai e prenderai appunti <strong>direttamente sul workbook</strong>, così
-                  arriverai alla domenica con le idee già pronte.
-                </p>
-              </article>
+              </RiquadroFoto>
             </Appear>
-            <Appear>
-              <article className="h-full rounded-3xl bg-background p-6 sm:p-8">
-                <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground">
-                  Sabato sera, dalle 19:30: lo speed date
-                </h3>
-                <p className={`mt-5 ${P_LIGHT}`}>
-                  Al posto della serata libera c'è lo speed date, per conoscere le altre
-                  partecipanti.
+            <Appear className="h-full">
+              <RiquadroFoto
+                foto={fotoBrindisi}
+                alt="Due partecipanti brindano durante la serata"
+                posizione="50% 35%"
+                quando="Sabato sera · dalle 19:30"
+                titolo="Lo speed date"
+              >
+                <p>
+                  Invece della solita serata libera ci vediamo per conoscerci tutte, un minuto a
+                  testa. Te lo spiego meglio più giù.
                 </p>
-                <p className={`mt-5 ${P_LIGHT}`}>Ti spiego come funziona più giù.</p>
-              </article>
+              </RiquadroFoto>
             </Appear>
           </div>
-          <Appear>
-            <article className="h-full rounded-3xl bg-background p-6 ring-2 ring-primary/60 sm:p-10">
-              <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
-                Domenica 7 febbraio, dalle 9 alle 16: il laboratorio in cui il team corregge
-              </h3>
-              <div className={`mt-5 space-y-4 ${P_LIGHT}`}>
-                <p>La domenica è la parte che rende Ambiziosa diversa dagli altri eventi.</p>
+          <Appear className="h-full">
+            <RiquadroFoto
+              foto={fotoLaboratorio}
+              alt="Un gruppo di ragazze che lavora al computer"
+              posizione="50% 45%"
+              altezzaFoto="h-[55%]"
+              quando="Domenica 7 febbraio · 9-16"
+              titolo="Il laboratorio"
+              className="ring-2 ring-primary/60"
+            >
+              <p>
+                Qui si lavora sul serio. Ti siedi con il tuo gruppo, apri il computer e insieme alle
+                altre <strong>costruite la struttura aziendale completa</strong> di un progetto
+                che il mio team ha preparato prima, cioè la stessa struttura che poi riporterai
+                nella tua azienda.
+              </p>
+              <p>
+                Per prima cosa riempite il workbook con quello che avete visto il sabato. Poi passa
+                il team a correggere, ognuno la sua parte, dall'identità al funnel.
+              </p>
+              <p>
+                Alla fine ogni gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
+                <strong>quello più convincente vince un premio</strong>.
+              </p>
+              <Ph dark>numero e grandezza dei gruppi, tempi della giornata e premio</Ph>
+              <p>E poi aperitivo, con me e con il team.</p>
+              <div className="space-y-3 rounded-2xl bg-ink/10 p-5">
                 <p>
-                  Ti siederai con il tuo gruppo, aprirai il computer e insieme alle altre{" "}
-                  <strong>costruirai la struttura aziendale completa</strong> di un progetto
-                  preparato prima dal mio team: la stessa struttura che poi riporterai nella tua
-                  futura azienda.
+                  Una cosa te la dico subito:{" "}
+                  <strong>la domenica non lavori sulla tua attività</strong>.
                 </p>
                 <p>
-                  Prima riempirai il workbook di quel progetto con il tuo gruppo, usando tutto
-                  quello che hai visto il sabato.
+                  Con 100 persone in sala il team non riuscirebbe a correggerne 100 diverse e io
+                  preferisco prometterti solo quello che riesco a mantenere. Se vuoi che guardino
+                  proprio la tua, <strong>c'è la call del workbook del biglietto VIP</strong> (te
+                  la spiego più giù).
                 </p>
-                <p>
-                  Poi arriva la correzione, in ordine: si parte dall'identità, si passa al funnel e
-                  al resto e ognuno del team corregge la sua parte.
-                </p>
-                <p>
-                  Alla fine il gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
-                  <strong>il progetto che convince di più vince un premio</strong>.
-                </p>
-                <Ph>numero e grandezza dei gruppi, tempi della giornata e premio</Ph>
-                <p>Poi si chiude con l'aperitivo insieme a me e al team.</p>
-                <div className="space-y-4 rounded-2xl bg-card p-5 sm:p-6">
-                  <p>
-                    Te lo dico chiaro, così non ci sono sorprese:{" "}
-                    <strong>la domenica il lavoro non è personalizzato sulla tua attività</strong>.
-                  </p>
-                  <p>
-                    Con 100 persone in sala il team non riuscirebbe a correggere bene 100 attività
-                    diverse e io{" "}
-                    <strong>preferisco prometterti solo quello che riesco a mantenere</strong>.
-                  </p>
-                  <p>
-                    La struttura però è la stessa che ti servirà: quando vedi correggere dal vivo
-                    l'identità, il funnel e le ads, sai già come riportarli nella tua azienda
-                    (senza dover indovinare da sola).
-                  </p>
-                  <p>
-                    Se vuoi che il team guardi proprio la tua attività,{" "}
-                    <strong>c'è la call del workbook del biglietto VIP</strong>: te la spiego più
-                    giù.
-                  </p>
-                </div>
               </div>
-            </article>
+            </RiquadroFoto>
           </Appear>
         </div>
         <Appear className="mt-6">
