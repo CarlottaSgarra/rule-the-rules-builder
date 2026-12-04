@@ -97,8 +97,8 @@ function FilterBody() {
         <strong>le tue offerte, i funnel, il team, la visione e il fisco</strong>.
       </p>
       <p>
-        Se queste cinque cose mancano puoi pubblicare tutti i giorni, ma resti una freelance che
-        corre. Corre tanto. <strong>Corre sempre.</strong>
+        Senza queste puoi anche pubblicare tutti i giorni, però alla fine{" "}
+        <strong>resti una freelance che corre dalla mattina alla sera</strong>.
       </p>
       <p>
         Ambiziosa 2027 è l'evento dal vivo di due giorni a Genova in cui costruiamo proprio{" "}
@@ -125,8 +125,8 @@ function FilterBody() {
         <strong>vedrai già tutta la strada</strong> e ti risparmierai un sacco di errori.
       </p>
       <p>
-        Se invece parti da zero, cioè non hai ancora venduto niente, fermati qui: prima ti servono
-        i clienti, la struttura viene dopo.
+        Se invece parti da zero, cioè non hai ancora venduto niente, per ora aspetta, perché prima
+        di pensare alla struttura ti servono dei clienti.
       </p>
     </>
   );
@@ -332,8 +332,8 @@ function AfterClose() {
         davvero, dalle offerte al team.
       </p>
       <p>
-        Il sabato ti mostro il sistema che uso nella mia azienda, la domenica lo metti in pratica
-        con il tuo gruppo e il mio team corregge ogni pezzo.
+        Il sabato ti faccio vedere il sistema che uso nella mia azienda e la domenica ci lavori
+        sopra con il tuo gruppo, con il mio team che ti corregge ogni pezzo.
       </p>
     </>
   );
@@ -350,11 +350,18 @@ const PENSIERI_FREELANCE = [
   "Quanto pagherò di tasse?",
 ];
 const PENSIERI_AZIENDA = [
-  "Le offerte",
-  "I funnel",
-  "Il team",
-  "La visione",
-  "Il fisco e il previsionale",
+  "L'ecosistema di offerte",
+  "I lanci da fare durante l'anno",
+  "I funnel per acquisire clienti",
+  "Le ads che li alimentano",
+  "La struttura fiscale",
+  "Il previsionale",
+  "Chi assumere nel team",
+  "I processi per non fare tutto tu",
+  "I numeri e i margini",
+  "Dove vuoi essere fra tre anni",
+  "Come seguire le clienti",
+  "Collaborazioni e partner",
 ];
 
 function Raggiera({ voci, oro }: { voci: string[]; oro: boolean }) {
@@ -403,6 +410,63 @@ function Raggiera({ voci, oro }: { voci: string[]; oro: boolean }) {
   );
 }
 
+
+// Schema dell'azienda: tante voci, metà a sinistra e metà a destra del puntino.
+function MappaAzienda({ voci }: { voci: string[] }) {
+  const meta = Math.ceil(voci.length / 2);
+  const colonne = [voci.slice(0, meta), voci.slice(meta)];
+  const y = (i: number, n: number) => 100 * ((i + 0.5) / n);
+  return (
+    <div className="relative mx-auto h-[30rem] w-full max-w-[34rem] sm:h-[26rem]">
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden
+      >
+        {colonne.map((col, c) =>
+          col.map((v, i) => (
+            <line
+              key={v}
+              x1="50"
+              y1="50"
+              x2={c === 0 ? 38 : 62}
+              y2={y(i, col.length)}
+              stroke="var(--gold-text)"
+              strokeOpacity={0.7}
+              strokeWidth="1.2"
+              vectorEffect="non-scaling-stroke"
+            />
+          )),
+        )}
+      </svg>
+      <span
+        className="absolute left-1/2 top-1/2 flex h-14 w-14 items-center justify-center rounded-full font-condensed text-xs uppercase tracking-[0.15em] text-[#282828] sm:h-16 sm:w-16"
+        style={{ translate: "-50% -50%", backgroundImage: "var(--gradient-gold)" }}
+      >
+        Tu
+      </span>
+      {colonne.map((col, c) => (
+        <ul key={c}>
+          {col.map((v, i) => (
+            <li
+              key={v}
+              className="absolute w-[38%] rounded-2xl bg-background px-2.5 py-1.5 text-center text-[11px] font-semibold leading-tight text-foreground ring-2 ring-primary/60 sm:px-3 sm:text-sm"
+              style={{
+                [c === 0 ? "left" : "right"]: 0,
+                top: `${y(i, col.length)}%`,
+                translate: "0 -50%",
+              }}
+            >
+              {v}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 function SchemiFreelanceAzienda() {
   const etichetta = "font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm";
   return (
@@ -411,7 +475,7 @@ function SchemiFreelanceAzienda() {
         <figcaption className="text-center">
           <p className={`${etichetta} text-foreground/55`}>Mentre sei freelance</p>
           <p className="mt-2 text-[15px] leading-relaxed text-foreground/70 sm:text-[17px]">
-            Pensi a tutto, tutto insieme, tutto da sola.
+            Diciamocelo, la testa ce l'hai già piena di roba così.
           </p>
         </figcaption>
         <div className="mt-6">
@@ -424,11 +488,11 @@ function SchemiFreelanceAzienda() {
             Se vuoi strutturarti come un'azienda
           </p>
           <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-[17px]">
-            Pensi a cinque cose. <strong>Il resto lo fa il sistema.</strong>
+            Eh, le cose cambiano e c'è tanto altro a cui devi pensare.
           </p>
         </figcaption>
         <div className="mt-6">
-          <Raggiera voci={PENSIERI_AZIENDA} oro />
+          <MappaAzienda voci={PENSIERI_AZIENDA} />
         </div>
       </figure>
     </div>
