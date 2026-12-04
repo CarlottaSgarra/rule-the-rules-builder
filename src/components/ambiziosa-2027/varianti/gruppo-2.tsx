@@ -746,7 +746,7 @@ export function VideoPolaroid() {
         <div className="absolute inset-x-0 top-3 h-px bg-[#b8914a]/60" />
         <div
           ref={pista}
-          className="relative h-[16.5rem] sm:h-[19rem]"
+          className="relative h-[14.5rem] sm:h-[17rem]"
           onMouseEnter={() => (fermo.current = true)}
           onMouseLeave={() => (fermo.current = false)}
           onFocus={() => (fermo.current = true)}
@@ -771,7 +771,7 @@ export function VideoPolaroid() {
                   className="absolute left-1/2 top-[-0.75rem] z-10 h-6 w-14 -translate-x-1/2 rounded-sm opacity-80"
                   style={{ backgroundImage: "var(--gradient-gold)" }}
                 />
-                <span className="block rounded-md bg-background p-2.5 pb-3 shadow-xl">
+                <span className="block rounded-md bg-background p-2.5 pb-6 shadow-xl">
                   <span className="relative block aspect-video overflow-hidden rounded-sm bg-[#282828]">
                     {inView ? (
                       <iframe
@@ -787,9 +787,6 @@ export function VideoPolaroid() {
                     <span className="absolute inset-0 flex items-center justify-center transition group-hover:scale-110">
                       <PlayCircle small />
                     </span>
-                  </span>
-                  <span className="mt-2.5 block px-1 font-display text-lg leading-tight text-foreground">
-                    {v.nome}
                   </span>
                 </span>
               </button>
