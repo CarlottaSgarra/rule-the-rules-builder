@@ -39,7 +39,7 @@ import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight, Mail } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import carlottaTalking from "@/assets/carlotta-talking.jpg";
-import fotoLaboratorio from "@/assets/team.jpg";
+import fotoLaboratorio from "@/assets/social-proof-10.jpg";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
 import proof1 from "@/assets/social-proof-1.jpg";
 import proof2 from "@/assets/social-proof-2.jpg";
@@ -441,7 +441,8 @@ function TwoDays() {
               <RiquadroFoto
                 foto={carlottaTalking}
                 alt="Carlotta sul palco durante Ambiziosa"
-                posizione="65% 30%"
+                posizione="62% 25%"
+                altezzaFoto="h-[62%]"
                 quando="Sabato 6 febbraio · 9:30-18"
                 titolo="La formazione"
               >
@@ -477,7 +478,7 @@ function TwoDays() {
           <Appear className="h-full">
             <RiquadroFoto
               foto={fotoLaboratorio}
-              alt="Un gruppo di ragazze che lavora al computer"
+              alt="Partecipanti di Ambiziosa 2026 che prendono appunti"
               posizione="50% 45%"
               altezzaFoto="h-[55%]"
               quando="Domenica 7 febbraio · 9-16"

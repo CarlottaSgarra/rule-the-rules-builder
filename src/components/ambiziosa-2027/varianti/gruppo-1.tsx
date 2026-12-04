@@ -470,21 +470,14 @@ function MappaAzienda({ voci }: { voci: string[] }) {
 }
 
 // Il passaggio dal forfettario all'azienda, su una cartolina come quella dello speed date:
-// a sinistra il messaggio, a destra le righe "dell'indirizzo" e il francobollo con il tetto.
+// a sinistra il messaggio, a destra le righe "dell'indirizzo".
 function Forfettario() {
   const testo = "text-[15px] leading-relaxed text-[#282828]/85 sm:text-base";
   return (
     <div className="relative mx-auto mt-16 max-w-5xl rounded-md bg-[#fbfaf6] p-6 shadow-2xl sm:p-10 md:-rotate-1">
-      {/* Francobollo */}
-      <div className="absolute right-5 top-5 flex h-20 w-16 flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#9a7634] bg-[#c9a45c]/15 text-center sm:right-8 sm:top-8 sm:h-24 sm:w-20">
-        <span className="font-display text-sm leading-tight text-[#282828]">85.000 €</span>
-        <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.12em] text-[#9a7634]">
-          il tetto
-        </span>
-      </div>
       <div className="grid gap-8 md:grid-cols-[1.35fr_1fr] md:gap-0">
         <div className="md:border-r md:border-[#282828]/15 md:pr-10">
-          <div className="pr-20 md:pr-0">
+          <div>
             <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[#9a7634]">
               Se sei in regime forfettario
             </p>
@@ -511,7 +504,7 @@ function Forfettario() {
             </p>
           </div>
         </div>
-        <div className="md:pl-10 md:pt-28">
+        <div className="md:pl-10 md:pt-16">
           {[
             <>
               <span className="font-semibold">Fino a 85.000 €</span> · il forfettario va benissimo

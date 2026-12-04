@@ -119,8 +119,10 @@ export function HostTimeline() {
               className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[50%_25%] md:aspect-[3/4]"
               loading="lazy"
             />
-            <p className="absolute bottom-4 left-4 rounded-full bg-[#282828]/80 px-4 py-2 text-sm text-ink backdrop-blur">
-              Genova, al porto
+            <p className="absolute inset-x-4 bottom-4 rounded-2xl bg-[#282828]/85 px-5 py-4 text-[15px] leading-snug text-ink backdrop-blur sm:inset-x-6 sm:bottom-6 sm:text-base">
+              Ho costruito <span className="font-semibold text-primary">un'azienda da 30.000 €/mese</span>.
+              <br />
+              Ad Ambiziosa ti insegno le mie strategie.
             </p>
           </div>
         </Appear>
