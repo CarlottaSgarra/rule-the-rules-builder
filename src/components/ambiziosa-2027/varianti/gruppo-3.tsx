@@ -26,16 +26,11 @@ import proof3 from "@/assets/social-proof-3.jpg";
 
 const VIP_ITEMS: React.ReactNode[] = [
   <>
-    <strong>Un posto nelle prime file.</strong>{" "}
-    <Ph dark inline>
-      se vale solo per la formazione del sabato
-    </Ph>
+    <strong>Un posto nelle prime file</strong> durante la formazione del sabato.
   </>,
   <>
-    <strong>Le registrazioni</strong> degli interventi.{" "}
-    <Ph dark inline>
-      cosa viene registrato e per quanto tempo resta disponibile
-    </Ph>
+    <strong>Le registrazioni</strong> degli interventi del sabato, che restano tue{" "}
+    <strong>per sempre</strong>.
   </>,
   <>
     <strong>Tutti i miei corsi</strong>:{" "}
@@ -65,18 +60,9 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>Tutto quello che c'è nella Spada.</strong>
   </>,
   <>
-    <strong>Il privé</strong>, dal vivo all'evento.{" "}
-    <Ph dark inline>
-      cosa succede nel privé, quando e per quanto tempo
-    </Ph>
-  </>,
-  <>
-    <strong>La mastermind con tutto il mio team</strong>, circa un mese dopo l'evento: una sera di
-    circa tre ore in cui correggiamo il progetto di ognuna, uno alla volta, davanti al gruppo e sui
-    numeri della sua attività.{" "}
-    <Ph dark inline>
-      online o in presenza; data
-    </Ph>
+    <strong>La mastermind online con tutto il mio team</strong>, circa un mese dopo l'evento: una
+    sera di circa tre ore in cui correggiamo il progetto di ognuna, uno alla volta, davanti al
+    gruppo e sui numeri della sua attività. La data te la diamo a Genova.
   </>,
 ];
 
@@ -114,8 +100,8 @@ const TICKETS: Ticket[] = [
     price: "384 €",
     features: [
       "Tutto quello che c'è nella Piuma",
-      "Un posto nelle prime file",
-      "Le registrazioni degli interventi",
+      "Un posto nelle prime file il sabato",
+      "Le registrazioni degli interventi, per sempre",
       "Tutti i corsi di Carlotta",
       "La call del workbook sulla tua attività, qualche giorno dopo l'evento, con la correzione del team",
     ],
@@ -129,8 +115,7 @@ const TICKETS: Ticket[] = [
     price: "771 €",
     features: [
       "Tutto quello che c'è nella Spada",
-      "Il privé, dal vivo all'evento",
-      "La mastermind con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
+      "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
     ],
     cta: "Prenota l'Armatura",
     href: TICKET_LINKS.premium,
@@ -408,9 +393,7 @@ const FAQS: Faq[] = [
     a: (
       <>
         <p>Puoi cambiare il nome sul biglietto e mandare al tuo posto un'altra persona.</p>
-        <Ph className="mt-3">
-          con Carlotta: cambio nome, entro quando e come si chiede; rimborso sì o no
-        </Ph>
+        <p className="mt-3">Il rimborso, invece, non è previsto.</p>
       </>
     ),
   },
