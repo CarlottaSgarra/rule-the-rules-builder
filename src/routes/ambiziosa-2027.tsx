@@ -21,7 +21,6 @@ import {
   HostTimeline,
   NetFullBleed,
   TeamCast,
-  TransTimeline,
   VideoPolaroid,
   PercheCentoPosti,
 } from "@/components/ambiziosa-2027/varianti/gruppo-2";
@@ -785,7 +784,6 @@ function Ambiziosa2027() {
         <ForWhoChecklist />
         <VideoPolaroid />
         <PercheCentoPosti />
-        <TransTimeline />
         <NetFullBleed />
         <SpeedDate />
         <VipA />
