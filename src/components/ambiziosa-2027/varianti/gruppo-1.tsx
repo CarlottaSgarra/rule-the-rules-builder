@@ -538,7 +538,7 @@ function Forfettario() {
 function SchemiFreelanceAzienda() {
   const etichetta = "font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm";
   return (
-    <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-8">
+    <div className="mt-16 grid gap-12 sm:mt-24 md:grid-cols-2 md:gap-8">
       <figure>
         <figcaption className="text-center">
           <p className={`${etichetta} text-foreground/55`}>Mentre sei freelance</p>
@@ -795,7 +795,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
     ),
     close: "Ed è qui che finalmente smetti di fare tutto da sola.",
     domande: [
-      "Come cresco con un team non di tanti numeri, ma di persone che i numeri li fanno?",
+      "Come costruisco un team di persone di cui mi posso fidare?",
       "La mia attività può diventare un'azienda o è solo una passione costosa?",
       "Riuscirò a investire su di me al 100%?",
       "Chi assumo per prima e quanto la pago?",
@@ -809,10 +809,8 @@ function BuildTitle({ className = "", dark = false }: { className?: string; dark
     <h2
       className={`font-display leading-tight tracking-tight ${dark ? "text-ink" : "text-foreground"} ${className}`}
     >
-      Dalla persona all'azienda:{" "}
-      <span className={dark ? "text-primary" : GOLD}>
-        cosa vediamo il sabato, un intervento dopo l'altro.
-      </span>
+      Guardiamo un po' il <span className={dark ? "text-primary" : GOLD}>programma di sabato</span>{" "}
+      di Ambiziosa 2027?
     </h2>
   );
 }
@@ -1264,7 +1262,7 @@ function StepsRising() {
 
 export function AfterA() {
   return (
-    <section className="bg-background px-5 py-14 sm:py-20">
+    <section className="bg-background px-5 pt-14 sm:pt-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-5xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
@@ -1535,6 +1533,7 @@ export function BuildB() {
       <div className="bg-background px-5 pb-6 pt-14 sm:pt-20">
         <Appear>
           <BuildTitle className="mx-auto max-w-6xl text-3xl sm:text-6xl" />
+          <p className={`mx-auto mt-5 max-w-6xl ${P_LIGHT}`}>Dai un'occhiata qui sotto.</p>
         </Appear>
       </div>
       {STAGES.map((s, i) => {

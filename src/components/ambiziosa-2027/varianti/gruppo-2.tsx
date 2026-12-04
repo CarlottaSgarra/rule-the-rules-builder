@@ -470,14 +470,14 @@ export function ForWhoChecklist() {
     <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-3xl">
         <Appear>
-          <ForWhoTitle />
+          <ForWhoTitle center />
         </Appear>
         <Appear className="mt-12">
-          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm">
+          <p className="text-center font-condensed text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm">
             Fa per te se
           </p>
-          <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
-            Hai già dei clienti e senti che così non regge più
+          <h3 className="mt-2 text-center font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
+            Hai già dei clienti e l'ambizione di trasformare la tua attività in un'azienda
           </h3>
           <ul className="mt-4 border-t border-border">
             {YES.map((t, i) => (
@@ -486,10 +486,10 @@ export function ForWhoChecklist() {
           </ul>
         </Appear>
         <Appear className="mt-14 rounded-[2rem] bg-card p-6 sm:p-10">
-          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60 sm:text-sm">
+          <p className="text-center font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60 sm:text-sm">
             Non fa per te se
           </p>
-          <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-foreground/55 sm:text-3xl">
+          <h3 className="mt-2 text-center font-display text-2xl leading-tight tracking-tight text-foreground/55 sm:text-3xl">
             Adesso non è il momento giusto per te
           </h3>
           <ul className="mt-4 [&>li:last-child]:border-b-0">
@@ -519,7 +519,7 @@ function ForWhoMirror() {
             <h3
               className={`mx-auto mt-2 max-w-2xl font-display text-xl leading-tight tracking-tight sm:text-2xl ${GOLD}`}
             >
-              Hai già dei clienti e senti che così non regge più
+              Hai già dei clienti e l'ambizione di trasformare la tua attività in un'azienda
             </h3>
           </Appear>
           <div className="mt-10">
