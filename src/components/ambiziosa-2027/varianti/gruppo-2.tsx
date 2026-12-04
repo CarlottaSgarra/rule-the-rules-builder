@@ -52,8 +52,8 @@ const HOST_PARAS: React.ReactNode[] = [
     <strong>ho accompagnato più di 1.500 professioniste</strong>.
   </>,
   <>
-    Ad Ambiziosa ti porto tutto quello che ho imparato per strada, così tu ci arrivi con meno notti
-    insonni di me.
+    Ad Ambiziosa ti porto tutto quello che ho imparato per strada, così tu ci arrivi un po' prima
+    di me (e magari con qualche errore in meno).
   </>,
 ];
 
@@ -385,7 +385,7 @@ const YES = [
   "Vuoi entrare nel 2027 sapendo che fatturato vuoi, con quali offerte e chi lavorerà con te.",
 ];
 const NO = [
-  "Non hai ancora venduto niente: prima ti servono i primi clienti, poi la struttura.",
+  "Non hai ancora venduto niente: in quel caso ti conviene partire dai primi clienti e pensare alla struttura più avanti.",
   "Cerchi un evento in cui stare seduta ad ascoltare con il telefono in mano: qui si viene con il computer e la domenica si lavora.",
   "Speri che due giorni sistemino tutto da soli (magari fosse così, perché lo vorrei anch'io per prima).",
 ];

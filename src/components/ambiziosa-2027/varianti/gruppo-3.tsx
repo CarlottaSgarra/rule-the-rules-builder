@@ -296,10 +296,10 @@ const FAQS: Faq[] = [
     q: "I miei numeri sono ancora piccoli: non è un passo troppo grande?",
     a: (
       <>
-        <p>È proprio quando i numeri sono piccoli che conviene sapere dove stai andando.</p>
         <p>
-          <strong>Se le scelte le fai prima, le decidi tu</strong>. Se le rimandi, prima o poi
-          qualcun altro le decide al posto tuo.
+          Anzi, è proprio adesso che i numeri sono piccoli che ti conviene capire dove vuoi andare,{" "}
+          <strong>perché cambiare strada dopo costa molta più fatica</strong> (e anche parecchi più
+          soldi).
         </p>
       </>
     ),
@@ -315,11 +315,8 @@ const FAQS: Faq[] = [
           Sono un sabato e una domenica di febbraio, quindi puoi bloccarli in agenda già da adesso.
         </p>
         <p>
-          Però{" "}
-          <strong>
-            una struttura che regge è proprio quella che ti restituisce il tempo che adesso non hai
-          </strong>
-          .
+          E poi, diciamocelo,{" "}
+          <strong>è proprio la struttura che ti ridà un po' del tempo che adesso non hai</strong>.
         </p>
       </>
     ),

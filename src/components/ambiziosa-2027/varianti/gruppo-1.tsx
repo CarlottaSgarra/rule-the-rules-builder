@@ -166,10 +166,8 @@ function AfterIntro() {
         niente).
       </p>
       <p>
-        Sono il frutto di <strong>un SISTEMA e di una struttura</strong>.
-      </p>
-      <p>
-        La stessa struttura che poi ti permette di crescere, di espanderti e di{" "}
+        Dietro ci sono <strong>un SISTEMA e una struttura</strong>, che poi sono anche quelli che
+        ti permettono di crescere, di espanderti e di{" "}
         <strong>trasformare la tua attività da freelance in un'azienda</strong>.
       </p>
     </>
@@ -325,7 +323,7 @@ function AfterClose() {
         tua.
       </p>
       <p>Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.</p>
-      <p>Ti manca la struttura e la struttura si impara.</p>
+      <p>Ti manca solo la struttura (e quella, tranquilla, si impara).</p>
       <p>
         <strong>Ambiziosa 2027 è l'evento da seguire se vuoi capire come si struttura
         un'azienda</strong>: come passi da freelance ad azienda e quale sistema ti serve per farlo
@@ -527,7 +525,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
         </p>
         <p>Subito dopo Vito ti spiegherà come far arrivare persone nuove con le ads.</p>
         <p>
-          <strong>Un'azienda regge solo se la costruisci sulla persona che sei.</strong>
+          Eh sì, si parte proprio da te, perché l'azienda poi te la porti dietro tutti i giorni.
         </p>
       </>
     ),
@@ -547,7 +545,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
         </p>
       </>
     ),
-    close: "I conti, da adesso, li fai prima di vendere.",
+    close: "Così i conti li fai prima di vendere e non quando ti arriva la mail del commercialista.",
   },
   {
     title: "Cosa vendi e come lo vendi",
@@ -557,10 +555,10 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
         <p>
           Nel pomeriggio ti farò vedere cosa cambia fra vendere da freelance e vendere da azienda.
         </p>
-        <p>Da freelance basta un'offerta, una call e via.</p>
         <p>
-          Da azienda servono più offerte che girano insieme: una più accessibile che porta da te
-          persone nuove, una intermedia e una più importante.
+          Finché sei freelance ti basta un'offerta, una call e via, quando diventi azienda invece ti
+          servono più offerte che girano insieme: una più accessibile che porta da te persone
+          nuove, una intermedia e una più importante.
         </p>
         <p>
           Poi Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo
@@ -576,7 +574,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
         </p>
       </>
     ),
-    close: "Da qui in poi non si va più a fortuna.",
+    close: "Insomma, basta andare a fortuna.",
   },
   {
     title: "Il team e il previsionale",
@@ -597,7 +595,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
         </p>
       </>
     ),
-    close: "È qui che la guerriera smette di fare tutto da sola.",
+    close: "Ed è qui che finalmente smetti di fare tutto da sola.",
   },
 ];
 
