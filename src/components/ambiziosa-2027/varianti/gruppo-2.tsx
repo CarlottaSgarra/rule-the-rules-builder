@@ -120,7 +120,7 @@ export function HostTimeline() {
               loading="lazy"
             />
             <p className="absolute inset-x-4 bottom-4 rounded-2xl bg-[#282828]/85 px-5 py-4 text-[15px] leading-snug text-ink backdrop-blur sm:inset-x-6 sm:bottom-6 sm:text-base">
-              Ho costruito <span className="font-semibold text-primary">un'azienda da 30.000 €/mese</span>.
+              Ho costruito <span className="font-semibold text-primary">un'azienda da <span className="whitespace-nowrap">30.000 €/mese</span></span>.
               <br />
               Ad Ambiziosa ti insegno le mie strategie.
             </p>
