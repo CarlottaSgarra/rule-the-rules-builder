@@ -229,8 +229,9 @@ const FAQS: Faq[] = [
     a: (
       <>
         <p>
-          <strong>Lavorerai in gruppo su un progetto preparato dal mio team</strong>, scelto tra le
-          professioni più vicine a quelle di chi partecipa, quindi pratico e simile al tuo lavoro.
+          <strong>Lavorerai in gruppo su un progetto preparato dal mio team</strong> e ne
+          costruirai tutta la struttura aziendale: la stessa che poi riporterai nella tua futura
+          azienda.
         </p>
         <p>
           <strong>Per la tua attività c'è la call del workbook del biglietto VIP</strong>, qualche

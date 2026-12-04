@@ -42,7 +42,7 @@ function HeroTitle({ dark = false, className = "" }: { dark?: boolean; className
 const HERO_SUB_1 =
   "Due giorni in cui mettere a terra la struttura per fare il grande passo e trasformare la tua attività attuale in un'azienda stabile e che fattura: offerte, funnel di vendita, fisco, gestione clienti.";
 const HERO_SUB_2 =
-  "Un sabato di formazione con me e il mio team, poi una domenica di laboratorio pratico su un progetto vicino alla tua professione, in cui il team corregge tutto quello che costruisci con il tuo gruppo.";
+  "Accedi alle strategie che ho usato per trasformare la mia attività da freelance in un'azienda con un team alle spalle.";
 
 function VideoBox({ className = "" }: { className?: string }) {
   return (
@@ -70,8 +70,8 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Per diventare un'azienda i contenuti non bastano.{" "}
-      <span className={GOLD}>Serve tutto il resto</span>.
+      Per diventare un'azienda i contenuti non bastano:{" "}
+      <span className={`${GOLD} sm:whitespace-nowrap`}>serve tutto il resto.</span>
     </h2>
   );
 }
@@ -82,20 +82,26 @@ function FilterBody() {
     <>
       <p>Capiamoci subito.</p>
       <p>
-        In qualsiasi evento di marketing ti spiegano i ganci, gli script, i Reel e come scrivere il
-        post "giusto".
+        Tutte inseguono il Reel virale, il gancio magico o la strategia "giusta" che finalmente
+        porterà più clienti (spoiler: l'anno prossimo ce ne sarà un'altra).
       </p>
       <p>
-        Va benissimo, perché è la parte che ti porta i clienti.{" "}
-        <strong>Però un'azienda non sta in piedi con i contenuti.</strong>
+        Nessuna si ferma a guardare la cosa più ovvia:{" "}
+        <strong>
+          a farti guadagnare in modo prevedibile sono la struttura e il sistema che ci sono dietro
+        </strong>
+        .
       </p>
       <p>
-        Sta in piedi con offerte che si vendono, un funnel che lavora anche quando tu non ci sei,
-        numeri che sai leggere, un fisco che non ti prende alla sprovvista e persone che lavorano
-        con te (di solito te ne accorgi quando è già tardi).
+        E la struttura la costruisci solo quando lavori su cinque cose:{" "}
+        <strong>le tue offerte, i funnel, il team, la visione e il fisco</strong>.
       </p>
       <p>
-        Ambiziosa 2027 è un evento dal vivo di due giorni a Genova in cui costruiamo proprio{" "}
+        Se queste cinque cose mancano puoi pubblicare tutti i giorni, ma resti una freelance che
+        corre. Corre tanto. <strong>Corre sempre.</strong>
+      </p>
+      <p>
+        Ambiziosa 2027 è l'evento dal vivo di due giorni a Genova in cui costruiamo proprio{" "}
         <strong>QUESTA parte</strong>.
       </p>
       <p>
@@ -119,8 +125,8 @@ function FilterBody() {
         <strong>vedrai già tutta la strada</strong> e ti risparmierai un sacco di errori.
       </p>
       <p>
-        Se invece parti da zero, cioè non hai ancora venduto niente, per ora non è il momento
-        giusto.
+        Se invece parti da zero, cioè non hai ancora venduto niente, fermati qui: prima ti servono
+        i clienti, la struttura viene dopo.
       </p>
     </>
   );
@@ -141,7 +147,12 @@ const ANGELO = (
 
 const AFTER_TITLE_0 = "Tutti ti insegnano a fare contenuti.";
 const AFTER_TITLE_A = "Qualcuno ti insegna a trovare clienti.";
-const AFTER_TITLE_B = "Nessuno ti insegna a farli arrivare ogni mese, senza doverci sperare.";
+const AFTER_TITLE_B = (
+  <>
+    Nessuno ti insegna a farli arrivare <span className={`${GOLD} whitespace-nowrap`}>ogni mese</span>, senza doverci
+    sperare.
+  </>
+);
 
 function AfterIntro() {
   return (
@@ -165,7 +176,7 @@ function AfterIntro() {
   );
 }
 
-// "Adesso sei qui" a sinistra, "Ma tu vuoi essere qui" a destra, con una freccia in mezzo.
+// "Se ti conosco bene, tu adesso sei qui" a sinistra, "Ma speri di arrivare a questo punto, no?" a destra, con una freccia in mezzo.
 const PRIMA_DOPO: { ora: React.ReactNode; poi: React.ReactNode }[] = [
   {
     ora: (
@@ -230,27 +241,30 @@ function FrecciaOro({ className = "" }: { className?: string }) {
   );
 }
 
+const ETICHETTA_ORA = "Se ti conosco bene, tu adesso sei qui";
+const ETICHETTA_POI = "Ma speri di arrivare a questo punto, no?";
+
 function PrimaDopo() {
   const etichetta = "font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm";
   return (
     <div className="mt-12 mb-16">
       {/* Titoletti delle due colonne (da telefono stanno dentro ogni riquadro) */}
       <div className="hidden grid-cols-[1fr_2.75rem_1fr] gap-5 md:grid">
-        <p className={`${etichetta} text-foreground/55`}>Adesso sei qui</p>
+        <p className={`${etichetta} text-foreground/55`}>{ETICHETTA_ORA}</p>
         <span />
-        <p className={`${etichetta} text-[var(--gold-text)]`}>Ma tu vuoi essere qui</p>
+        <p className={`${etichetta} text-[var(--gold-text)]`}>{ETICHETTA_POI}</p>
       </div>
       <ol className="mt-4 space-y-8 md:space-y-5">
         {PRIMA_DOPO.map((r, i) => (
           <li key={i} className="grid items-center gap-3 md:grid-cols-[1fr_2.75rem_1fr] md:gap-5">
             <div className="h-full rounded-3xl bg-card p-6 text-[15px] leading-relaxed text-foreground/75 sm:text-[17px] [&_strong]:text-foreground">
-              <p className={`${etichetta} mb-2 text-foreground/55 md:hidden`}>Adesso sei qui</p>
+              <p className={`${etichetta} mb-2 text-foreground/55 md:hidden`}>{ETICHETTA_ORA}</p>
               {r.ora}
             </div>
             <FrecciaOro className="mx-auto" />
             <div className="h-full rounded-3xl bg-background p-6 text-[15px] leading-relaxed text-foreground ring-2 ring-primary/60 sm:text-[17px]">
               <p className={`${etichetta} mb-2 text-[var(--gold-text)] md:hidden`}>
-                Ma tu vuoi essere qui
+                {ETICHETTA_POI}
               </p>
               {r.poi}
             </div>
@@ -313,14 +327,111 @@ function AfterClose() {
       <p>Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.</p>
       <p>Ti manca la struttura e la struttura si impara.</p>
       <p>
-        <strong>Ad Ambiziosa 2027 ti porto la mia azienda</strong>: gli errori, le notti insonni e
-        le persone che la fanno funzionare ogni giorno.
+        <strong>Ambiziosa 2027 è l'evento da seguire se vuoi capire come si struttura
+        un'azienda</strong>: come passi da freelance ad azienda e quale sistema ti serve per farlo
+        davvero, dalle offerte al team.
       </p>
       <p>
-        Poi la domenica passiamo alla pratica, con il mio team che corregge ogni pezzo del lavoro
-        del tuo gruppo.
+        Il sabato ti mostro il sistema che uso nella mia azienda, la domenica lo metti in pratica
+        con il tuo gruppo e il mio team corregge ogni pezzo.
       </p>
     </>
+  );
+}
+
+
+// Due schemi a raggiera: la persona al centro e intorno le cose a cui pensa.
+const PENSIERI_FREELANCE = [
+  "Il prossimo post",
+  "Il Reel che deve andare virale",
+  "Rispondere ai DM",
+  "Trovare clienti questo mese",
+  "Le fatture da fare",
+  "Quanto pagherò di tasse?",
+];
+const PENSIERI_AZIENDA = [
+  "Le offerte",
+  "I funnel",
+  "Il team",
+  "La visione",
+  "Il fisco e il previsionale",
+];
+
+function Raggiera({ voci, oro }: { voci: string[]; oro: boolean }) {
+  const punti = voci.map((v, i) => {
+    const a = (-90 + (360 / voci.length) * i) * (Math.PI / 180);
+    return { v, x: 50 + 36 * Math.cos(a), y: 50 + 38 * Math.sin(a) };
+  });
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[26rem]">
+      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
+        {punti.map((p) => (
+          <line
+            key={p.v}
+            x1="50"
+            y1="50"
+            x2={p.x}
+            y2={p.y}
+            stroke={oro ? "var(--gold-text)" : "currentColor"}
+            strokeOpacity={oro ? 0.7 : 0.25}
+            strokeWidth="0.5"
+            strokeDasharray={oro ? undefined : "1.5 1.5"}
+          />
+        ))}
+      </svg>
+      <span
+        className={`absolute left-1/2 top-1/2 flex h-14 w-14 items-center justify-center rounded-full font-condensed text-xs uppercase tracking-[0.15em] sm:h-16 sm:w-16 ${oro ? "text-[#282828]" : "bg-[#dcd8d1] text-foreground/70"}`}
+        style={{
+          translate: "-50% -50%",
+          backgroundImage: oro ? "var(--gradient-gold)" : undefined,
+        }}
+      >
+        Tu
+      </span>
+      <ul>
+        {punti.map((p) => (
+          <li
+            key={p.v}
+            className={`absolute w-max max-w-[7.5rem] rounded-2xl px-3 py-1.5 text-center text-[11px] leading-tight sm:max-w-[9.5rem] sm:text-sm ${oro ? "bg-background font-semibold text-foreground ring-2 ring-primary/60" : "bg-card text-foreground/65"}`}
+            style={{ left: `${p.x}%`, top: `${p.y}%`, translate: "-50% -50%" }}
+          >
+            {p.v}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function SchemiFreelanceAzienda() {
+  const etichetta = "font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm";
+  return (
+    <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-8">
+      <figure>
+        <figcaption className="text-center">
+          <p className={`${etichetta} text-foreground/55`}>Mentre sei freelance</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-foreground/70 sm:text-[17px]">
+            Pensi a tutto, tutto insieme, tutto da sola.
+          </p>
+        </figcaption>
+        <div className="mt-6">
+          <Raggiera voci={PENSIERI_FREELANCE} oro={false} />
+        </div>
+      </figure>
+      <figure>
+        <figcaption className="text-center">
+          <p className={`${etichetta} text-[var(--gold-text)]`}>
+            Se vuoi strutturarti come un'azienda
+          </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-[17px]">
+            Pensi a cinque cose. <strong>Il resto lo fa il sistema.</strong>
+          </p>
+        </figcaption>
+        <div className="mt-6">
+          <Raggiera voci={PENSIERI_AZIENDA} oro />
+        </div>
+      </figure>
+    </div>
   );
 }
 
@@ -752,7 +863,7 @@ export function FilterA() {
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <Appear>
-          <FilterTitle className="max-w-4xl text-3xl sm:text-6xl" />
+          <FilterTitle className="text-3xl sm:text-5xl" />
         </Appear>
         <Appear
           className={`mt-10 gap-12 space-y-5 md:columns-2 [&>p]:break-inside-avoid ${P_LIGHT}`}
@@ -895,7 +1006,7 @@ export function AfterA() {
             <span className="block">{AFTER_TITLE_B}</span>
           </h2>
         </Appear>
-        <Appear className={`mt-8 max-w-3xl space-y-5 ${P_LIGHT}`}>
+        <Appear className={`mx-auto mt-10 max-w-3xl space-y-5 text-left ${P_LIGHT}`}>
           <AfterIntro />
         </Appear>
         <Appear>
@@ -903,8 +1014,11 @@ export function AfterA() {
         </Appear>
         {/* Storia dell'F24 (AfterStoryStart, AfterStoryDad e AfterStoryEnd) tolta il 03/12: Andrea la rivede.
             Per rimetterla basta sostituire AfterClose con quei tre blocchi. */}
-        <Appear className={`max-w-3xl space-y-5 ${P_LIGHT}`}>
+        <Appear className={`mx-auto max-w-3xl space-y-5 text-left ${P_LIGHT}`}>
           <AfterClose />
+        </Appear>
+        <Appear>
+          <SchemiFreelanceAzienda />
         </Appear>
       </div>
     </section>
