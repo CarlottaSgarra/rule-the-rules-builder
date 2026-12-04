@@ -52,17 +52,18 @@ function prezzoScontato(g: Gruppo, b: Biglietto): number {
   return b === "premium" ? p - TETTO_PREMIUM : scontato;
 }
 
-// [DA CONFERMARE] Link di checkout scontati per gruppo e biglietto.
+// Link di checkout scontati per gruppo e biglietto (Systeme, funnel "Ambiziosa Live 2027", 04/12/2026).
+const BASE_CHECKOUT = "https://ambiziosa.carlottasgarra.it";
 const CHECKOUT: Record<Gruppo, Record<Biglietto, string>> = {
   lista: {
-    standard: "#checkout-lista-standard-da-fornire",
-    vip: "#checkout-lista-vip-da-fornire",
-    premium: "#checkout-lista-premium-da-fornire",
+    standard: `${BASE_CHECKOUT}/checkout-piuma-lista-ambiziosa-2027`,
+    vip: `${BASE_CHECKOUT}/checkout-spada-lista-ambiziosa-2027`,
+    premium: `${BASE_CHECKOUT}/checkout-armatura-lista-ambiziosa-2027`,
   },
   clienti: {
-    standard: "#checkout-clienti-standard-da-fornire",
-    vip: "#checkout-clienti-vip-da-fornire",
-    premium: "#checkout-clienti-premium-da-fornire",
+    standard: `${BASE_CHECKOUT}/checkout-piuma-clienti-ambiziosa-2027`,
+    vip: `${BASE_CHECKOUT}/checkout-spada-clienti-ambiziosa-2027`,
+    premium: `${BASE_CHECKOUT}/checkout-armatura-clienti-ambiziosa-2027`,
   },
 };
 

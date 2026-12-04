@@ -2,10 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import fotoPiazzaVittoria from "@/assets/ambiziosa-location-piazza-vittoria.webp";
 
+// Checkout pubblici su Systeme (funnel "Ambiziosa Live 2027", creati il 04/12/2026).
+const CHECKOUT_BASE = "https://ambiziosa.carlottasgarra.it";
 export const TICKET_LINKS = {
-  standard: "#link-checkout-standard-da-fornire",
-  vip: "#link-checkout-vip-da-fornire",
-  premium: "#link-checkout-premium-da-fornire",
+  standard: `${CHECKOUT_BASE}/checkout-piuma-ambiziosa-2027`,
+  vip: `${CHECKOUT_BASE}/checkout-spada-ambiziosa-2027`,
+  premium: `${CHECKOUT_BASE}/checkout-armatura-ambiziosa-2027`,
 };
 
 // SEGNAPOSTO: URL dell'embed del video di presentazione (Vimeo o YouTube), quando c'è.
@@ -183,6 +185,8 @@ export function GoldButton({
   return (
     <a
       href={href}
+      // La pagina è dentro un iframe su Systeme: i checkout si aprono nella finestra intera.
+      target={href.startsWith("http") ? "_top" : undefined}
       className={`glow-sweep relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-8 py-3.5 text-center font-condensed text-sm font-semibold uppercase tracking-[0.15em] text-[#282828] transition-transform hover:-translate-y-0.5 sm:px-12 ${className}`}
       style={{ backgroundImage: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
     >
