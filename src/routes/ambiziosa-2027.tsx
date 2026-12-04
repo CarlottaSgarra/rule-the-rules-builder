@@ -509,7 +509,7 @@ function TwoDays() {
                 <p>
                   Con 100 persone in sala il team non riuscirebbe a correggerne 100 diverse e io
                   preferisco prometterti solo quello che riesco a mantenere. Se vuoi che guardino
-                  proprio la tua, <strong>c'è la call del workbook del biglietto VIP</strong> (te
+                  proprio la tua, <strong>c'è la call del workbook del biglietto Spada</strong> (te
                   la spiego più giù).
                 </p>
               </div>

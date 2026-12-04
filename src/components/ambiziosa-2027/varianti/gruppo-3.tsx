@@ -62,7 +62,7 @@ const CALL_STEPS: React.ReactNode[] = [
 
 const PREMIUM_ITEMS: React.ReactNode[] = [
   <>
-    <strong>Tutto quello che c'è nel VIP.</strong>
+    <strong>Tutto quello che c'è nella Spada.</strong>
   </>,
   <>
     <strong>Il privé</strong>, dal vivo all'evento.{" "}
@@ -94,7 +94,7 @@ type Ticket = {
 const TICKETS: Ticket[] = [
   {
     n: "01",
-    name: "Standard",
+    name: "Piuma",
     full: "357 €",
     price: "321 €",
     features: [
@@ -104,35 +104,35 @@ const TICKETS: Ticket[] = [
       "Lo speed date del sabato sera",
       "Il gruppo WhatsApp riservato a chi ha il biglietto",
     ],
-    cta: "Prenota lo Standard",
+    cta: "Prenota la Piuma",
     href: TICKET_LINKS.standard,
   },
   {
     n: "02",
-    name: "VIP",
+    name: "Spada",
     full: "427 €",
     price: "384 €",
     features: [
-      "Tutto quello che c'è nello Standard",
+      "Tutto quello che c'è nella Piuma",
       "Un posto nelle prime file",
       "Le registrazioni degli interventi",
       "Tutti i corsi di Carlotta",
       "La call del workbook sulla tua attività, qualche giorno dopo l'evento, con la correzione del team",
     ],
-    cta: "Prenota il VIP",
+    cta: "Prenota la Spada",
     href: TICKET_LINKS.vip,
   },
   {
     n: "03",
-    name: "Premium",
+    name: "Armatura",
     full: "857 €",
     price: "771 €",
     features: [
-      "Tutto quello che c'è nel VIP",
+      "Tutto quello che c'è nella Spada",
       "Il privé, dal vivo all'evento",
       "La mastermind con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
     ],
-    cta: "Prenota il Premium",
+    cta: "Prenota l'Armatura",
     href: TICKET_LINKS.premium,
     badge: "Solo 10 posti",
   },
@@ -234,7 +234,7 @@ const FAQS: Faq[] = [
           azienda.
         </p>
         <p>
-          <strong>Per la tua attività c'è la call del workbook del biglietto VIP</strong>, qualche
+          <strong>Per la tua attività c'è la call del workbook del biglietto Spada</strong>, qualche
           giorno dopo l'evento.
         </p>
         <p>
@@ -250,7 +250,7 @@ const FAQS: Faq[] = [
       <>
         <p>Facciamo due conti insieme.</p>
         <p>
-          Con lo Standard, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
+          Con la Piuma, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
           <strong>hai un sabato intero di formazione con me, Sharon, Vito, Matteo e Andrea</strong>:
           identità, contenuti, ads, fisco, offerte, funnel, team e previsionale.
         </p>
@@ -490,10 +490,10 @@ export function VipA() {
       <div className="mx-auto max-w-6xl px-5">
         <Appear className="max-w-3xl">
           <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary sm:text-sm">
-            Solo per i biglietti VIP e Premium
+            Solo per i biglietti Spada e Armatura
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Con VIP e Premium il team lavora{" "}
+            Con Spada e Armatura il team lavora{" "}
             <span className="text-primary">sulla tua attività quando torni a casa</span>.
           </h2>
           <p className={`mt-6 ${P_DARK}`}>
@@ -506,11 +506,11 @@ export function VipA() {
         </Appear>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {[
-            { title: <>Con il biglietto VIP</>, items: VIP_ITEMS },
+            { title: <>Con il biglietto Spada</>, items: VIP_ITEMS },
             {
               title: (
                 <>
-                  Con il biglietto Premium, <span className="text-primary">solo 10 posti</span>
+                  Con il biglietto Armatura, <span className="text-primary">solo 10 posti</span>
                 </>
               ),
               items: PREMIUM_ITEMS,
@@ -574,10 +574,10 @@ function VipB() {
               alt="Momento di confronto ad Ambiziosa 2026"
               className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20"
             />
-            <Eyebrow>Solo per i biglietti VIP e Premium</Eyebrow>
+            <Eyebrow>Solo per i biglietti Spada e Armatura</Eyebrow>
           </div>
           <h2 className="mt-6 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Con VIP e Premium il lavoro continua <span className={GOLD}>anche dopo Genova</span>.
+            Con Spada e Armatura il lavoro continua <span className={GOLD}>anche dopo Genova</span>.
           </h2>
           <p className={`mt-6 ${P_LIGHT}`}>Il lavoro della domenica è un inizio.</p>
           <p className={`mt-6 ${P_LIGHT}`}>
@@ -596,7 +596,7 @@ function VipB() {
                 tab === k ? "bg-secondary text-ink" : "text-foreground/70 hover:text-foreground"
               }`}
             >
-              {k === "vip" ? "VIP" : "Premium"}
+              {k === "vip" ? "Spada" : "Armatura"}
             </button>
           ))}
         </div>
@@ -604,7 +604,7 @@ function VipB() {
           {tab === "vip" ? (
             <>
               <h3 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
-                Con il biglietto VIP
+                Con il biglietto Spada
               </h3>
               <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${P_DARK}`}>
                 {VIP_ITEMS.map((it, i) => (
@@ -633,7 +633,7 @@ function VipB() {
           ) : (
             <>
               <h3 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
-                Con il biglietto Premium, <span className="text-primary">solo 10 posti</span>
+                Con il biglietto Armatura, <span className="text-primary">solo 10 posti</span>
               </h3>
               <ul className={`mt-6 grid gap-4 ${P_DARK}`}>
                 {PREMIUM_ITEMS.map((it, i) => (
@@ -680,7 +680,7 @@ function WorkbookDoc({ dark = false }: { dark?: boolean }) {
         </h2>
         <div className={`mt-8 space-y-4 ${P_LIGHT}`}>
           {[
-            <>Che tu scelga lo Standard, il VIP o il Premium, il workbook ce l'hai.</>,
+            <>Che tu scelga la Piuma, la Spada o l'Armatura, il workbook ce l'hai.</>,
             <>
               L'abbiamo costruito io e il mio team su Notion.
               <ParaGap />
@@ -757,7 +757,7 @@ function WorkbookB() {
             </h2>
           </div>
           <div className={`space-y-4 ${P_LIGHT}`}>
-            <p>Che tu scelga lo Standard, il VIP o il Premium, il workbook ce l'hai.</p>
+            <p>Che tu scelga la Piuma, la Spada o l'Armatura, il workbook ce l'hai.</p>
             <p>L'abbiamo costruito io e il mio team su Notion.</p>
             <p>
               Per quasi tutti i temi del sabato c'è un esercizio che farai la domenica, al computer,
@@ -911,9 +911,9 @@ export function TicketsA() {
             <div className="mt-6 rounded-3xl bg-background p-5">
               <div className="grid grid-cols-[1fr_repeat(3,2rem)] gap-x-2 pb-2 font-condensed text-[10px] uppercase tracking-[0.12em] text-foreground/60">
                 <span>IVA inclusa</span>
-                <span className="text-center">Std</span>
-                <span className="text-center">VIP</span>
-                <span className="text-center">Pre</span>
+                <span className="text-center">Piu</span>
+                <span className="text-center">Spa</span>
+                <span className="text-center">Arm</span>
               </div>
               {COMPARE_ROWS.map((r) => (
                 <div
@@ -1108,6 +1108,12 @@ function TicketsC() {
   );
 }
 
+// Quanto si risparmia rispetto al prezzo pieno (prezzi scritti come "357 €").
+function risparmio(t: { full: string; price: string }) {
+  const n = (x: string) => Number(x.replace(/[^0-9]/g, ""));
+  return n(t.full) - n(t.price);
+}
+
 export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | null } = {}) {
   // Con ?accesso=... valido il server manda i prezzi e i link del gruppo: sostituiscono quelli pubblici.
   const keys = ["standard", "vip", "premium"] as const;
@@ -1156,9 +1162,16 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
                   />
                 </div>
                 <div className="px-6 pt-8 text-center">
-                  <p className="font-display text-6xl leading-none tracking-tight text-foreground">
-                    {t.price}
-                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <p className="font-display text-6xl leading-none tracking-tight text-foreground">
+                      {t.price}
+                    </p>
+                    {risparmio(t) > 0 ? (
+                      <span className="rounded-full bg-[#282828] px-3 py-1.5 font-condensed text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                        Risparmi {risparmio(t)} €
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary/15 px-3 py-1 font-condensed text-[11px] uppercase tracking-[0.14em] text-foreground/75">
                     <s>{t.full}</s> · IVA inclusa
                   </p>
