@@ -19,6 +19,8 @@ import {
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import proof2 from "@/assets/social-proof-2.jpg";
+import avatarCarlotta from "@/assets/carlotta-call-avatar.jpg";
+import avatarSharon from "@/assets/sharon-call-avatar.jpg";
 import proof4 from "@/assets/social-proof-4.jpg";
 import proof11 from "@/assets/social-proof-11.jpg";
 import proof13 from "@/assets/social-proof-13.jpg";
@@ -509,6 +511,68 @@ const STAIRS_UP = [
   "Il team",
   "La visione della tua azienda",
 ];
+
+// Chi parla in ogni tappa: cerchietto con la foto (o le iniziali finché manca) e ruolo.
+type Relatore = { nome: string; ruolo: string; foto?: string };
+const R_CARLOTTA: Relatore = { nome: "Carlotta Sgarra", ruolo: "Fondatrice", foto: avatarCarlotta };
+const R_SHARON: Relatore = { nome: "Sharon", ruolo: "Contenuti e organico", foto: avatarSharon };
+const R_VITO: Relatore = { nome: "Vito", ruolo: "Ads" };
+const R_MATTEO: Relatore = { nome: "Matteo Pesce", ruolo: "Commercialista" };
+const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci" };
+const RELATORI_TAPPE: Relatore[][] = [
+  [R_CARLOTTA, R_SHARON, R_VITO],
+  [R_MATTEO],
+  [R_CARLOTTA, R_ANDREA, R_VITO],
+  [R_CARLOTTA],
+];
+
+function RelatoriTappa({ relatori, dark }: { relatori: Relatore[]; dark: boolean }) {
+  return (
+    <div
+      className={`mt-8 max-w-3xl rounded-2xl p-5 sm:p-6 ${dark ? "bg-ink/10" : "bg-background ring-1 ring-foreground/10"}`}
+    >
+      <p
+        className={`font-condensed text-xs uppercase tracking-[0.2em] ${dark ? "text-primary" : GOLD}`}
+      >
+        Sul palco
+      </p>
+      <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-4">
+        {relatori.map((r) => (
+          <li key={r.nome} className="flex items-center gap-3">
+            {r.foto ? (
+              <img
+                src={r.foto}
+                alt=""
+                className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-primary/60"
+                loading="lazy"
+              />
+            ) : (
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-condensed text-sm uppercase tracking-wider ring-2 ring-primary/60 ${dark ? "bg-ink/15 text-ink" : "bg-card text-foreground/70"}`}
+                aria-hidden
+              >
+                {r.nome
+                  .split(" ")
+                  .map((x) => x[0])
+                  .join("")}
+              </span>
+            )}
+            <span className="leading-tight">
+              <span className={`block font-semibold ${dark ? "text-ink" : "text-foreground"}`}>
+                {r.nome}
+              </span>
+              <span
+                className={`block text-sm ${dark ? "text-ink/65" : "text-foreground/60"}`}
+              >
+                {r.ruolo}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
   {
@@ -1160,25 +1224,33 @@ function NumeroTappa({
   ultimo: boolean;
   dark: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  // Una sola "punta" al 60% dello schermo: ogni tratto (linea sopra, cerchio, linea sotto) si riempie
+  // mentre la punta ci passa sopra, così la linea scende alla stessa velocità in tutti i blocchi.
+  const refSopra = useRef<HTMLSpanElement>(null);
+  const refCerchio = useRef<HTMLDivElement>(null);
+  const refSotto = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
-  const [p, setP] = useState(0);
+  const [f, setF] = useState({ sopra: 0, cerchio: 0, sotto: 0 });
   useEffect(() => {
     if (reduced) {
-      setP(1);
+      setF({ sopra: 1, cerchio: 1, sotto: 1 });
       return;
     }
     let raf = 0;
+    const riempi = (el: HTMLElement | null, punta: number) => {
+      if (!el) return 0;
+      const r = el.getBoundingClientRect();
+      if (r.height === 0) return punta > r.top ? 1 : 0;
+      return Math.min(1, Math.max(0, (punta - r.top) / r.height));
+    };
     const calcola = () => {
       raf = 0;
-      const el = ref.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      // Avanza mentre la tappa passa dal 75% al 35% dell'altezza dello schermo.
-      const vh = window.innerHeight;
-      const inizio = r.top - vh * 0.75;
-      const fine = r.bottom - vh * 0.35;
-      setP(Math.min(1, Math.max(0, -inizio / (fine - inizio))));
+      const punta = window.innerHeight * 0.6;
+      setF({
+        sopra: riempi(refSopra.current, punta),
+        cerchio: riempi(refCerchio.current, punta),
+        sotto: riempi(refSotto.current, punta),
+      });
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(calcola);
@@ -1192,22 +1264,24 @@ function NumeroTappa({
       if (raf) cancelAnimationFrame(raf);
     };
   }, [reduced]);
-  const tratto = (a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
-  const tSopra = primo ? 0 : 0.12;
-  const sopra = primo ? 0 : tratto(0, tSopra);
-  const cerchio = tratto(tSopra, tSopra + 0.3);
-  const sotto = ultimo ? 0 : tratto(tSopra + 0.3, 1);
+  const sopra = primo ? 0 : f.sopra;
+  const cerchio = f.cerchio;
+  const sotto = ultimo ? 0 : f.sotto;
   const colore = dark ? "var(--primary)" : "var(--foreground)";
   return (
-    <div ref={ref} className="relative flex flex-col items-start md:items-center">
+    <div className="relative flex flex-col items-start md:items-center">
       {primo ? null : (
         <span
+          ref={refSopra}
           className="absolute bottom-full left-1/2 hidden h-14 w-0.5 origin-top sm:h-20 md:block"
           style={{ background: colore, transform: `translateX(-50%) scaleY(${sopra})` }}
           aria-hidden
         />
       )}
-      <div className="relative flex aspect-square w-[8rem] items-center justify-center sm:w-[12.5rem]">
+      <div
+        ref={refCerchio}
+        className="relative flex aspect-square w-[8rem] items-center justify-center sm:w-[12.5rem]"
+      >
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
           <circle
             cx="50"
@@ -1233,6 +1307,7 @@ function NumeroTappa({
       </div>
       {ultimo ? null : (
         <span
+          ref={refSotto}
           className="-mb-14 hidden w-0.5 flex-1 origin-top sm:-mb-20 md:block"
           style={{ background: colore, transform: `scaleY(${sotto})` }}
           aria-hidden
@@ -1338,6 +1413,7 @@ export function BuildB() {
                   {s.body}
                 </div>
                 {s.close ? <StageClose text={s.close} dark={dark} /> : null}
+                <RelatoriTappa relatori={RELATORI_TAPPE[i] ?? []} dark={dark} />
               </div>
             </Appear>
           </div>
