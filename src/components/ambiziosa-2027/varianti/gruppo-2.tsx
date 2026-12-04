@@ -1308,3 +1308,107 @@ export const GRUPPO_2: VariantSection[] = [
     ],
   },
 ];
+
+/* ================================================================ Perché solo 100 posti */
+
+const CONFRONTO_CENTO: { grandi: string; ambiziosa: React.ReactNode }[] = [
+  {
+    grandi: "Sei una tra mille in platea e il relatore lo vedi da lontano, magari sul maxischermo.",
+    ambiziosa: (
+      <>
+        Siamo in 100: <strong>mi vedi da vicino</strong> e se alzi la mano ti rispondo io.
+      </>
+    ),
+  },
+  {
+    grandi: "Conosci le due persone sedute accanto a te e il giorno dopo non ti ricordi nemmeno come si chiamano.",
+    ambiziosa: (
+      <>
+        <strong>Conosci tutte</strong>: il sabato sera c'è lo speed date, un minuto a testa, e
+        arrivi alla domenica sapendo già chi c'è in sala.
+      </>
+    ),
+  },
+  {
+    grandi: "Il networking è scambiarsi il profilo Instagram in coda per il caffè.",
+    ambiziosa: (
+      <>
+        Il networking lo fai lavorando: la domenica sei <strong>in un gruppo piccolo</strong> e
+        con quelle persone ci resti in contatto anche dopo.
+      </>
+    ),
+  },
+  {
+    grandi: "Torni a casa con tante pagine di appunti e nessuno che ti dica da dove partire.",
+    ambiziosa: (
+      <>
+        La domenica costruite <strong>una struttura vera</strong>, che poi riporti sulla tua
+        azienda, e il mio team passa tavolo per tavolo a correggerla.
+      </>
+    ),
+  },
+];
+
+export function PercheCentoPosti() {
+  return (
+    <section className="bg-card px-5 py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Appear className="mx-auto max-w-3xl text-center">
+          <Eyebrow>Perché siamo così poche</Eyebrow>
+          <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+            Ad Ambiziosa 2027 ci sono <span className={GOLD}>solo 100 posti</span>
+          </h2>
+          <p className={`mt-6 ${P_LIGHT}`}>
+            Lo so, ci sono eventi da 500, 1.000 e anche 2.000 persone. Sono belli, ci sono stata
+            anche io, però per quello che vogliamo fare noi <strong>servono meno persone</strong>,
+            non di più.
+          </p>
+        </Appear>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Appear className="h-full">
+            <div className="h-full rounded-3xl bg-background p-7 ring-1 ring-foreground/10 sm:p-9">
+              <p className="font-condensed text-sm uppercase tracking-[0.2em] text-foreground/60">
+                Gli eventi da 1.000 persone
+              </p>
+              <ul className="mt-6 space-y-5">
+                {CONFRONTO_CENTO.map((r) => (
+                  <li key={r.grandi} className="flex gap-3">
+                    <span
+                      className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-foreground/30"
+                      aria-hidden
+                    />
+                    <p className={`${P_LIGHT} !text-foreground/70`}>{r.grandi}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Appear>
+          <Appear className="h-full">
+            <div className="h-full rounded-3xl bg-secondary p-7 sm:p-9">
+              <p className="font-condensed text-sm uppercase tracking-[0.2em] text-primary">
+                Ambiziosa 2027 · 100 persone
+              </p>
+              <ul className="mt-6 space-y-5">
+                {CONFRONTO_CENTO.map((r, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="mt-0.5 shrink-0 font-semibold text-primary" aria-hidden>
+                      ✓
+                    </span>
+                    <p className={P_DARK}>{r.ambiziosa}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Appear>
+        </div>
+        <Appear className="mx-auto mt-12 max-w-3xl text-center">
+          <p className={P_LIGHT}>
+            Potevamo prendere una sala più grande, però a quel punto il mio team la domenica non
+            riuscirebbe a passare da ogni tavolo e io non riuscirei a conoscervi una per una.{" "}
+            <strong>Per questo quando arriviamo a 100 le iscrizioni si chiudono.</strong>
+          </p>
+        </Appear>
+      </div>
+    </section>
+  );
+}

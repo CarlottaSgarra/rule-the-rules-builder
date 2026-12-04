@@ -44,9 +44,30 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Link corti di Ambiziosa 2027: /ambiziosa-2027/lista e /ambiziosa-2027/clienti portano alla pagina
+// su Systeme con il codice dei prezzi riservati del gruppo (le altre voci dell'indirizzo, come gli utm, restano).
+const PAGINA_AMBIZIOSA = "https://ambiziosa.carlottasgarra.it/iscriviti-ambiziosa-2027";
+async function linkCortoAmbiziosa(request: Request): Promise<Response | null> {
+  const url = new URL(request.url);
+  const m = url.pathname.match(/^\/ambiziosa-2027\/(lista|clienti)\/?$/);
+  if (!m) return null;
+  const { creaToken } = await import("./lib/ambiziosa-2027-prezzi.server");
+  const token = creaToken(m[1] as "lista" | "clienti");
+  const dest = new URL(PAGINA_AMBIZIOSA);
+  url.searchParams.forEach((v, k) => dest.searchParams.set(k, v));
+  if (token) dest.searchParams.set("accesso", token);
+  dest.hash = "biglietti";
+  return new Response(null, {
+    status: 302,
+    headers: { location: dest.toString(), "cache-control": "no-store" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const corto = await linkCortoAmbiziosa(request);
+      if (corto) return corto;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

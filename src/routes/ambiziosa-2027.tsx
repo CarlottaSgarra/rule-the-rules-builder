@@ -23,6 +23,7 @@ import {
   TeamCast,
   TransTimeline,
   VideoPolaroid,
+  PercheCentoPosti,
 } from "@/components/ambiziosa-2027/varianti/gruppo-2";
 import {
   ClosingB,
@@ -812,7 +813,7 @@ function Ambiziosa2027() {
         <TeamCast />
         <ForWhoChecklist />
         <VideoPolaroid />
-        <Reviews />
+        <PercheCentoPosti />
         <TransTimeline />
         <NetFullBleed />
         <SpeedDate />
