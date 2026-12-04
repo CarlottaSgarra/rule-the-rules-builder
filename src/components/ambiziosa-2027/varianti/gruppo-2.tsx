@@ -110,8 +110,8 @@ const HOST_NUMERI = [
 export function HostTimeline() {
   return (
     <section className="bg-card px-5 py-14 sm:py-20">
-      <div className="mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-[5fr_7fr] md:gap-14 lg:gap-20">
-        <Appear className="md:sticky md:top-24">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-[4fr_7fr] md:gap-14 lg:gap-20">
+        <Appear className="mx-auto w-full max-w-md md:sticky md:top-32">
           <div className="relative">
             <img
               src={carlottaPorto}
