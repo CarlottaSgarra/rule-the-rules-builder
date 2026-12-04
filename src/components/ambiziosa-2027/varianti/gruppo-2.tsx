@@ -66,7 +66,7 @@ const HOST_PARAS: React.ReactNode[] = [
 // A: copertina da rivista. Nome enorme a tutta larghezza, foto orizzontale sotto, testo su due colonne.
 function HostCover() {
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <Eyebrow>Chi ti guida</Eyebrow>
@@ -108,7 +108,7 @@ const HOST_NUMERI = [
 
 export function HostTimeline() {
   return (
-    <section className="bg-card px-5 py-20 sm:py-28">
+    <section className="bg-card px-5 py-14 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-[5fr_7fr] md:gap-14 lg:gap-20">
         <Appear className="md:sticky md:top-24">
           <div className="relative">
@@ -216,7 +216,7 @@ function TeamTitle({ dark = false }: { dark?: boolean }) {
 // A: locandina, il team come elenco del cast di uno spettacolo. Nessuna card, nessuna freccia.
 export function TeamCast() {
   return (
-    <section className="bg-secondary px-5 py-20 sm:py-28">
+    <section className="bg-secondary px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl">
         <Appear className="max-w-3xl">
           <TeamTitle dark />
@@ -295,7 +295,7 @@ export function TeamCast() {
 function TeamBento() {
   const [sharon, ...rest] = TEAM;
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear className="max-w-3xl">
           <TeamTitle />
@@ -464,7 +464,7 @@ function CheckRow({ text, delay, yes }: { text: string; delay: number; yes: bool
 // A: una checklist sola che si spunta mentre scorri, poi sotto le tre crocette.
 export function ForWhoChecklist() {
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-3xl">
         <Appear>
           <ForWhoTitle />
@@ -590,7 +590,7 @@ const VIDEO_PH = "video interviste dell'edizione 2026, con nome, mestiere e una 
 // A: un video grande in primo piano con accanto la fila dei prossimi, su chiaro.
 export function VideoFeatured() {
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <VideoTitle center={false} />
@@ -733,7 +733,7 @@ export function VideoPolaroid() {
   }, [reduced]);
 
   return (
-    <section className="overflow-hidden bg-card py-20 sm:py-28">
+    <section className="overflow-hidden bg-card py-14 sm:py-20">
       <div className="px-5">
         <Appear>
           <VideoTitle />
@@ -913,7 +913,7 @@ const TIMES = ["Ore 10", "Ore 23", "", "", "", "Domenica pomeriggio"];
 
 export function TransTimeline() {
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl">
         <Appear>
           <TransTitle className="max-w-4xl" />
@@ -983,7 +983,7 @@ export function TransTimeline() {
 export function TransSplit() {
   return (
     <section>
-      <div className="bg-background px-5 pb-12 pt-20 sm:pt-28">
+      <div className="bg-background px-5 pb-12 pt-14 sm:pt-20">
         <Appear className="mx-auto max-w-4xl text-center">
           <TransTitle />
         </Appear>
@@ -1017,7 +1017,7 @@ export function TransSplit() {
           </Appear>
         </div>
       </div>
-      <div className="bg-background px-5 py-16 sm:py-24">
+      <div className="bg-background px-5 py-12 sm:py-16">
         <Appear className="mx-auto max-w-4xl rounded-[2rem] bg-background p-6 shadow-2xl ring-1 ring-border md:-mt-36 sm:p-10">
           <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
             <div className="space-y-5">
@@ -1117,7 +1117,7 @@ export function NetFullBleed() {
           </Appear>
         </div>
       </div>
-      <div className="px-5 py-16 sm:py-24">
+      <div className="px-5 py-12 sm:py-16">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <Appear className={`space-y-5 ${P_LIGHT}`}>
             {NET_BLOCKS.slice(0, 4).map((b, i) => (
@@ -1150,7 +1150,7 @@ export function NetCircles() {
     { src: proof11, alt: "Partecipanti di Ambiziosa 2026 in sala" },
   ];
   return (
-    <section className="bg-card px-5 py-20 sm:py-28">
+    <section className="bg-card px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-3xl text-center">
         <Appear className="flex justify-center">
           {photos.map((p, i) => (

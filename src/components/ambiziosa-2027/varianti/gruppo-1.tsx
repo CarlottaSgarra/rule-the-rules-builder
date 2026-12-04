@@ -153,8 +153,8 @@ const AFTER_TITLE_0 = "Tutti ti insegnano a fare contenuti.";
 const AFTER_TITLE_A = "Qualcuno ti insegna a trovare clienti.";
 const AFTER_TITLE_B = (
   <>
-    Nessuno ti insegna a farli arrivare <span className={`${GOLD} whitespace-nowrap`}>ogni mese</span>, senza doverci
-    sperare.
+    Nessuno ti mostra le <span className={GOLD}>strategie reali</span> per strutturarti come
+    azienda.
   </>
 );
 
@@ -785,7 +785,7 @@ function HeaderB() {
 
 function HeroA() {
   return (
-    <section className="bg-background px-5 pb-16 pt-16 sm:pt-24">
+    <section className="bg-background px-5 pb-16 pt-12 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <Eyebrow>Da freelance ad azienda</Eyebrow>
@@ -931,7 +931,7 @@ function VideoA() {
       <HeroTail />
       <section className="relative bg-background">
         <div className="absolute inset-x-0 top-0 h-40 bg-secondary sm:h-56" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 pb-16 sm:pb-24">
+        <div className="relative mx-auto max-w-6xl px-5 pb-12 sm:pb-16">
           <div className="grid gap-6 md:grid-cols-[0.75fr_1.25fr] md:items-end md:gap-12">
             <Appear className="pt-6 md:order-2 md:pt-12">
               <VideoBox className="rounded-3xl shadow-2xl ring-4 ring-primary/60" />
@@ -955,7 +955,7 @@ function VideoB() {
   return (
     <>
       <HeroTail dark={false} />
-      <section className="bg-secondary py-16 sm:py-24">
+      <section className="bg-secondary py-12 sm:py-16">
         <Appear className="px-5">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <h2 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
@@ -988,7 +988,7 @@ export function FilterA() {
     { src: proof13, alt: "Partecipanti in ascolto ad Ambiziosa 2026" },
   ];
   return (
-    <section className="bg-background py-20 sm:py-28">
+    <section className="bg-background pb-14 pt-8 sm:pb-20 sm:pt-12">
       <div className="mx-auto max-w-6xl px-5">
         <Appear>
           <FilterTitle className="text-3xl sm:text-5xl" />
@@ -1019,7 +1019,7 @@ export function FilterA() {
 
 function FilterB() {
   return (
-    <section className="bg-background py-20 sm:py-28">
+    <section className="bg-background py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <div className="relative md:min-h-[40rem]">
           <Appear className="md:absolute md:left-0 md:top-0 md:w-[58%]">
@@ -1125,7 +1125,7 @@ function StepsRising() {
 
 export function AfterA() {
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-5xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
@@ -1155,7 +1155,7 @@ export function AfterA() {
 
 function AfterB() {
   return (
-    <section className="bg-secondary px-5 py-20 sm:py-28">
+    <section className="bg-secondary px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="max-w-4xl font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
@@ -1333,7 +1333,7 @@ function StageClose({ text, dark = false }: { text: string; dark?: boolean }) {
 
 function BuildA() {
   return (
-    <section className="bg-background px-5 py-20 sm:py-28">
+    <section className="bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <BuildTitle className="mx-auto max-w-4xl text-center text-3xl sm:text-5xl" />
@@ -1390,7 +1390,7 @@ export function BuildB() {
   const tones = ["bg-background", "bg-card", "bg-secondary", "bg-card"];
   return (
     <section>
-      <div className="bg-background px-5 pb-6 pt-20 sm:pt-28">
+      <div className="bg-background px-5 pb-6 pt-14 sm:pt-20">
         <Appear>
           <BuildTitle className="mx-auto max-w-6xl text-3xl sm:text-6xl" />
         </Appear>

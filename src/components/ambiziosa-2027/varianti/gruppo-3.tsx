@@ -445,7 +445,7 @@ function Signature({ dark = true, className = "" }: { dark?: boolean; className?
 export function VipA() {
   // I due biglietti fianco a fianco e la call come percorso orizzontale (striscia di foto tolta il 03/12: le foto stanno già nello speed date).
   return (
-    <section className="bg-secondary py-24 sm:py-32">
+    <section className="bg-secondary py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <Appear className="max-w-3xl">
           <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary sm:text-sm">
@@ -524,7 +524,7 @@ function VipB() {
   // Interruttore VIP / Premium: si legge un biglietto alla volta, con una sola foto tonda accanto al titolo.
   const [tab, setTab] = useState<"vip" | "premium">("vip");
   return (
-    <section className="bg-background px-5 py-24 sm:py-32">
+    <section className="bg-background px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-4xl">
         <Appear>
           <div className="flex items-center gap-4">
@@ -674,7 +674,7 @@ function WorkbookDoc({ dark = false }: { dark?: boolean }) {
 
 export function WorkbookA() {
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
+    <section className="bg-card px-5 py-16 sm:py-20">
       <Appear className="mx-auto max-w-3xl">
         <WorkbookDoc />
         <div className="mt-12">
@@ -705,7 +705,7 @@ function WorkbookB() {
     },
   ];
   return (
-    <section className="bg-background px-5 py-24 sm:py-32">
+    <section className="bg-background px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-16">
           <div>
@@ -789,7 +789,7 @@ function Check({ on, dark = false }: { on: boolean; dark?: boolean }) {
 export function TicketsA() {
   // Tabella di confronto: righe di voci, tre colonne di spunte, prezzi e bottoni in testa.
   return (
-    <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
+    <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         <Appear className="mt-14">
@@ -900,7 +900,7 @@ function TicketsB() {
   // Tre livelli impilati come gradini: ogni biglietto è una fascia larga, più scura man mano che sale.
   const tones = ["bg-background text-foreground", "text-[#282828]", "bg-secondary text-ink"];
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
+    <section className="bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro align="left" />
         <div className="mt-14 space-y-4">
@@ -1078,7 +1078,7 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
   const heads = ["bg-[#e9e1d3] text-[#282828]", "text-[#282828]", "bg-secondary text-ink"];
   const tilt = ["md:-rotate-2", "md:-translate-y-4", "md:rotate-2"];
   return (
-    <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
+    <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         {riservati ? <BannerPrezziRiservati gruppo={riservati.gruppo} /> : null}
@@ -1158,7 +1158,7 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
 function TicketsE() {
   // Ogni biglietto con la lista completa: le voci che non include restano barrate (come Instabrunch), così vedi cosa ti perdi.
   return (
-    <section className="bg-background px-5 py-24 sm:py-32">
+    <section className="bg-background px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         <div className="mt-14 grid gap-6 md:grid-cols-3 md:items-start lg:gap-8">
@@ -1229,7 +1229,7 @@ function TicketsF() {
     { when: "Verso febbraio", what: "Più ci avviciniamo, più il prezzo sale", on: false },
   ];
   return (
-    <section className="bg-card px-5 py-24 sm:py-32">
+    <section className="bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         <Appear className="mt-14">
@@ -1525,7 +1525,7 @@ function LocationB() {
 export function FaqA() {
   // Tre colonne per argomento, con domande e risposte tutte aperte: si scorre con gli occhi.
   return (
-    <section id="domande" className="scroll-mt-28 bg-background px-5 py-20 sm:py-28">
+    <section id="domande" className="scroll-mt-28 bg-background px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-6xl">
@@ -1640,7 +1640,7 @@ function ClosingA() {
 export function ClosingB() {
   // Titolo enorme a tutta larghezza su chiaro, poi il testo in due colonne con una polaroid di Carlotta appuntata.
   return (
-    <section className="overflow-hidden bg-card px-5 py-24 sm:py-32">
+    <section className="overflow-hidden bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="font-display text-[2.6rem] leading-[1.02] tracking-tight text-foreground sm:text-7xl lg:text-8xl">

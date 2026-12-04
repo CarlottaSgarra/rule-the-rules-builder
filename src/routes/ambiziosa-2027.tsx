@@ -183,7 +183,7 @@ function Header() {
         </div>
         <div className="overflow-hidden bg-secondary py-1.5">
           <p className="whitespace-nowrap text-center font-condensed text-[10px] uppercase tracking-[0.2em] text-primary sm:text-xs">
-            Early ticket fino al 31 dicembre
+            100 posti disponibili · Early ticket fino al 31 dicembre
           </p>
         </div>
       </header>
@@ -212,7 +212,7 @@ function VideoIntro() {
     <section className="relative bg-background">
       {/* La fascia scura copre solo la parte alta del video: il testo sta sempre tutto sul chiaro. */}
       <div className="absolute inset-x-0 top-0 h-32 bg-secondary sm:h-40" aria-hidden />
-      <div className="relative mx-auto max-w-6xl px-5 pb-16 sm:pb-24">
+      <div className="relative mx-auto max-w-6xl px-5 pb-4 sm:pb-6">
         <div className="grid gap-8 md:grid-cols-[0.75fr_1.25fr] md:items-start md:gap-12">
           <Appear className="pt-6 md:order-2">
             <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-secondary shadow-2xl ring-4 ring-primary/60">
@@ -421,7 +421,7 @@ function RiquadroFoto({
 
 function TwoDays() {
   return (
-    <section id="programma" className="scroll-mt-28 bg-card px-5 py-24 sm:py-32">
+    <section id="programma" className="scroll-mt-28 bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
@@ -530,7 +530,7 @@ function TwoDays() {
 
 function Reviews() {
   return (
-    <section className="bg-background px-5 py-24 sm:py-32">
+    <section className="bg-background px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
@@ -611,7 +611,7 @@ function SpeedDate() {
     "Finito il tempo si cambia e via con la prossima.",
   ];
   return (
-    <section className="overflow-hidden bg-card py-24 sm:py-32">
+    <section className="overflow-hidden bg-card py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <Appear className="max-w-2xl">
           <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
@@ -717,7 +717,7 @@ function SpeedDate() {
 
 function Meals() {
   return (
-    <section className="bg-card px-5 py-24 sm:py-28">
+    <section className="bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-3xl">
         <Appear>
           <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
