@@ -469,53 +469,73 @@ function MappaAzienda({ voci }: { voci: string[] }) {
   );
 }
 
-// Il passaggio dal forfettario all'azienda: la struttura va pronta prima del tetto.
+// Il passaggio dal forfettario all'azienda, su una cartolina come quella dello speed date:
+// a sinistra il messaggio, a destra le righe "dell'indirizzo" e il francobollo con il tetto.
 function Forfettario() {
+  const testo = "text-[15px] leading-relaxed text-[#282828]/85 sm:text-base";
   return (
-    <div className="mx-auto mt-16 max-w-4xl rounded-[2rem] bg-card p-6 ring-1 ring-foreground/10 sm:p-10">
-      <p className={`font-condensed text-xs uppercase tracking-[0.2em] sm:text-sm ${GOLD}`}>
-        Se sei in regime forfettario
-      </p>
-      <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight text-foreground sm:text-4xl">
-        C'è una cosa che devi sapere prima di diventare un'azienda.
-      </h3>
-      <div className={`mt-6 space-y-4 ${P_LIGHT}`}>
-        <p>
-          Il forfettario ha un tetto: oggi puoi incassare <strong>fino a 85.000 euro l'anno</strong>,
-          poi ne esci e cambia tutto, dalle tasse a come ti devi organizzare.
-        </p>
-        <p>
-          Tantissime ci pensano solo quando quel tetto l'hanno già superato e a quel punto si
-          ritrovano a fare l'azienda di corsa, senza averla mai preparata.
-        </p>
-        <p>
-          La struttura invece va costruita <strong>molto prima</strong>: devi sapere già quali
-          offerte lanci, come le hai pianificate durante l'anno, che team ti serve e cosa deleghi,
-          quali funnel metti in piedi, quando fai i lanci e quanto investi in sponsorizzate.
-        </p>
-        <p>
-          Così quando arrivi al tetto l'azienda ce l'hai già pronta e non devi inventarti niente
-          all'ultimo momento.
-        </p>
-        <p>
-          <strong>Ad Ambiziosa lavoriamo proprio su questo</strong> (e il sabato Matteo ti spiega
-          nel dettaglio cosa succede con le tasse quando esci dal forfettario).
-        </p>
+    <div className="relative mx-auto mt-16 max-w-5xl rounded-md bg-[#fbfaf6] p-6 shadow-2xl sm:p-10 md:-rotate-1">
+      {/* Francobollo */}
+      <div className="absolute right-5 top-5 flex h-20 w-16 flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#9a7634] bg-[#c9a45c]/15 text-center sm:right-8 sm:top-8 sm:h-24 sm:w-20">
+        <span className="font-display text-sm leading-tight text-[#282828]">85.000 €</span>
+        <span className="mt-1 font-condensed text-[10px] uppercase tracking-[0.12em] text-[#9a7634]">
+          il tetto
+        </span>
       </div>
-      <div className="mt-10" aria-hidden>
-        <div className="relative h-3 rounded-full bg-foreground/10">
-          <div
-            className="absolute inset-y-0 left-[35%] right-[12%] rounded-full"
-            style={{ backgroundImage: "var(--gradient-gold)" }}
-          />
-          <span className="absolute -top-1.5 right-0 h-6 w-1 rounded-full bg-foreground" />
+      <div className="grid gap-8 md:grid-cols-[1.35fr_1fr] md:gap-0">
+        <div className="md:border-r md:border-[#282828]/15 md:pr-10">
+          <div className="pr-20 md:pr-0">
+            <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[#9a7634]">
+              Se sei in regime forfettario
+            </p>
+            <p className="mt-3 font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
+              C'è una cosa che devi sapere prima di diventare un'azienda.
+            </p>
+          </div>
+          <div className="mt-5 space-y-4">
+            <p className={testo}>
+              Il forfettario è molto comodo, vero, però ha un limite: ha un{" "}
+              <strong>tetto da 85.000 €</strong> che, se hai l'ambizione di creare la tua azienda e
+              aumentare i tuoi guadagni, è un bel limite.
+            </p>
+            <p className={testo}>
+              Il punto è che quando superi quel limite lì, devi avere già{" "}
+              <strong>una struttura rodata e dei sistemi di acquisizione clienti</strong> dietro,
+              sennò è un bel casino.
+            </p>
+            <p className={testo}>
+              E quella struttura non te la inventi il mese dopo aver superato il tetto. Devi sapere
+              già quali offerte lanci e come le hai pianificate durante l'anno, che team ti serve e
+              cosa gli deleghi, quali funnel metti in piedi, quando fai i lanci e quanto spendi in
+              sponsorizzate.
+            </p>
+          </div>
         </div>
-        <div className="mt-3 grid grid-cols-[35%_53%_12%] text-[11px] leading-tight sm:text-sm">
-          <span className="text-foreground/60">Oggi, da forfettaria</span>
-          <span className="text-center font-semibold text-[var(--gold-text)]">
-            Qui costruisci la struttura
-          </span>
-          <span className="text-right font-semibold text-foreground">85.000 €</span>
+        <div className="md:pl-10 md:pt-28">
+          {[
+            <>
+              <span className="font-semibold">Fino a 85.000 €</span> · il forfettario va benissimo
+            </>,
+            <>
+              <span className="font-semibold">Oltre il tetto</span> · ti serve una struttura che
+              funziona già
+            </>,
+            <>
+              <span className="font-semibold">Quando costruirla</span> · <strong>molto prima</strong>
+              , non dopo
+            </>,
+          ].map((riga, i) => (
+            <p
+              key={i}
+              className="border-b border-[#282828]/25 py-3 text-[15px] leading-relaxed text-[#282828] sm:text-base"
+            >
+              {riga}
+            </p>
+          ))}
+          <p className={`mt-6 ${testo}`}>
+            <strong>Ad Ambiziosa lavoriamo proprio su questo</strong> e il sabato Matteo, il
+            commercialista, ti spiega bene cosa succede con le tasse quando esci dal forfettario.
+          </p>
         </div>
       </div>
     </div>
@@ -579,30 +599,44 @@ const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA],
 ];
 
-// Le domande vere (dal questionario di chi si è iscritta) a cui risponde ogni tappa.
-function DomandeTappa({ domande, dark }: { domande: string[]; dark: boolean }) {
+// Le domande vere (dal questionario di chi si è iscritta) scritte a mano su una pagina di quaderno,
+// come gli appunti che prenderà sul workbook.
+function DomandeTappa({ domande }: { domande: string[] }) {
+  const riga = 2.25; // rem, altezza di una riga del quaderno
   return (
-    <div
-      className={`mt-8 max-w-3xl rounded-2xl border-l-4 border-primary p-5 sm:p-6 ${dark ? "bg-ink/10" : "bg-background ring-1 ring-foreground/10"}`}
-    >
-      <p
-        className={`font-condensed text-xs uppercase tracking-[0.2em] ${dark ? "text-primary" : GOLD}`}
+    <div className="mt-8 max-w-3xl -rotate-[0.6deg]">
+      <div
+        className="relative overflow-hidden rounded-sm bg-[#fbfaf6] py-5 pl-14 pr-5 shadow-xl sm:pl-20 sm:pr-8"
+        style={{
+          backgroundImage: `linear-gradient(to right, transparent 2.6rem, #e8a0a0 2.6rem, #e8a0a0 calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px)), repeating-linear-gradient(to bottom, transparent 0, transparent calc(${riga}rem - 1px), #c9d6e6 calc(${riga}rem - 1px), #c9d6e6 ${riga}rem)`,
+          backgroundPosition: "0 0, 0 0.95rem",
+        }}
       >
-        Le domande a cui rispondiamo
-      </p>
-      <ul className="mt-4 space-y-2.5">
-        {domande.map((d) => (
-          <li
-            key={d}
-            className={`flex gap-3 text-[15px] italic leading-snug sm:text-base ${dark ? "text-ink/90" : "text-foreground/85"}`}
-          >
-            <span className={`not-italic ${dark ? "text-primary" : GOLD}`} aria-hidden>
-              “
-            </span>
-            {d}
-          </li>
-        ))}
-      </ul>
+        {/* Buchi del quaderno ad anelli */}
+        <div className="absolute inset-y-0 left-3 flex flex-col justify-around py-3" aria-hidden>
+          {[0, 1, 2].map((k) => (
+            <span key={k} className="h-3.5 w-3.5 rounded-full bg-[#d9d4ca] shadow-inner" />
+          ))}
+        </div>
+        <p
+          className="text-[1.65rem] leading-none text-[#9a7634]"
+          style={{ fontFamily: "'Caveat', cursive", lineHeight: `${riga}rem` }}
+        >
+          Le domande a cui rispondiamo:
+        </p>
+        <ul>
+          {domande.map((d) => (
+            <li
+              key={d}
+              className="flex gap-2 text-[1.45rem] text-[#2b3a55] sm:text-[1.6rem]"
+              style={{ fontFamily: "'Caveat', cursive", lineHeight: `${riga}rem` }}
+            >
+              <span className="shrink-0 text-[#9a7634]">→</span>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -698,14 +732,13 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
           di tasse (so che è un argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
         </p>
         <p>
-          <strong>Saprai cosa cambia con le tasse se passi a società</strong>, prima che te lo dica
-          un F24.
+          Ti dirà anche <strong>quanto ti resta davvero in tasca</strong> se passi a società, così
+          fai due conti con calma e capisci se per te è il momento giusto.
         </p>
       </>
     ),
-    close: "Così i conti li fai prima di vendere e non quando ti arriva la mail del commercialista.",
+    close: "Fidati, è l'intervento che ti farà tirare un bel sospiro di sollievo.",
     domande: [
-      "La mantengo in vita o torno dipendente dopo sei anni di partita IVA?",
       "Sono forfettaria: cosa succede quando supero il tetto?",
       "Quando mi conviene aprire una società?",
       "Su 100 euro che incasso, quanti me ne restano davvero?",
@@ -739,7 +772,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
         </p>
       </>
     ),
-    close: "Insomma, basta andare a fortuna.",
+    close: "Qua creiamo il sistema, non puoi mettere in piedi un'azienda con la fortuna.",
     domande: [
       "Come trovo clienti costanti, invece di essere sempre in cerca?",
       "Come trasmetto fiducia in un settore che pensa di sapere già tutto?",
@@ -1533,7 +1566,7 @@ export function BuildB() {
                   {s.body}
                 </div>
                 {s.close ? <StageClose text={s.close} dark={dark} /> : null}
-                <DomandeTappa domande={s.domande} dark={dark} />
+                <DomandeTappa domande={s.domande} />
                 <RelatoriTappa relatori={RELATORI_TAPPE[i] ?? []} dark={dark} />
               </div>
             </Appear>

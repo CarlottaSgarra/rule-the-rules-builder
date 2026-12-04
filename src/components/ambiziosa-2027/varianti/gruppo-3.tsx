@@ -314,7 +314,7 @@ const FAQS: Faq[] = [
           <strong>lo scopri con i numeri</strong>: quanto incassi, quanto ti resta e cosa ti serve
           per farla reggere.
         </p>
-        <p>Così decidi guardando i conti e non andando a sensazione.</p>
+        <p>Almeno la decisione la prendi con i conti davanti.</p>
       </>
     ),
   },
@@ -335,12 +335,13 @@ const FAQS: Faq[] = [
     q: "Sono in regime forfettario: è presto per pensare all'azienda?",
     a: (
       <>
-        <p>No, è proprio adesso che ci devi pensare.</p>
+        <p>No, anzi, è proprio adesso che ci devi pensare.</p>
         <p>
-          Se la struttura la costruisci quando hai già superato il tetto, la fai di corsa e senza
-          averla preparata. <strong>Se la costruisci prima, quando arrivi al tetto sei pronta</strong>
-          {" "}e Matteo il sabato ti spiega cosa cambia con le tasse.
+          Quando superi il tetto devi avere già{" "}
+          <strong>una struttura rodata e dei sistemi che ti portano clienti</strong>, sennò è un
+          bel casino.
         </p>
+        <p>E il sabato Matteo ti spiega bene cosa succede con le tasse quando esci dal forfettario.</p>
       </>
     ),
   },
