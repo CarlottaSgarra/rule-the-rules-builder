@@ -100,7 +100,7 @@ const TICKETS: Ticket[] = [
     features: [
       "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica con la correzione del team",
       "Il workbook per gli appunti del sabato e il lavoro della domenica",
-      "Il pranzo del sabato e l'aperitivo della domenica",
+      "L'aperitivo della domenica",
       "Lo speed date del sabato sera",
       "Il gruppo WhatsApp riservato a chi ha il biglietto",
     ],
@@ -256,7 +256,7 @@ const FAQS: Faq[] = [
         </p>
         <p>
           Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
-          del tuo gruppo, più il workbook, il pranzo del sabato, l'aperitivo della domenica, lo
+          del tuo gruppo, più il workbook, l'aperitivo della domenica, lo
           speed date e il gruppo WhatsApp con le altre partecipanti.
         </p>
         <p>
@@ -389,14 +389,6 @@ const FAQS: Faq[] = [
         </p>
         <p>Il resto te lo diamo noi.</p>
       </>
-    ),
-  },
-  {
-    q: "Il pranzo è incluso?",
-    a: (
-      <p>
-        Sì, il pranzo del sabato e l'aperitivo della domenica sono inclusi in tutti i biglietti.
-      </p>
     ),
   },
   {

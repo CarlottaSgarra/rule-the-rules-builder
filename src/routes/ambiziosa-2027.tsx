@@ -451,8 +451,8 @@ function TwoDays() {
                   Il sabato ti facciamo vedere come si costruisce un'azienda, un pezzo alla volta.
                 </p>
                 <p>
-                  La mattina si parte da te, con identità, contenuti, organico, ads e fisco. Dopo
-                  pranzo (che è incluso) passiamo alle offerte, ai funnel e alle ads collegate al
+                  La mattina si parte da te, con identità, contenuti, organico, ads e fisco. Il
+                  pomeriggio passiamo alle offerte, ai funnel e alle ads collegate al
                   funnel e alla fine chiudo io con il team e il previsionale.
                 </p>
                 <p>
@@ -715,35 +715,6 @@ function SpeedDate() {
   );
 }
 
-/* ---------------------------------------------------------------- 20. Pranzo e aperitivo */
-
-function Meals() {
-  return (
-    <section className="bg-card px-5 py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl">
-        <Appear>
-          <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Come funzionano <span className={GOLD}>i pasti</span> ad Ambiziosa 2027?
-          </h2>
-          <div className={`mt-8 space-y-5 ${P_LIGHT}`}>
-            <p>
-              <strong>Il pranzo del sabato è incluso nel biglietto</strong>, quindi all'ora di
-              pranzo non dovrai metterti a cercare un posto in giro per Genova con il telefono in
-              mano.
-            </p>
-            <Ph>dove si pranza e come segnalare allergie o intolleranze</Ph>
-            <p>
-              <strong>Anche l'aperitivo della domenica è incluso</strong>: finito il laboratorio,
-              alle 16, brinderemo insieme a me e al team.
-            </p>
-            <Ph>cosa non è incluso, per esempio la cena del sabato prima dello speed date</Ph>
-          </div>
-        </Appear>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------------------------------------------------------- 23. Footer */
 
 function Footer() {
@@ -821,7 +792,6 @@ function Ambiziosa2027() {
         <WorkbookA />
         <LocationA />
         <TicketsD riservati={riservati} />
-        <Meals />
         <FaqA />
         <ClosingB />
       </main>
