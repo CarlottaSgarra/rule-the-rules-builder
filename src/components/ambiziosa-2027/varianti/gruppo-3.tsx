@@ -261,11 +261,6 @@ const FAQS: Faq[] = [
         <p>
           Se ti è più comodo, <strong>puoi anche pagarlo a rate</strong>.
         </p>
-        <p>
-          Io, per non aver fatto i conti prima,{" "}
-          <strong>mi sono ritrovata con un F24 da 51 mila euro</strong> (diciamo che due giorni a
-          Genova costano un po' meno).
-        </p>
       </>
     ),
   },
@@ -302,8 +297,8 @@ const FAQS: Faq[] = [
       <>
         <p>È proprio quando i numeri sono piccoli che conviene sapere dove stai andando.</p>
         <p>
-          Io la struttura l'ho capita dopo un F24 da 51 mila euro:{" "}
-          <strong>se le scelte le fai prima, le decidi tu</strong>.
+          <strong>Se le scelte le fai prima, le decidi tu</strong>. Se le rimandi, prima o poi
+          qualcun altro le decide al posto tuo.
         </p>
       </>
     ),
