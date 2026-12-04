@@ -290,29 +290,10 @@ function Hero() {
               <strong>Accedi alle strategie che ho usato</strong> per trasformare la mia attività
               da freelance in un'azienda con un team alle spalle.
             </p>
-            <dl className="mt-6 grid gap-3 text-[15px] leading-relaxed text-ink/80 sm:grid-cols-2 sm:text-base">
-              <div className="rounded-2xl border border-primary/40 px-4 py-3">
-                <dt className="font-condensed text-xs uppercase tracking-[0.2em] text-primary">
-                  Sabato 6 febbraio
-                </dt>
-                <dd className="mt-1">
-                  Formazione con me e il mio team su offerte, funnel, ads, fisco e team.
-                </dd>
-              </div>
-              <div className="rounded-2xl border border-primary/40 px-4 py-3">
-                <dt className="font-condensed text-xs uppercase tracking-[0.2em] text-primary">
-                  Domenica 7 febbraio
-                </dt>
-                <dd className="mt-1">
-                  Laboratorio in gruppo: costruisci la struttura aziendale da riportare nella tua
-                  futura azienda e il team la corregge.
-                </dd>
-              </div>
-            </dl>
           </Appear>
           <Appear className="mt-8">
-            <div className="flex flex-col items-start gap-3">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex flex-col items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <GoldButton>Prenota il tuo biglietto</GoldButton>
                 <a
                   href="#programma"
@@ -321,7 +302,7 @@ function Hero() {
                   Scopri il programma
                 </a>
               </div>
-              <p className="text-xs italic leading-relaxed text-ink/70 sm:text-sm">{MICROCOPY}</p>
+              <p className="text-center text-xs italic leading-relaxed text-ink/70 sm:text-sm">{MICROCOPY}</p>
             </div>
           </Appear>
         </div>

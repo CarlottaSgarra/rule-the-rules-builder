@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { VariantSection } from "@/components/ambiziosa-2027/kit";
 import {
   Appear,
@@ -11,8 +11,10 @@ import {
   PhotoPh,
   PlayCircle,
   useInView,
+  useReducedMotion,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
+import carlottaPorto from "@/assets/carlotta-porto.webp";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
 import proof1 from "@/assets/social-proof-1.jpg";
 import proof5 from "@/assets/social-proof-5.jpg";
@@ -24,36 +26,40 @@ import proof11 from "@/assets/social-proof-11.jpg";
 
 /* ================================================================ 8. Host */
 
-// I paragrafi della bio, alla lettera.
+// La bio, scritta come la racconterebbe Carlotta a voce.
 const HOST_PARAS: React.ReactNode[] = [
   <>
-    Lavoro con professioniste e imprenditrici che vogliono trasformare la loro attività in
-    un'azienda strutturata, senza perdere se stesse per strada.
+    Lavoro con professioniste e imprenditrici che hanno voglia di far crescere la loro attività
+    fino a farla diventare <strong>un'azienda vera</strong>, però senza snaturarsi per strada.
   </>,
   <>
-    Ho iniziato con un telefono in mano, due fratelli nella stessa stanza, un gatto che mi teneva
-    compagnia come fosse il mio primo fan e tantissima paura di fallire agli occhi dei miei
-    genitori.
+    Ti racconto un attimo da dove arrivo. Ho iniziato con un telefono in mano, in una stanza che
+    dividevo con i miei due fratelli, con il gatto che mi faceva compagnia come se fosse il mio
+    primo fan e <strong>una paura matta di deludere i miei genitori</strong>.
   </>,
-  <>Lavoravo dieci ore al giorno e il mio conto restava fisso sugli 800 euro al mese.</>,
   <>
-    Poi ho studiato tantissimo, ho speso oltre 70.000 euro in formazione e sono arrivate le clienti.
+    Lavoravo dieci ore al giorno e a fine mese sul conto c'erano sempre gli stessi{" "}
+    <strong>800 euro</strong>.
+  </>,
+  <>
+    Allora mi sono messa a studiare tantissimo: in formazione ho speso{" "}
+    <strong>più di 70.000 euro</strong> e piano piano le clienti sono arrivate.
     <ParaGap />
-    Solo che c'erano mesi da 5.000 euro seguiti da mesi da 800 e io mi sentivo sempre indietro,
-    anche facendo tutto GIUSTO.
+    Il problema è che avevo mesi da 5.000 euro e poi mesi da 800 e io mi sentivo sempre indietro,
+    anche quando facevo tutto giusto.
   </>,
   <>
-    Quando ho rimesso al centro la persona che sono, sono cambiati i contenuti, i clienti e i soldi.
-    <ParaGap />
-    Poi sono arrivati la struttura e il team.
+    Le cose sono cambiate quando ho smesso di guardare cosa facevano le altre e{" "}
+    <strong>ho rimesso al centro me stessa</strong>. Da lì sono cambiati i contenuti, le clienti e
+    anche i soldi. Poi, un pezzo alla volta, sono arrivati la struttura e il team.
   </>,
   <>
-    Oggi ho un'azienda, un team che è diventato famiglia e{" "}
+    Oggi ho un'azienda, un team che per me è una famiglia e{" "}
     <strong>ho accompagnato più di 1.500 professioniste</strong>.
   </>,
   <>
-    Ad Ambiziosa ti porto tutto quello che ho imparato per strada, così tu ci arrivi un po' prima
-    di me (e magari con qualche errore in meno).
+    Ad Ambiziosa ti porto tutto quello che ho imparato strada facendo, così magari tu ci arrivi un
+    po' prima di me (e con qualche errore in meno).
   </>,
 ];
 
@@ -93,50 +99,57 @@ function HostCover() {
   );
 }
 
-// B: il percorso come linea del tempo, con i numeri della sua storia in grande a sinistra.
-const HOST_MARKS = ["", "", "800 €", "70.000 €", "", "1.500", ""];
+// B: foto di Carlotta da uno shooting a sinistra, la sua storia raccontata a destra.
+const HOST_NUMERI = [
+  { n: "800 €", t: "al mese, i primi anni" },
+  { n: "70.000 €", t: "spesi in formazione" },
+  { n: "1.500", t: "professioniste accompagnate" },
+];
 
 export function HostTimeline() {
   return (
     <section className="bg-card px-5 py-20 sm:py-28">
-      <div className="mx-auto max-w-4xl">
-        <Appear className="flex flex-col items-center text-center">
-          <img
-            src={carlottaPointing}
-            alt="Carlotta Sgarra sul palco"
-            className="h-36 w-36 rounded-full object-cover object-[50%_15%] ring-4 ring-primary ring-offset-4 ring-offset-card sm:h-44 sm:w-44"
-            loading="lazy"
-          />
-          <Eyebrow className="mt-8">Chi ti guida</Eyebrow>
-          <h2 className="mt-3 font-display text-4xl leading-tight tracking-tight text-foreground sm:text-6xl">
-            Carlotta <span className={GOLD}>Sgarra</span>
-          </h2>
+      <div className="mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-[5fr_7fr] md:gap-14 lg:gap-20">
+        <Appear className="md:sticky md:top-24">
+          <div className="relative">
+            <img
+              src={carlottaPorto}
+              alt="Carlotta Sgarra al porto di Genova"
+              className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[50%_25%] md:aspect-[3/4]"
+              loading="lazy"
+            />
+            <p className="absolute bottom-4 left-4 rounded-full bg-[#282828]/80 px-4 py-2 text-sm text-ink backdrop-blur">
+              Genova, al porto
+            </p>
+          </div>
         </Appear>
-        <ol className="relative mt-14 space-y-8 before:absolute before:bottom-2 before:left-[0.6rem] before:top-2 before:w-px before:bg-[#b8914a]/50 sm:space-y-10 sm:before:left-[9.6rem]">
-          {HOST_PARAS.map((p, i) => (
-            <Appear key={i}>
-              <li className="relative grid grid-cols-[1.25rem_1fr] gap-5 sm:grid-cols-[8.5rem_2.25rem_1fr] sm:gap-0">
-                <span className="hidden pt-0.5 text-right font-condensed text-3xl font-semibold leading-none text-[var(--gold-text)] sm:block sm:pr-6">
-                  {HOST_MARKS[i]}
-                </span>
-                <span className="relative z-10 mt-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-card sm:mx-auto">
-                  <span
-                    className={`rounded-full ${HOST_MARKS[i] ? "h-4 w-4" : "h-2.5 w-2.5"}`}
-                    style={{ backgroundImage: "var(--gradient-gold)" }}
-                  />
-                </span>
-                <div>
-                  {HOST_MARKS[i] ? (
-                    <p className="mb-1 font-condensed text-2xl font-semibold leading-none text-[var(--gold-text)] sm:hidden">
-                      {HOST_MARKS[i]}
-                    </p>
-                  ) : null}
-                  <p className={P_LIGHT}>{p}</p>
+        <div>
+          <Appear>
+            <Eyebrow>Chi ti guida</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl leading-tight tracking-tight text-foreground sm:text-6xl">
+              Ciao, sono <span className={GOLD}>Carlotta</span>
+            </h2>
+          </Appear>
+          <div className="mt-8 space-y-5">
+            {HOST_PARAS.map((p, i) => (
+              <Appear key={i}>
+                <p className={P_LIGHT}>{p}</p>
+              </Appear>
+            ))}
+          </div>
+          <Appear>
+            <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-[#b8914a]/40 pt-8 sm:gap-6">
+              {HOST_NUMERI.map((x) => (
+                <div key={x.n}>
+                  <dt className="font-condensed text-2xl font-semibold leading-none text-[var(--gold-text)] sm:text-4xl">
+                    {x.n}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-snug text-muted-foreground">{x.t}</dd>
                 </div>
-              </li>
-            </Appear>
-          ))}
-        </ol>
+              ))}
+            </dl>
+          </Appear>
+        </div>
       </div>
     </section>
   );
@@ -623,28 +636,102 @@ export function VideoFeatured() {
   );
 }
 
-// B: filo continuo di fotografie istantanee appese, ognuna un po' storta, che escono dallo schermo
-// da entrambi i lati e scorrono piano (si fermano passandoci sopra).
-export function VideoPolaroid() {
-  const tilts = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2", "rotate-1", "-rotate-3", "rotate-2"];
-  const strip = (copy: number) =>
-    tilts.map((t, i) => (
-      <div key={`${copy}-${i}`} className={`relative w-44 shrink-0 pr-6 pt-4 sm:w-56 ${t}`}>
-        <span
-          className="absolute left-[calc(50%-0.75rem)] top-0 z-10 h-6 w-14 -translate-x-1/2 rounded-sm opacity-80"
-          style={{ backgroundImage: "var(--gradient-gold)" }}
+// B: filo di polaroid appese con le interviste di Ambiziosa 2026. Le anteprime partono da sole
+// (mute, in loop) e scorrono piano; cliccando su una si apre il video intero al centro dello schermo.
+// Ogni card si sposta da sola (niente copie duplicate), così gli iframe non si ricaricano mai.
+// Nota: su Vimeo gli embed sono permessi solo su carlottasgarra.it (e sottodomini).
+const VIDEO_TESTIMONIANZE = [
+  { id: "1252675041", nome: "Ambiziosa 2026" },
+  { id: "1252675017", nome: "La storia di Alessia" },
+  { id: "1252675042", nome: "Ambiziosa 2026" },
+  { id: "1252672142", nome: "La storia di Mariangela" },
+  { id: "1252674874", nome: "Ambiziosa 2026" },
+  { id: "1252672140", nome: "Due amiche ad Ambiziosa" },
+  { id: "1252676215", nome: "Ambiziosa 2026" },
+  { id: "1252676201", nome: "Ambiziosa 2026" },
+];
+const TILTS = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-3", "-rotate-3", "rotate-1", "-rotate-2", "rotate-2"];
+
+function VideoModal({ id, onClose }: { id: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-10"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video testimonianza"
+      onClick={onClose}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20 sm:right-8 sm:top-8"
+        aria-label="Chiudi il video"
+      >
+        ×
+      </button>
+      <div
+        className="aspect-video w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <iframe
+          src={`https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`}
+          className="h-full w-full"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          title="Video testimonianza Ambiziosa 2026"
         />
-        <div className="relative rounded-md bg-background p-2.5 pb-10 shadow-xl">
-          <div className="flex aspect-[9/14] items-center justify-center rounded-sm bg-secondary">
-            <PlayCircle small />
-          </div>
-          <div className="absolute inset-x-5 bottom-3 space-y-1.5">
-            <div className="h-2 w-2/3 rounded-full bg-border" />
-            <div className="h-1.5 w-1/2 rounded-full bg-border/70" />
-          </div>
-        </div>
       </div>
-    ));
+    </div>
+  );
+}
+
+export function VideoPolaroid() {
+  const reduced = useReducedMotion();
+  const { ref: sezione, inView } = useInView<HTMLDivElement>({ rootMargin: "300px" });
+  const pista = useRef<HTMLDivElement>(null);
+  const card = useRef<(HTMLDivElement | null)[]>([]);
+  const [aperto, setAperto] = useState<string | null>(null);
+  const fermo = useRef(false);
+  const chiudi = useCallback(() => setAperto(null), []);
+
+  useEffect(() => {
+    const el = pista.current;
+    if (!el) return;
+    let offset = 0;
+    let last = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      const first = card.current[0];
+      if (first) {
+        const step = first.offsetWidth;
+        const total = step * VIDEO_TESTIMONIANZE.length;
+        if (!reduced && !fermo.current) offset = (offset + dt * 0.035) % total;
+        // Quando la pista è più larga dello schermo le card ruotano in cerchio; altrimenti stanno ferme in fila.
+        const giro = total > el.offsetWidth + step;
+        card.current.forEach((c, i) => {
+          if (!c) return;
+          const x = giro ? ((((i * step - offset) % total) + total) % total) - step : i * step;
+          c.style.transform = `translate3d(${x}px,0,0)`;
+        });
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduced]);
+
   return (
     <section className="overflow-hidden bg-card py-20 sm:py-28">
       <div className="px-5">
@@ -652,23 +739,65 @@ export function VideoPolaroid() {
           <VideoTitle />
         </Appear>
       </div>
-      <Appear className="mt-14">
-        <div className="relative" aria-hidden>
-          <div className="absolute inset-x-0 top-3 h-px bg-[#b8914a]/60" />
-          <div
-            className="flex w-max animate-marquee-rtl pb-6 pt-1 hover:[animation-play-state:paused] motion-reduce:animate-none"
-            style={{ animationDuration: "70s" }}
-          >
-            {strip(0)}
-            {strip(1)}
-          </div>
+      <div ref={sezione} className="relative mt-14">
+        <div className="absolute inset-x-0 top-3 h-px bg-[#b8914a]/60" />
+        <div
+          ref={pista}
+          className="relative h-[16.5rem] sm:h-[19rem]"
+          onMouseEnter={() => (fermo.current = true)}
+          onMouseLeave={() => (fermo.current = false)}
+          onFocus={() => (fermo.current = true)}
+          onBlur={() => (fermo.current = false)}
+        >
+          {VIDEO_TESTIMONIANZE.map((v, i) => (
+            <div
+              key={v.id}
+              ref={(n) => {
+                card.current[i] = n;
+              }}
+              className="absolute left-0 top-0 w-72 pl-3 pr-5 pt-4 will-change-transform sm:w-[22rem]"
+              style={{ transform: `translate3d(${i * 288}px,0,0)` }}
+            >
+              <button
+                type="button"
+                onClick={() => setAperto(v.id)}
+                className={`group relative block w-full text-left transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] focus-visible:rotate-0 ${TILTS[i % TILTS.length]}`}
+                aria-label={`Guarda il video: ${v.nome}`}
+              >
+                <span
+                  className="absolute left-1/2 top-[-0.75rem] z-10 h-6 w-14 -translate-x-1/2 rounded-sm opacity-80"
+                  style={{ backgroundImage: "var(--gradient-gold)" }}
+                />
+                <span className="block rounded-md bg-background p-2.5 pb-3 shadow-xl">
+                  <span className="relative block aspect-video overflow-hidden rounded-sm bg-[#282828]">
+                    {inView ? (
+                      <iframe
+                        src={`https://player.vimeo.com/video/${v.id}?background=1&dnt=1`}
+                        className="pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[110%] -translate-x-1/2 -translate-y-1/2"
+                        allow="autoplay; fullscreen"
+                        loading="lazy"
+                        tabIndex={-1}
+                        title={`Anteprima: ${v.nome}`}
+                      />
+                    ) : null}
+                    <span className="absolute inset-0 bg-black/15 transition group-hover:bg-black/0" />
+                    <span className="absolute inset-0 flex items-center justify-center transition group-hover:scale-110">
+                      <PlayCircle small />
+                    </span>
+                  </span>
+                  <span className="mt-2.5 block px-1 font-display text-lg leading-tight text-foreground">
+                    {v.nome}
+                  </span>
+                </span>
+              </button>
+            </div>
+          ))}
         </div>
-      </Appear>
-      <div className="px-5">
-        <Ph kind="DA FORNIRE" className="mx-auto mt-4 max-w-2xl">
-          {VIDEO_PH}
-        </Ph>
       </div>
+      <p className="mt-4 px-5 text-center text-sm text-muted-foreground">
+        Clicca su un video per guardarlo con l'audio.
+      </p>
+      {aperto ? <VideoModal id={aperto} onClose={chiudi} /> : null}
     </section>
   );
 }
