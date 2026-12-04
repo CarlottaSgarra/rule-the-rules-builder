@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarPlus, Clock, Laptop, Mail, MapPin, MessageCircle, Wine } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
@@ -15,6 +16,49 @@ import {
 // Variante "biglietto" della thank you di acquisto. Reference: thank you a popup con
 // biglietto digitale (Canva Create 2024): titolo corto a sinistra, un'azione sola
 // (calendario) e a destra il biglietto come un pass vero, da condividere nelle storie.
+// Il nome sul biglietto arriva da ?nome=...: il checkout su Systeme lo salva nel browser
+// mentre la persona lo scrive e la thank you su Systeme lo aggiunge all'URL dell'iframe.
+
+// Legge ?nome= solo nel browser, per non avere differenze tra server e pagina.
+function useNome() {
+  const [nome, setNome] = useState<string | null>(null);
+  useEffect(() => {
+    const n = new URLSearchParams(window.location.search).get("nome")?.trim();
+    if (n) setNome(n.slice(0, 60));
+  }, []);
+  return nome;
+}
+
+// Codice a barre: barre nere da 1 a 4 unità su fondo chiaro, sempre uguali
+// (sequenza fissa), con il codice stampato sotto.
+const BARRE = (() => {
+  const out: { w: number; nera: boolean }[] = [];
+  let x = 20270206;
+  for (let i = 0; i < 58; i++) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    out.push({ w: 1 + (x % 4), nera: i % 2 === 0 });
+  }
+  const guardia = [
+    { w: 1, nera: true },
+    { w: 1, nera: false },
+    { w: 1, nera: true },
+    { w: 1, nera: false },
+  ];
+  return [...guardia, ...out, ...guardia.slice(1)];
+})();
+
+function CodiceABarre() {
+  return (
+    <div className="rounded-xl bg-[#f4f2ee] px-4 pb-2.5 pt-3">
+      <div className="flex h-14 items-stretch" aria-hidden="true">
+        {BARRE.map((b, i) => (
+          <span key={i} style={{ flexGrow: b.w, flexBasis: 0, backgroundColor: b.nera ? "#282828" : "transparent" }} />
+        ))}
+      </div>
+      <p className="mt-1.5 text-center font-mono text-[11px] tracking-[0.35em] text-[#282828]">AMB 2027 0206 GE</p>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/grazie-acquisto-ambiziosa-2027-biglietto")({
   head: () => ({
@@ -26,7 +70,7 @@ export const Route = createFileRoute("/grazie-acquisto-ambiziosa-2027-biglietto"
   component: VarianteBiglietto,
 });
 
-function Biglietto() {
+function Biglietto({ nome }: { nome: string | null }) {
   return (
     <div className="relative mx-auto w-full max-w-sm rotate-[2deg] transition-transform duration-500 hover:rotate-0">
       <div className="overflow-hidden rounded-[28px] bg-[#282828] text-[#f4f2ee] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
@@ -37,9 +81,16 @@ function Biglietto() {
           </div>
           <p className="mt-6 font-display text-5xl leading-none">Ambiziosa</p>
           <p className="font-display text-5xl leading-none text-[#c9a45c]">2027</p>
-          <p className="mt-5 text-[15px] leading-relaxed text-[#f4f2ee]/75">
-            Il tuo posto è <strong className="font-semibold text-[#f4f2ee]">confermato</strong>.
-          </p>
+          {nome ? (
+            <div className="mt-5">
+              <p className="font-condensed text-[10px] uppercase tracking-[0.3em] text-[#f4f2ee]/50">Intestato a</p>
+              <p className="mt-1 font-display text-2xl leading-tight text-[#f4f2ee]">{nome}</p>
+            </div>
+          ) : (
+            <p className="mt-5 text-[15px] leading-relaxed text-[#f4f2ee]/75">
+              Il tuo posto è <strong className="font-semibold text-[#f4f2ee]">confermato</strong>.
+            </p>
+          )}
         </div>
 
         {/* Linea tratteggiata con i due "morsi" laterali del biglietto */}
@@ -61,14 +112,8 @@ function Biglietto() {
               <p className="mt-1 font-display text-xl">{v}</p>
             </div>
           ))}
-          <div className="col-span-2 mt-1 flex h-10 items-end gap-[3px]" aria-hidden="true">
-            {Array.from({ length: 42 }, (_, i) => (
-              <span
-                key={i}
-                className="flex-1 bg-[#f4f2ee]/70"
-                style={{ height: `${55 + ((i * 37) % 45)}%`, opacity: i % 5 === 0 ? 0.35 : 1 }}
-              />
-            ))}
+          <div className="col-span-2 mt-1">
+            <CodiceABarre />
           </div>
         </div>
       </div>
@@ -91,6 +136,8 @@ function Info({ icon, title, children }: { icon: React.ReactNode; title: string;
 }
 
 function VarianteBiglietto() {
+  const nome = useNome();
+  const primoNome = nome?.split(/\s+/)[0] ?? null;
   return (
     <div className="theme-ambiziosa-2027 bg-background text-foreground">
       <section className="px-5 pb-16 pt-14 sm:pb-24 sm:pt-20">
@@ -100,12 +147,12 @@ function VarianteBiglietto() {
               Pagamento confermato
             </p>
             <h1 className="mt-4 font-display text-5xl leading-[1.05] text-foreground sm:text-7xl">
-              Ci vediamo a Genova!
+              {primoNome ? `${primoNome}, ci vediamo a Genova!` : "Ci vediamo a Genova!"}
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/80">
-              Il tuo biglietto per Ambiziosa 2027 è fatto.{" "}
-              <strong className="font-semibold text-foreground">Adesso salvati le date in calendario</strong>, così
-              quel weekend resta libero.
+              Il tuo posto ad Ambiziosa 2027 c'è. Adesso manca solo una cosa:{" "}
+              <strong className="font-semibold text-foreground">bloccare il 6 e 7 febbraio in calendario</strong>,
+              prima che quel weekend si riempia di altro.
             </p>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground/70">
               <Mail className="mb-0.5 mr-1.5 inline size-4 align-text-bottom" />
@@ -137,7 +184,7 @@ function VarianteBiglietto() {
           </Reveal>
 
           <Reveal delay={80}>
-            <Biglietto />
+            <Biglietto nome={nome} />
             <p className="mx-auto mt-8 max-w-sm text-center text-sm leading-relaxed text-foreground/70">
               Fai uno screenshot del biglietto e mettilo nelle storie taggando{" "}
               <strong className="font-semibold text-foreground">@carlottasgarra.web</strong>: mi fa troppo piacere

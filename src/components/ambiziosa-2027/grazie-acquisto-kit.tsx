@@ -4,8 +4,8 @@ import { richiediFattura } from "@/lib/ambiziosa-2027-fattura";
 
 // Pezzi comuni alle thank you di acquisto di Ambiziosa 2027 (pagina principale e varianti).
 
-// Gruppo WhatsApp di chi ha il biglietto: finché è null il bottone dice "in arrivo".
-export const WHATSAPP_PARTECIPANTI_HREF: string | null = null;
+// Gruppo WhatsApp di chi ha il biglietto (link dato da Andrea il 04/12/2026).
+export const WHATSAPP_PARTECIPANTI_HREF: string | null = "https://chat.whatsapp.com/G6W0iXzYs73BQHfUCjMbts";
 export const CONTATTO_EMAIL = "info@carlottasgarra.it";
 
 export const LUOGO = "Space4Business, Viale Brigata Bisagno 2/25, Genova";
