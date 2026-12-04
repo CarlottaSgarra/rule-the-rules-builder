@@ -42,13 +42,14 @@ const TAG_GRUPPO: Record<Gruppo, string[]> = {
 const PRIORITA: Gruppo[] = ["clienti", "lista"];
 
 // Sconti decisi da Andrea il 02/12/2026: base di calcolo = prezzo pieno, arrotondati all'euro.
-// Lista d'attesa: -20%. Clienti e partecipanti 2026: -50%. Sul Premium lo sconto è al massimo 200 € per tutti.
+// Lista d'attesa: -20%. Clienti e partecipanti 2026: -50%.
+// Sul Premium (Armatura) lo sconto è 200 € per tutti e due i gruppi: 657 € (deciso da Andrea il 04/12/2026).
 const SCONTO: Record<Gruppo, number> = { lista: 0.2, clienti: 0.5 };
 const TETTO_PREMIUM = 200;
 function prezzoScontato(g: Gruppo, b: Biglietto): number {
   const p = PIENO[b];
   const scontato = Math.round(p * (1 - SCONTO[g]));
-  return b === "premium" ? Math.max(scontato, p - TETTO_PREMIUM) : scontato;
+  return b === "premium" ? p - TETTO_PREMIUM : scontato;
 }
 
 // [DA CONFERMARE] Link di checkout scontati per gruppo e biglietto.
