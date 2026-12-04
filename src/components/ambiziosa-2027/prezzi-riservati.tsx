@@ -15,7 +15,7 @@ export const COPY_PREZZI = {
   submit: "Vedi i miei prezzi",
   loading: "Un attimo...",
   generic:
-    "Con questa email non vedo prezzi riservati, quindi valgono quelli qui sotto. Se pensi sia un errore, prova con l'altra email che usi o scrivimi a [DA CONFERMARE: email supporto].",
+    "Con questa email non vedo prezzi riservati, quindi valgono quelli qui sotto. Se pensi sia un errore, prova con l'altra email che usi o scrivimi a info@carlottasgarra.it.",
   invalid: "Controlla l'email: forse c'è un errore di battitura.",
   error: "Qualcosa è andato storto. Riprova tra un attimo.",
   close: "Chiudi",

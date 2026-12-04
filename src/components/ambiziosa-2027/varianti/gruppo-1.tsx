@@ -1,6 +1,8 @@
 import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Appear,
+  useReducedMotion,
   BookCta,
   Eyebrow,
   GOLD,
@@ -510,7 +512,7 @@ const STAIRS_UP = [
 
 const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
   {
-    title: "Chi sei e come ti fai trovare",
+    title: "Identità, contenuti e ads per far arrivare persone nuove",
     body: (
       <>
         <p>Si parte da te e da come ti racconti.</p>
@@ -531,7 +533,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
     ),
   },
   {
-    title: "Il fisco, prima che arrivi l'F24",
+    title: "Quando passare a società e quanto pagherai di tasse",
     body: (
       <>
         <p>Prima di pranzo sale sul palco il commercialista Matteo Pesce.</p>
@@ -548,7 +550,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
     close: "Così i conti li fai prima di vendere e non quando ti arriva la mail del commercialista.",
   },
   {
-    title: "Cosa vendi e come lo vendi",
+    title: "Le offerte, i funnel e i lanci della tua azienda",
     body: (
       <>
         <p>Trovi clienti ogni mese, ma sei sicura di trovarli anche fra due mesi?</p>
@@ -577,7 +579,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string }[] = [
     close: "Insomma, basta andare a fortuna.",
   },
   {
-    title: "Il team e il previsionale",
+    title: "Come costruire il team e fare il previsionale del 2027",
     body: (
       <>
         <p>
@@ -606,7 +608,7 @@ function BuildTitle({ className = "", dark = false }: { className?: string; dark
     >
       Dalla persona all'azienda:{" "}
       <span className={dark ? "text-primary" : GOLD}>
-        ecco cosa costruiamo insieme in due giorni.
+        cosa vediamo il sabato, un intervento dopo l'altro.
       </span>
     </h2>
   );
@@ -1145,6 +1147,101 @@ function AfterB() {
 
 /* ================================================================ 6. Cosa costruiamo */
 
+
+// Numero della tappa con il cerchio che si disegna scorrendo e la linea che scende alla tappa dopo.
+function NumeroTappa({
+  n,
+  primo,
+  ultimo,
+  dark,
+}: {
+  n: number;
+  primo: boolean;
+  ultimo: boolean;
+  dark: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    if (reduced) {
+      setP(1);
+      return;
+    }
+    let raf = 0;
+    const calcola = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      // Avanza mentre la tappa passa dal 75% al 35% dell'altezza dello schermo.
+      const vh = window.innerHeight;
+      const inizio = r.top - vh * 0.75;
+      const fine = r.bottom - vh * 0.35;
+      setP(Math.min(1, Math.max(0, -inizio / (fine - inizio))));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(calcola);
+    };
+    calcola();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
+  const tratto = (a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const tSopra = primo ? 0 : 0.12;
+  const sopra = primo ? 0 : tratto(0, tSopra);
+  const cerchio = tratto(tSopra, tSopra + 0.3);
+  const sotto = ultimo ? 0 : tratto(tSopra + 0.3, 1);
+  const colore = dark ? "var(--primary)" : "var(--foreground)";
+  return (
+    <div ref={ref} className="relative flex flex-col items-start md:items-center">
+      {primo ? null : (
+        <span
+          className="absolute bottom-full left-1/2 hidden h-14 w-0.5 origin-top sm:h-20 md:block"
+          style={{ background: colore, transform: `translateX(-50%) scaleY(${sopra})` }}
+          aria-hidden
+        />
+      )}
+      <div className="relative flex aspect-square w-[8rem] items-center justify-center sm:w-[12.5rem]">
+        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
+          <circle
+            cx="50"
+            cy="50"
+            r="48"
+            fill="none"
+            stroke={colore}
+            strokeWidth="1.5"
+            pathLength={1}
+            strokeDasharray="1"
+            strokeDashoffset={1 - cerchio}
+            transform="rotate(-90 50 50)"
+          />
+        </svg>
+        <p
+          className={`font-condensed text-[4.5rem] font-semibold leading-none sm:text-[7.5rem] ${
+            dark ? "text-primary" : "text-[var(--gold-text)]/80"
+          }`}
+          aria-hidden
+        >
+          0{n}
+        </p>
+      </div>
+      {ultimo ? null : (
+        <span
+          className="-mb-14 hidden w-0.5 flex-1 origin-top sm:-mb-20 md:block"
+          style={{ background: colore, transform: `scaleY(${sotto})` }}
+          aria-hidden
+        />
+      )}
+    </div>
+  );
+}
+
 function StageClose({ text, dark = false }: { text: string; dark?: boolean }) {
   return (
     <p
@@ -1224,14 +1321,12 @@ export function BuildB() {
         return (
           <div key={s.title} className={`${tones[i]} px-5 py-14 sm:py-20`}>
             <Appear className="mx-auto grid max-w-6xl gap-4 md:grid-cols-[14rem_1fr] md:gap-12">
-              <p
-                className={`font-condensed text-[5.5rem] font-semibold leading-none sm:text-[9rem] ${
-                  dark ? "text-primary" : "text-[var(--gold-text)]/80"
-                }`}
-                aria-hidden
-              >
-                0{i + 1}
-              </p>
+              <NumeroTappa
+                n={i + 1}
+                primo={i === 0}
+                ultimo={i === STAGES.length - 1}
+                dark={dark}
+              />
               <div>
                 <h3
                   className={`font-display text-2xl leading-tight tracking-tight sm:text-4xl ${dark ? "text-ink" : "text-foreground"}`}
