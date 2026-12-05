@@ -177,8 +177,15 @@ function AfterIntro() {
         <strong>non sono una botta di c**o</strong>.
       </p>
       <p>
-        E non sono nemmeno il Reel che ti va virale una volta all'anno (e poi per tre mesi più
-        niente).
+        E no, non te li porta nemmeno <strong>il Reel virale</strong>. Lo so che tutti ti dicono di
+        inseguirlo, ma un Reel che fa 300.000 visualizzazioni ti porta qualche follower, un po' di
+        DM e magari un paio di clienti. Poi passa la settimana e sei di nuovo lì a chiederti cosa
+        inventarti per il prossimo.
+      </p>
+      <p>
+        <strong>Nessuna azienda si regge su un Reel andato bene.</strong> Se i tuoi incassi
+        dipendono da quanto gira un contenuto, a decidere quanto guadagni questo mese è
+        l'algoritmo, non tu.
       </p>
       <p>
         Dietro c'è <strong>il lavoro dell'imprenditrice</strong>: costruire{" "}
