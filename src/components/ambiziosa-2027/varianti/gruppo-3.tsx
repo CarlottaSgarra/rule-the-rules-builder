@@ -66,7 +66,7 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>L'analisi dei tuoi contenuti fatta da me</strong>, dopo l'evento.
   </>,
   <>
-    <strong>L'anello di Ambiziosa</strong>, un ricordo che ti resta per sempre.
+    <strong>Un regalo speciale</strong> che ti darò io durante l'evento live.
   </>,
 ];
 
@@ -119,7 +119,7 @@ const TICKETS: Ticket[] = [
       "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
       "Una mastermind di circa due ore con Carlotta, sulla tua azienda",
       "L'analisi dei tuoi contenuti fatta da Carlotta, dopo l'evento",
-      "L'anello di Ambiziosa, un ricordo per sempre",
+      "Un regalo speciale che ti darò durante l'evento live",
     ],
     cta: "Prendi il biglietto",
     href: TICKET_LINKS.premium,
