@@ -222,7 +222,7 @@ function VarianteBiglietto() {
             <Info icon={<Wine className="size-5" />} title="Speed date">
               <p>
                 Sabato dalle <strong className="font-semibold text-foreground">19:30</strong> al Mentelocale Bistrot di
-                Palazzo Ducale, a 15 minuti a piedi. La consumazione la paghi lì.
+                Palazzo Ducale, a 15 minuti a piedi.
               </p>
               <a
                 href={SPEED_DATE_MAPS_HREF}

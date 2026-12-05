@@ -195,7 +195,7 @@ const FAQS: Faq[] = [
         </p>
         <p>
           Lo speed date del sabato sera è al <strong>Mentelocale Bistrot di Palazzo Ducale</strong>,
-          in Piazza Matteotti 5: sono 15 minuti a piedi. La consumazione la paghi lì.
+          in Piazza Matteotti 5: sono 15 minuti a piedi.
         </p>
         <p>
           Sei nel pieno centro di Genova e la stazione più comoda è <strong>Genova Brignole</strong>

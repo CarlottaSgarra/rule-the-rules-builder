@@ -654,8 +654,7 @@ function SpeedDate() {
                   </p>
                   <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
                     Al posto della solita serata libera, in cui ognuna finisce a cena con chi
-                    conosce già, <strong>alle 19:30 ci ritroveremo per lo speed date</strong>. La
-                    consumazione al bistrot la paghi lì.
+                    conosce già, <strong>alle 19:30 ci ritroveremo per lo speed date</strong>.
                   </p>
                 </div>
                 <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
