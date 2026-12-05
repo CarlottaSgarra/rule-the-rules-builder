@@ -170,17 +170,19 @@ function AfterIntro() {
   return (
     <>
       <p>
-        I clienti che arrivano ogni mese, in modo prevedibile,{" "}
+        A fare contenuti e a trovare i primi clienti, prima o poi, ci arrivi. Però i clienti che
+        arrivano ogni mese, in modo prevedibile,{" "}
         <strong>non sono una botta di c**o</strong>.
       </p>
       <p>
-        Non sono nemmeno il Reel che ti va virale una volta all'anno (e poi per tre mesi più
+        E non sono nemmeno il Reel che ti va virale una volta all'anno (e poi per tre mesi più
         niente).
       </p>
       <p>
-        Dietro ci sono <strong>un SISTEMA e una struttura</strong>, che poi sono quelli che ti
-        permettono di <strong>trasformare la tua attività da freelance in un'azienda</strong>, di
-        costruire <strong>un team sano</strong>, di avere una vita fuori dal lavoro, di evolvere e
+        Dietro c'è <strong>il lavoro dell'imprenditrice</strong>: costruire{" "}
+        <strong>un SISTEMA e una struttura</strong>. È proprio la parte che nessuno ti insegna ed è
+        quella che ti permette di <strong>trasformare la tua attività da freelance in un'azienda</strong>,
+        di costruire <strong>un team sano</strong>, di avere una vita fuori dal lavoro, di evolvere e
         anche di divertirti. Insomma, di portare avanti <strong>la tua ambizione</strong> senza
         farti schiacciare.
       </p>
