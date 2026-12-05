@@ -498,7 +498,11 @@ function TwoDays() {
                 Alla fine ogni gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
                 <strong>quello più convincente vince un premio</strong>.
               </p>
-              <Ph dark>numero e grandezza dei gruppi, tempi della giornata e premio</Ph>
+              <p>
+                Saremo circa <strong>5 gruppi da 20</strong>: prima un'ora e mezza per riempire
+                insieme il workbook, poi la correzione del team e alla fine il pitch sul palco, un
+                quarto d'ora a gruppo.
+              </p>
               <div className="space-y-3 rounded-2xl bg-ink/10 p-5">
                 <p>
                   Una cosa te la dico subito:{" "}
@@ -761,10 +765,11 @@ function Footer() {
             </a>
           </p>
         </div>
-        <Ph kind="DA APPROVARE" dark className="mx-auto max-w-xl text-left">
-          I risultati raccontati in questa pagina vengono da percorsi diversi da Ambiziosa 2027 e
-          dipendono dal lavoro di ognuna: non sono una garanzia di risultato.
-        </Ph>
+        <p className="mx-auto max-w-xl text-xs leading-relaxed text-ink/60">
+          I risultati riportati sono individuali e non rappresentano una promessa o garanzia di
+          risultati futuri: dipendono da variabili individuali come mercato di riferimento,
+          applicazione pratica del metodo e impegno personale.
+        </p>
         <p className="text-xs text-ink/60">© 2026 Ambiziosa</p>
       </div>
     </footer>

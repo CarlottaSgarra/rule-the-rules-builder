@@ -1082,10 +1082,10 @@ const NET_BLOCKS: React.ReactNode[] = [
       due social media manager una accanto all'altra, per capirci).
     </p>
   </div>,
-  <Ph key="d">
-    come funziona il matching, da Carlotta: app o no, quando arriva l'abbinamento e se la regola dei
-    non concorrenti regge con gruppi da circa 20
-  </Ph>,
+  <p key="d">
+    I gruppi si formano dopo lo speed date del sabato sera e, se qualcuna resta fuori, ci pensa il
+    mio team a trovarle il posto giusto.
+  </p>,
   <p key="e">
     Il sabato sera ci sarà lo speed date.
   </p>,
@@ -1096,7 +1096,9 @@ const NET_BLOCKS: React.ReactNode[] = [
     </p>
     <p>Lì ci si conosce prima dell'evento e magari ci si organizza per il viaggio e per dormire.</p>
   </div>,
-  <Ph key="g">quando arriva il link del gruppo WhatsApp dopo l'acquisto</Ph>,
+  <p key="g">
+    Il link del gruppo ti arriva subito dopo l'acquisto, nella pagina di conferma e nell'email.
+  </p>,
 ];
 
 // A: foto a tutta larghezza con il titolo sopra, poi il testo in due colonne con una foto rotonda incastrata.

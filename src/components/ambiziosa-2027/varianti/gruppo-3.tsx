@@ -17,6 +17,7 @@ import {
   type VariantSection,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
+import carlottaChiusura from "@/assets/ambiziosa-carlotta-muro-web.jpg";
 import proof3 from "@/assets/social-proof-3.jpg";
 
 /* Varianti delle sezioni 16, 17, 18, 19, 21 e 22. Copy identico a src/routes/ambiziosa-2027.tsx:
@@ -33,10 +34,7 @@ const VIP_ITEMS: React.ReactNode[] = [
     <strong>per sempre</strong>.
   </>,
   <>
-    <strong>Tutti i miei corsi</strong>:{" "}
-    <Ph dark inline kind="DA FORNIRE">
-      elenco dei corsi di Carlotta su Systeme, da Andrea
-    </Ph>
+    <strong>Tutti i miei corsi</strong>: Rule the Rules, Identity Code e The Content Playbook.
   </>,
   <>
     <strong>La call del workbook sulla tua attività</strong>, qualche giorno dopo l'evento.
@@ -46,10 +44,7 @@ const VIP_ITEMS: React.ReactNode[] = [
 const CALL_STEPS: React.ReactNode[] = [
   <>Dopo Genova compili il workbook sulla tua attività.</>,
   <>
-    Qualche giorno dopo l'evento lo riprendiamo insieme in call.{" "}
-    <Ph dark inline>
-      data, durata e se la call è di gruppo
-    </Ph>
+    Qualche giorno dopo l'evento lo riprendiamo insieme in call.
   </>,
   <>Il team lo corregge, ognuno per la sua parte.</>,
   <>Torni al lavoro con il workbook della tua attività corretto.</>,
@@ -161,10 +156,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
 function TicketsOutro() {
   return (
     <Appear className="mt-10">
-      <Ph kind="DA FORNIRE" className="mx-auto max-w-2xl">
-        link di pagamento dei tre biglietti (ora i bottoni puntano a un link segnaposto)
-      </Ph>
-      <p className="mt-8 text-center text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
+      <p className="text-center text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
         Hai un dubbio prima di scegliere?{" "}
         <a
           href="#domande"
@@ -379,11 +371,8 @@ const FAQS: Faq[] = [
     q: "Dove posso dormire?",
     a: (
       <p>
-        Ci sono degli hotel convenzionati:{" "}
-        <Ph inline kind="DA FORNIRE">
-          elenco degli hotel e come prenotare
-        </Ph>
-        .
+        La zona più comoda è quella della stazione di Brignole, a due passi dalla location. Nel
+        gruppo WhatsApp di chi ha il biglietto ci si organizza anche per dividere la stanza.
       </p>
     ),
   },
@@ -678,10 +667,9 @@ function WorkbookDoc({ dark = false }: { dark?: boolean }) {
             </div>
           ))}
         </div>
-        <Ph className="mt-6">quando arriva il workbook, prima dell'evento o il sabato mattina</Ph>
-        <Ph kind="DA FORNIRE" className="mt-4">
-          mockup del workbook su Notion
-        </Ph>
+        <p className="mt-6 text-[15px] leading-relaxed text-foreground/80">
+          Il workbook è su Notion: lo apri dal tuo computer il sabato mattina, a Genova.
+        </p>
       </div>
     </div>
   );
@@ -1448,10 +1436,8 @@ export function LocationA() {
                     <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16
                   </>,
                   <>
-                    <span className="font-semibold">Dormire</span> · Hotel convenzionati:{" "}
-                    <Ph inline kind="DA FORNIRE">
-                      elenco degli hotel convenzionati e come prenotare, da Andrea
-                    </Ph>
+                    <span className="font-semibold">Dormire</span> · La zona più comoda è quella della
+                    stazione di Brignole, a due passi dalla location
                   </>,
                 ].map((line, i) => (
                   <p
@@ -1526,10 +1512,7 @@ function LocationB() {
           <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
             <p className="font-display text-xl">Dormire</p>
             <p className="mt-2">
-              Hotel convenzionati:{" "}
-              <Ph inline kind="DA FORNIRE">
-                elenco degli hotel convenzionati e come prenotare, da Andrea
-              </Ph>
+              La zona più comoda è quella della stazione di Brignole, a due passi dalla location.
             </p>
           </div>
           <div className="rounded-3xl bg-background/90 p-5 text-[15px] leading-relaxed text-[#282828] sm:p-6 sm:text-base">
@@ -1683,7 +1666,12 @@ export function ClosingB() {
           <Appear className="md:col-start-2 md:row-span-2 md:row-start-1">
             <figure className="mx-auto w-60 rotate-3 bg-white p-3 pb-10 shadow-xl md:w-full">
               {/* Foto di chiusura. */}
-              <PhotoPh label="foto di Carlotta per la chiusura" className="aspect-[4/5] w-full" />
+              <img
+                src={carlottaChiusura}
+                alt="Carlotta"
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover"
+              />
             </figure>
           </Appear>
           <Appear className="md:col-start-1 md:row-start-2">
