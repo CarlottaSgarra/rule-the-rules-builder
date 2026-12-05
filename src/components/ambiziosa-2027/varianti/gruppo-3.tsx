@@ -1524,7 +1524,7 @@ function FotoGenova() {
         loading="lazy"
       />
       <figcaption className="mt-2 text-[11px] text-[#282828]/55">
-        Piazza della Vittoria, a due passi dalla sala · foto di Zairon, CC BY-SA 4.0
+        Piazza della Vittoria, a due passi dalla sala
       </figcaption>
     </figure>
   ) : null;
