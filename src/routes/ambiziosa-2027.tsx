@@ -281,13 +281,14 @@ function Hero() {
             <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
               Due giorni in cui mettere a terra la struttura per fare il grande passo e{" "}
               <strong>
-                trasformare la tua attività attuale in un'azienda stabile e che fattura
+                trasformare la tua attività attuale in un'azienda stabile, che ti lascia il tempo e la testa per vivere
               </strong>
               : offerte, funnel di vendita, fisco, gestione clienti.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
-              <strong>Accedi alle strategie che ho usato</strong> per trasformare la mia attività
-              da freelance in un'azienda con un team alle spalle.
+              Ti porto <strong>i miei sbagli e quello che ho capito</strong> mentre trasformavo la
+              mia attività da freelance in un'azienda con un team alle spalle, così tu non perdi il
+              tempo che ci ho perso io.
             </p>
           </Appear>
           <Appear className="mt-8">

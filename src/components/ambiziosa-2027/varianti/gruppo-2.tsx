@@ -69,8 +69,11 @@ const HOST_PARAS: React.ReactNode[] = [
     <strong>ho accompagnato più di 1.500 professioniste</strong>.
   </>,
   <>
-    Ad Ambiziosa ti porto tutto quello che ho imparato strada facendo, così magari tu ci arrivi un
-    po' prima di me (e con qualche errore in meno).
+    Ti dico la verità: per imparare a fare l'imprenditrice ho perso{" "}
+    <strong>tanto tempo, libertà, felicità e soldi</strong>, perché in Italia nessuno te lo
+    insegna. Un po' di gelosia per la mia azienda ce l'ho, però ad Ambiziosa ti porto lo stesso i
+    miei sbagli e quello che ho capito, così magari tu ci arrivi prima di me (e con qualche errore
+    in meno).
   </>,
 ];
 
@@ -132,7 +135,7 @@ export function HostTimeline() {
             <p className="absolute inset-x-4 bottom-4 rounded-2xl bg-[#282828]/85 px-5 py-4 text-[15px] leading-snug text-ink backdrop-blur sm:inset-x-6 sm:bottom-6 sm:text-base">
               Ho costruito <span className="font-semibold text-primary">un'azienda da <span className="whitespace-nowrap">30.000 €/mese</span></span>.
               <br />
-              Ad Ambiziosa ti insegno le mie strategie.
+              Ad Ambiziosa ti racconto come ci sono arrivata, sbagli compresi.
             </p>
           </div>
         </Appear>

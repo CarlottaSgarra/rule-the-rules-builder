@@ -105,7 +105,13 @@ function FilterBody() {
       </p>
       <p>
         Senza queste puoi anche pubblicare tutti i giorni, però alla fine{" "}
-        <strong>resti una freelance che corre dalla mattina alla sera</strong>.
+        <strong>resti una freelance che corre dalla mattina alla sera</strong> e piano piano ti
+        senti soffocare.
+      </p>
+      <p>
+        E non ci perdi solo dei soldi, ci perdi anche{" "}
+        <strong>la tua vena imprenditoriale</strong>: quando non hai mai tempo né spazio in testa,
+        non riesci più a capire cosa vuoi davvero e come vuoi evolvere.
       </p>
       <p>
         Ambiziosa 2027 è l'evento dal vivo di due giorni a Genova in cui costruiamo proprio{" "}
@@ -155,8 +161,8 @@ const AFTER_TITLE_0 = "Tutti ti insegnano a fare contenuti.";
 const AFTER_TITLE_A = "Qualcuno ti insegna a trovare clienti.";
 const AFTER_TITLE_B = (
   <>
-    Nessuno ti mostra le <span className={GOLD}>strategie reali</span> per strutturarti come
-    azienda.
+    In Italia nessuno ti insegna davvero a{" "}
+    <span className={GOLD}>fare l'imprenditrice</span>.
   </>
 );
 
@@ -172,9 +178,11 @@ function AfterIntro() {
         niente).
       </p>
       <p>
-        Dietro ci sono <strong>un SISTEMA e una struttura</strong>, che poi sono anche quelli che
-        ti permettono di crescere, di espanderti e di{" "}
-        <strong>trasformare la tua attività da freelance in un'azienda</strong>.
+        Dietro ci sono <strong>un SISTEMA e una struttura</strong>, che poi sono quelli che ti
+        permettono di <strong>trasformare la tua attività da freelance in un'azienda</strong>, di
+        costruire <strong>un team sano</strong>, di avere una vita fuori dal lavoro, di evolvere e
+        anche di divertirti. Insomma, di portare avanti <strong>la tua ambizione</strong> senza
+        farti schiacciare.
       </p>
     </>
   );

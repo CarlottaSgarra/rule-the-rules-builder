@@ -422,8 +422,13 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
       </p>
       <p>
         È per chi ha già dei clienti e vuole un'azienda che regga, per chi preferisce decidere con
-        altre persone accanto invece che da sola alle 23 e per chi vuole far crescere il fatturato
+        altre persone accanto invece che da sola alle 23 e per chi vuole far crescere la sua attività
         senza perdere se stessa (e divertendosi ancora un po').
+      </p>
+      <p>
+        Quello che voglio darti non è diventare la grande imprenditrice che fa tanti soldi, ma{" "}
+        <strong>un'imprenditrice fedele a se stessa</strong>, con una vita, del tempo libero e lo
+        spazio per continuare a evolvere.
       </p>
       <p>
         Porta il computer, la voglia di metterti in gioco e{" "}
