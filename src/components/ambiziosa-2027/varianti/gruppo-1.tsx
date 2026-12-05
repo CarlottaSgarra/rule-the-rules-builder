@@ -77,7 +77,7 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Per diventare un'azienda i contenuti non bastano:{" "}
+      Te lo dico subito: per diventare un'azienda i contenuti da soli non bastano,{" "}
       <span className={`${GOLD} sm:whitespace-nowrap`}>serve tutto il resto.</span>
     </h2>
   );

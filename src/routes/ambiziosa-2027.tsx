@@ -424,7 +424,7 @@ function TwoDays() {
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Come funzionano i due giorni di <span className={GOLD}>Ambiziosa 2027</span>?
+            Ok, ma in pratica <span className={GOLD}>come funzionano i due giorni</span>?
           </h2>
           <p className={`mx-auto mt-5 max-w-2xl text-center ${P_LIGHT}`}>
             Un weekend intero a Genova, sabato e domenica. Ti racconto com'è fatta ogni giornata.
@@ -618,11 +618,10 @@ function SpeedDate() {
       <div className="mx-auto max-w-6xl px-5">
         <Appear className="max-w-2xl">
           <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
-            Sabato sera conosci le altre imprenditrici{" "}
+            Ah, sabato non c'è solo formazione:{" "}
             <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
-              con lo speed date
+              c'è pure lo speed date
             </span>
-            .
           </h2>
           <p className="mt-5 text-[15px] leading-loose text-[#282828] sm:text-[17px]">
             <strong>Mentelocale Bistrot, Palazzo Ducale</strong> ·{" "}

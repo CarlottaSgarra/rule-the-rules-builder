@@ -219,11 +219,10 @@ function TeamTitle({ dark = false }: { dark?: boolean }) {
       <h2
         className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"}`}
       >
-        Chi sale sul palco con me:{" "}
+        E no, sul palco non ci salgo da sola: c'è{" "}
         <span className={dark ? "text-primary" : GOLD}>
-          il team che fa funzionare la mia azienda
+          il team che manda avanti la mia azienda
         </span>
-        .
       </h2>
       <p className={`mt-6 ${dark ? P_DARK : P_LIGHT}`}>
         Sono le persone che conoscono la mia azienda dall'interno: il sabato saliranno sul palco con
@@ -416,7 +415,7 @@ function ForWhoTitle({ center = false }: { center?: boolean }) {
     <h2
       className={`font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}
     >
-      A chi serve Ambiziosa 2027 <span className={GOLD}>e a chi no?</span>
+      Ma quindi, Ambiziosa <span className={GOLD}>fa per te o no?</span>
     </h2>
   );
 }
@@ -576,8 +575,8 @@ function VideoTitle({ dark = false, center = true }: { dark?: boolean; center?: 
       <h2
         className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${dark ? "text-ink" : "text-foreground"}`}
       >
-        Cosa raccontano le imprenditrici che{" "}
-        <span className={dark ? "text-primary" : GOLD}>c'erano l'anno scorso</span>.
+        Non fidarti solo di me: senti cosa dicono le imprenditrici che{" "}
+        <span className={dark ? "text-primary" : GOLD}>c'erano l'anno scorso</span>
       </h2>
       <p
         className={`mt-6 ${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${dark ? P_DARK : P_LIGHT}`}
@@ -1447,7 +1446,7 @@ export function PercheCentoPosti() {
         <Appear className="mx-auto max-w-3xl text-center">
           <Eyebrow>Perché siamo così poche</Eyebrow>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Ad Ambiziosa 2027 ci sono <span className={GOLD}>solo 100 posti</span>
+            Sì, i posti sono <span className={GOLD}>solo 100</span> (e c'è un motivo)
           </h2>
           <p className={`mt-6 ${P_LIGHT}`}>
             Lo so, ci sono eventi da 500, 1.000 e anche 2.000 persone. Sono belli, ci sono stata
