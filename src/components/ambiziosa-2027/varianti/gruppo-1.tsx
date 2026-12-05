@@ -161,7 +161,7 @@ const AFTER_TITLE_0 = "Tutti ti insegnano a fare contenuti.";
 const AFTER_TITLE_A = "Qualcuno ti insegna a trovare clienti.";
 const AFTER_TITLE_B = (
   <>
-    In Italia nessuno ti insegna davvero a{" "}
+    Nessuno, però, ti insegna davvero a{" "}
     <span className={GOLD}>fare l'imprenditrice</span>.
   </>
 );
