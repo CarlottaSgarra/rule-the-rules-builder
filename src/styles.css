@@ -680,3 +680,34 @@
   86% { transform: rotate(-6deg); }
   90% { transform: rotate(3deg); }
 }
+
+/* Pensieri che girano in testa: tremolio nervoso, ognuno con il suo ritmo. */
+@keyframes ansia {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(var(--tilt, 0deg));
+  }
+  20% {
+    transform: translate(-1.5px, 1px) rotate(calc(var(--tilt, 0deg) - 1deg));
+  }
+  40% {
+    transform: translate(1.5px, -1px) rotate(calc(var(--tilt, 0deg) + 1deg));
+  }
+  60% {
+    transform: translate(-1px, -1.5px) rotate(var(--tilt, 0deg));
+  }
+  80% {
+    transform: translate(1px, 1.5px) rotate(calc(var(--tilt, 0deg) - 0.5deg));
+  }
+}
+
+@utility animate-ansia {
+  animation: ansia 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ansia {
+    animation: none;
+    transform: rotate(var(--tilt, 0deg));
+  }
+}

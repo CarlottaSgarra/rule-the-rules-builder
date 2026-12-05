@@ -357,14 +357,17 @@ function AfterClose() {
 
 
 // Due schemi a raggiera: la persona al centro e intorno le cose a cui pensa.
+// I pensieri che girano in testa quando fai tutto da sola, detti come li penseresti tu.
 const PENSIERI_FREELANCE = [
-  "Il prossimo post",
+  "Il post di domani non l'ho ancora fatto",
+  "E se questo mese non arriva nessuno?",
+  "Ho 30 DM a cui rispondere",
+  "Le fatture le faccio stanotte",
+  "Se mi ammalo si ferma tutto",
+  "Quanto mi toccherà pagare di tasse?",
   "Il Reel che deve andare virale",
-  "Rispondere ai DM",
-  "Trovare clienti questo mese",
-  "Le fatture da fare",
-  "Quanto pagherò di tasse?",
 ];
+const TILT_PENSIERI = [-4, 3, -2, 5, -5, 2, -3];
 const PENSIERI_AZIENDA = [
   "L'ecosistema di offerte",
   "I lanci da fare durante l'anno",
@@ -383,7 +386,9 @@ const PENSIERI_AZIENDA = [
 function Raggiera({ voci, oro }: { voci: string[]; oro: boolean }) {
   const punti = voci.map((v, i) => {
     const a = (-90 + (360 / voci.length) * i) * (Math.PI / 180);
-    return { v, x: 50 + 36 * Math.cos(a), y: 50 + 38 * Math.sin(a) };
+    // Quando i pensieri sono tanti stanno più stretti attorno a te, quasi addosso.
+    const r = oro ? 36 : 34 + (i % 2) * 2;
+    return { v, i, x: 50 + r * Math.cos(a), y: 50 + (r + 2) * Math.sin(a) };
   });
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[26rem]">
@@ -398,7 +403,7 @@ function Raggiera({ voci, oro }: { voci: string[]; oro: boolean }) {
             stroke={oro ? "var(--gold-text)" : "currentColor"}
             strokeOpacity={oro ? 0.7 : 0.25}
             strokeWidth="0.5"
-            strokeDasharray={oro ? undefined : "1.5 1.5"}
+            strokeDasharray={oro ? undefined : "1 1.2"}
           />
         ))}
       </svg>
@@ -415,8 +420,16 @@ function Raggiera({ voci, oro }: { voci: string[]; oro: boolean }) {
         {punti.map((p) => (
           <li
             key={p.v}
-            className={`absolute w-max max-w-[7.5rem] rounded-2xl px-3 py-1.5 text-center text-[11px] leading-tight sm:max-w-[9.5rem] sm:text-sm ${oro ? "bg-background font-semibold text-foreground ring-2 ring-primary/60" : "bg-card text-foreground/65"}`}
-            style={{ left: `${p.x}%`, top: `${p.y}%`, translate: "-50% -50%" }}
+            className={`absolute w-max max-w-[7.5rem] rounded-2xl px-3 py-1.5 text-center text-[11px] leading-tight sm:max-w-[9.5rem] sm:text-sm ${oro ? "bg-background font-semibold text-foreground ring-2 ring-primary/60" : "animate-ansia bg-card text-foreground/75 shadow-sm ring-1 ring-foreground/10"}`}
+            style={
+              {
+                left: `${p.x}%`,
+                top: `${p.y}%`,
+                translate: "-50% -50%",
+                "--tilt": oro ? undefined : `${TILT_PENSIERI[p.i % TILT_PENSIERI.length]}deg`,
+                animationDelay: oro ? undefined : `${(p.i * 0.37) % 2.4}s`,
+              } as React.CSSProperties
+            }
           >
             {p.v}
           </li>
@@ -561,9 +574,9 @@ function SchemiFreelanceAzienda() {
     <div className="mt-16 grid gap-12 sm:mt-24 md:grid-cols-2 md:gap-8">
       <figure>
         <figcaption className="text-center">
-          <p className={`${etichetta} text-foreground/55`}>Mentre sei freelance</p>
+          <p className={`${etichetta} text-foreground/55`}>Oggi, da sola</p>
           <p className="mt-2 text-[15px] leading-relaxed text-foreground/70 sm:text-[17px]">
-            La situazione è più facile da gestire.
+            Fai tutto tu e ogni cosa ti pesa addosso, anche quando chiudi il computer.
           </p>
         </figcaption>
         <div className="mt-6">
@@ -576,7 +589,8 @@ function SchemiFreelanceAzienda() {
             Se vuoi strutturarti come un'azienda
           </p>
           <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-[17px]">
-            Eh, le cose cambiano e c'è tanto altro a cui devi pensare.
+            Eh, le cose cambiano: c'è tanto altro a cui pensare, ma non lo porti più tutto sulle
+            tue spalle.
           </p>
         </figcaption>
         <div className="mt-6">
