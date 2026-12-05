@@ -496,40 +496,44 @@ function Forfettario() {
               Se sei in regime forfettario
             </p>
             <p className="mt-3 font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
-              C'è una cosa che devi sapere prima di diventare un'azienda.
+              Sei in forfettario? Allora c'è una cosa che devi sapere prima di diventare
+              un'azienda
             </p>
           </div>
           <div className="mt-5 space-y-4">
             <p className={testo}>
-              Il forfettario è molto comodo, vero, però ha un limite: ha un{" "}
-              <strong>tetto da 85.000 €</strong> che, se hai l'ambizione di creare la tua azienda e
-              aumentare i tuoi guadagni, è un bel limite.
+              Il forfettario è comodissimo, non te lo nego: hai pochi adempimenti e per un po' va
+              benissimo così.
             </p>
             <p className={testo}>
-              Il punto è che quando superi quel limite lì, devi avere già{" "}
-              <strong>una struttura rodata e dei sistemi di acquisizione clienti</strong> dietro,
-              sennò è un bel casino.
+              Il problema è che ha <strong>un tetto di 85.000 €</strong>. E se hai l'ambizione di
+              far crescere la tua attività, prima o poi quel tetto lo tocchi.
             </p>
             <p className={testo}>
-              E quella struttura non te la inventi il mese dopo aver superato il tetto. Devi sapere
-              già quali offerte lanci e come le hai pianificate durante l'anno, che team ti serve e
-              cosa gli deleghi, quali funnel metti in piedi, quando fai i lanci e quanto spendi in
-              sponsorizzate.
+              Quando lo superi, però, non puoi metterti lì a costruire la struttura con calma.{" "}
+              <strong>
+                Le offerte, il team, i funnel, i lanci e le sponsorizzate devono essere già pronti e
+                rodati
+              </strong>
+              , sennò ti ritrovi con più tasse da pagare e un'attività che è ancora tutta sulle tue
+              spalle (e lì sì che diventa un bel casino).
             </p>
+            <p className={testo}>Fidati, non è il momento in cui vuoi improvvisare.</p>
           </div>
         </div>
         <div className="md:pl-10 md:pt-16">
           {[
             <>
-              <span className="font-semibold">Fino a 85.000 €</span> · il forfettario va benissimo
+              <span className="font-semibold">Finché sei sotto gli 85.000 €</span> · il forfettario
+              va benissimo, goditelo
             </>,
             <>
-              <span className="font-semibold">Oltre il tetto</span> · ti serve una struttura che
-              funziona già
+              <span className="font-semibold">Quando inizi ad avvicinarti</span> · è il momento di
+              costruire la struttura
             </>,
             <>
-              <span className="font-semibold">Quando costruirla</span> · <strong>molto prima</strong>
-              , non dopo
+              <span className="font-semibold">Quando lo superi</span> · la struttura deve già
+              funzionare da sola
             </>,
           ].map((riga, i) => (
             <p
@@ -540,8 +544,10 @@ function Forfettario() {
             </p>
           ))}
           <p className={`mt-6 ${testo}`}>
-            <strong>Ad Ambiziosa lavoriamo proprio su questo</strong> e il sabato Matteo, il
-            commercialista, ti spiega bene cosa succede con le tasse quando esci dal forfettario.
+            Per questo ad Ambiziosa ci lavoriamo adesso,{" "}
+            <strong>prima che arrivi il tetto</strong>. E il sabato Matteo, il nostro commercialista,
+            ti spiega per bene <strong>cosa succede con le tasse quando esci dal forfettario</strong>{" "}
+            e quanto ti resta davvero in tasca.
           </p>
         </div>
       </div>
