@@ -217,7 +217,7 @@ function TeamTitle({ dark = false }: { dark?: boolean }) {
   return (
     <>
       <h2
-        className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${dark ? "text-ink" : "text-foreground"}`}
+        className={`text-balance font-display text-3xl leading-tight tracking-tight sm:text-5xl lg:w-[60rem] ${dark ? "text-ink" : "text-foreground"}`}
       >
         Sul palco non ci salgo da sola, ma con{" "}
         <span className={dark ? "text-primary" : GOLD}>
@@ -573,7 +573,7 @@ function VideoTitle({ dark = false, center = true }: { dark?: boolean; center?: 
   return (
     <>
       <h2
-        className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${dark ? "text-ink" : "text-foreground"}`}
+        className={`font-display text-3xl leading-tight tracking-tight sm:text-5xl text-balance ${center ? "mx-auto max-w-5xl text-center" : "max-w-5xl"} ${dark ? "text-ink" : "text-foreground"}`}
       >
         Non fidarti solo di me e senti cosa dicono le imprenditrici che{" "}
         <span className={dark ? "text-primary" : GOLD}>c'erano l'anno scorso</span>

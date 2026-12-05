@@ -618,7 +618,7 @@ function SpeedDate() {
     <section className="overflow-hidden bg-card py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <Appear className="max-w-2xl">
-          <h2 className="font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl">
+          <h2 className="text-balance font-display text-3xl leading-tight tracking-tight text-[#282828] sm:text-5xl lg:w-[60rem]">
             Ah, sabato non c'è solo formazione:{" "}
             <span className="underline decoration-[#282828]/40 decoration-4 underline-offset-[6px]">
               c'è pure lo speed date

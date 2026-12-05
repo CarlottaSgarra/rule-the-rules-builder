@@ -500,7 +500,7 @@ export function VipA() {
           <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary sm:text-sm">
             Solo per il biglietto Armatura
           </p>
-          <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
+          <h2 className="mt-4 text-balance font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl lg:-mx-32">
             Con il biglietto Armatura il team lavora sulla tua attività{" "}
             <span className="text-primary">anche quando torni a casa</span>
           </h2>
@@ -1152,6 +1152,12 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
   // Biglietti con la testata colorata e il bordo smerlato (come Marketers Village): prezzo grande al centro, poi le voci.
   const heads = ["bg-[#e9e1d3] text-[#282828]", "text-[#282828]", "bg-secondary text-ink"];
   const tilt = ["md:-rotate-2", "md:-translate-y-4", "md:rotate-2"];
+  // Al passaggio del mouse il biglietto si solleva un po' (quello centrale parte già più in alto).
+  const lift = [
+    "hover:-translate-y-2",
+    "hover:-translate-y-2 md:hover:-translate-y-6",
+    "hover:-translate-y-2",
+  ];
   return (
     <section id="biglietti" className="scroll-mt-28 bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
@@ -1161,7 +1167,7 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
           {tickets.map((t, i) => (
             <Appear key={t.name}>
               <article
-                className={`flex h-full flex-col overflow-hidden rounded-3xl bg-background shadow-xl ${tilt[i]}`}
+                className={`flex h-full flex-col overflow-hidden rounded-3xl bg-background shadow-xl transition-all duration-300 ease-out hover:shadow-2xl motion-reduce:transition-none ${tilt[i]} ${lift[i]}`}
               >
                 <div
                   className={`relative px-6 pb-7 pt-6 ${heads[i]}`}
@@ -1226,13 +1232,20 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
                           <span>{f}</span>
                         </p>
                       ))}
-                      <div className="rounded-2xl border-2 border-[#b8914a]/60 bg-primary/10 p-4">
-                        <p
-                          className={`font-condensed text-[11px] font-bold uppercase tracking-[0.18em] ${GOLD}`}
-                        >
-                          {base.length ? "In più hai" : "Cosa c'è dentro"}
-                        </p>
-                        <ul className="mt-3 space-y-3">
+                      {/* Il riquadro "In più hai" solo su Spada e Armatura: il Piuma ha la lista semplice. */}
+                      <div
+                        className={
+                          base.length ? "rounded-2xl border-2 border-[#b8914a]/60 bg-primary/10 p-4" : ""
+                        }
+                      >
+                        {base.length ? (
+                          <p
+                            className={`font-condensed text-[11px] font-bold uppercase tracking-[0.18em] ${GOLD}`}
+                          >
+                            In più hai
+                          </p>
+                        ) : null}
+                        <ul className={base.length ? "mt-3 space-y-3" : "space-y-3"}>
                           {extra.map((f) => (
                             <li
                               key={f}

@@ -1588,7 +1588,7 @@ export function DueAnime() {
     <section className="bg-background px-5 pt-16 sm:pt-24">
       <div className="mx-auto max-w-6xl">
         <Appear className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h2 className="text-balance font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl lg:-mx-32">
             Sai cosa credo? Che ogni imprenditrice abbia{" "}
             <span className={GOLD}>un'anima da guerriera e una da angelo</span>
           </h2>
