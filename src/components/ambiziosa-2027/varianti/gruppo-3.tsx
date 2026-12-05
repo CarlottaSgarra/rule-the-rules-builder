@@ -143,15 +143,6 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
       >
         Scegli il tuo biglietto per <span className={GOLD}>Ambiziosa 2027</span>.
       </h2>
-      <p className={`mt-6 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
-        Ogni imprenditrice ha dentro <strong>un'anima angelo e un'anima guerriera</strong>: quella
-        che vuole leggerezza, tempo e libertà e quella che tiene in piedi tutto. Per questo i
-        biglietti si chiamano Piuma, Spada e Armatura e ognuno ti dà un pezzo in più.
-      </p>
-      <p className={`mt-4 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
-        I posti sono 100 in tutto: ho voluto un evento piccolo, così il mio team riesce a correggere
-        il lavoro di tutti i gruppi e nessuna si perde in sala.
-      </p>
       <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
           Early ticket fino al 31 dicembre 2026
@@ -161,7 +152,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
           <p>
             Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
           </p>
-          <p>Puoi pagare con PayPal, anche a rate con PayPal o con Klarna.</p>
+          <p>Puoi pagare anche a rate.</p>
         </div>
       </div>
     </Appear>
@@ -175,9 +166,9 @@ function RiquadroTeam() {
   return (
     <Appear className="mx-auto mt-10 max-w-2xl">
       <div className="rounded-3xl border-2 border-primary/60 bg-background px-6 py-6 text-center shadow-lg sm:px-8">
-        <p className="font-condensed text-[11px] uppercase tracking-[0.18em] text-[#9a7634] sm:text-xs">
+        <h3 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">
           Vieni con il tuo team?
-        </p>
+        </h3>
         <p className={`mt-3 ${P_LIGHT}`}>
           Se hai già <strong>un team o dei collaboratori</strong> e vuoi venire ad Ambiziosa insieme
           a loro, per te ci sono <strong>delle condizioni speciali</strong>.
@@ -194,6 +185,37 @@ function RiquadroTeam() {
         </p>
       </div>
     </Appear>
+  );
+}
+
+// Loghi delle carte (Visa, Mastercard, American Express) e la riga sul pagamento a rate.
+function MetodiPagamento() {
+  const badge = "flex h-6 w-10 items-center justify-center rounded-[5px] border border-black/10 bg-white";
+  return (
+    <div className="mt-4 flex flex-col items-center gap-2">
+      <div className="flex items-center gap-1.5" aria-label="Carte accettate: Visa, Mastercard, American Express">
+        <span className={badge} aria-hidden>
+          <svg viewBox="0 0 48 16" className="h-3 w-8">
+            <text x="24" y="13" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fontWeight="900" fontStyle="italic" fill="#1a1f71">VISA</text>
+          </svg>
+        </span>
+        <span className={badge} aria-hidden>
+          <svg viewBox="0 0 32 20" className="h-4 w-7">
+            <circle cx="12" cy="10" r="8" fill="#eb001b" />
+            <circle cx="20" cy="10" r="8" fill="#f79e1b" />
+            <path d="M16 3.07a8 8 0 0 1 0 13.86 8 8 0 0 1 0-13.86z" fill="#ff5f00" />
+          </svg>
+        </span>
+        <span className={`${badge} !border-[#2e77bc] !bg-[#2e77bc]`} aria-hidden>
+          <svg viewBox="0 0 48 16" className="h-3 w-8">
+            <text x="24" y="12.5" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="12" fontWeight="900" fill="#fff">AMEX</text>
+          </svg>
+        </span>
+      </div>
+      <p className="text-center text-[13px] leading-relaxed text-foreground/70">
+        <strong>Puoi pagare anche a rate.</strong>
+      </p>
+    </div>
   );
 }
 
@@ -1301,11 +1323,8 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
                   <GoldButton href={t.href} className="w-full !px-4">
                     {t.cta}
                   </GoldButton>
-                  {/* Sotto il bottone: come si paga e che si può fare a rate. */}
-                  <p className="mt-3 text-center text-[13px] leading-relaxed text-foreground/70">
-                    Paghi con PayPal e <strong>puoi anche pagare a rate</strong>, con PayPal o
-                    Klarna.
-                  </p>
+                  {/* Sotto il bottone: le carte accettate e che si può fare a rate. */}
+                  <MetodiPagamento />
                 </div>
               </article>
             </Appear>
