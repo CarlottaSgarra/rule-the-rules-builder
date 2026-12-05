@@ -660,6 +660,17 @@
   .marquee-destra-track { animation: none; }
 }
 
+/* Ambiziosa 2027: colonne di foto che scorrono verso il basso */
+@keyframes marquee-giu {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+.marquee-giu-track { animation: marquee-giu 60s linear infinite; }
+.marquee-giu:hover .marquee-giu-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-giu-track { animation: none; }
+}
+
 /* Campanella del popup prezzi riservati: un piccolo trillo ogni tanto. */
 @keyframes campanella {
   0%, 70%, 100% { transform: rotate(0); }

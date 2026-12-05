@@ -22,6 +22,14 @@ import proof1 from "@/assets/social-proof-1.jpg";
 import proof5 from "@/assets/social-proof-5.jpg";
 import proof7 from "@/assets/social-proof-7.jpg";
 import proof11 from "@/assets/social-proof-11.jpg";
+import proof2Net from "@/assets/social-proof-2.jpg";
+import proof4Net from "@/assets/social-proof-4.jpg";
+import proof8Net from "@/assets/social-proof-8.jpg";
+import proof13Net from "@/assets/social-proof-13.jpg";
+import netChiacchiere from "@/assets/ambiziosa-networking-chiacchiere.webp";
+import netBrindisi from "@/assets/ambiziosa-networking-brindisi.webp";
+import netAbbraccio from "@/assets/ambiziosa-networking-abbraccio.webp";
+import netSharonCarlotta from "@/assets/ambiziosa-sharon-carlotta-web.jpg";
 
 /* Gruppo 2: sezioni 8 (Host), 9 (Team), 10 (Per chi è), 11 (Video), 13 (Trasformazione), 14 (Networking).
    Copy identico a src/routes/ambiziosa-2027.tsx: cambia solo l'impaginazione. */
@@ -1091,42 +1099,85 @@ const NET_BLOCKS: React.ReactNode[] = [
   </p>,
 ];
 
-// A: foto a tutta larghezza con il titolo sopra, poi il testo in due colonne con una foto rotonda incastrata.
+// Foto delle partecipanti delle edizioni passate, in due colonne che scorrono verso il basso.
+const NET_COL_A = [
+  { src: proof1, alt: "Partecipanti di Ambiziosa 2026 sorridenti" },
+  { src: netAbbraccio, alt: "Due imprenditrici che si salutano con un abbraccio" },
+  { src: proof5, alt: "Partecipanti di Ambiziosa 2026 al lavoro" },
+  { src: netBrindisi, alt: "Carlotta che brinda con una cliente al tavolo" },
+  { src: proof2Net, alt: "Partecipanti all'edizione 2026 di Ambiziosa" },
+];
+const NET_COL_B = [
+  { src: proof7, alt: "Partecipanti di Ambiziosa 2026 insieme" },
+  { src: proof8Net, alt: "Partecipanti di Ambiziosa 2026" },
+  { src: netSharonCarlotta, alt: "Sharon e Carlotta che ridono insieme" },
+  { src: proof4Net, alt: "Partecipanti che si conoscono durante una pausa" },
+  { src: proof13Net, alt: "Partecipanti in ascolto ad Ambiziosa 2026" },
+];
+
+function NetColonna({
+  foto,
+  durata,
+  className = "",
+}: {
+  foto: { src: string; alt: string }[];
+  durata: string;
+  className?: string;
+}) {
+  return (
+    <div className={`marquee-giu overflow-hidden ${className}`}>
+      <div className="marquee-giu-track flex flex-col gap-3 sm:gap-4" style={{ animationDuration: durata }}>
+        {[...foto, ...foto].map((f, i) => (
+          <img
+            key={i}
+            src={f.src}
+            alt={i < foto.length ? f.alt : ""}
+            aria-hidden={i >= foto.length || undefined}
+            className="w-full rounded-2xl object-cover"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// A: foto dell'evento con il titolo sopra, poi due colonne di foto che scorrono a sinistra e il testo a destra.
 export function NetFullBleed() {
   return (
-    <section className="bg-background">
-      <div className="relative min-h-[34rem] overflow-hidden sm:min-h-[40rem]">
+    <section className="bg-background px-5 pt-14 sm:pt-20">
+      <div className="relative mx-auto min-h-[30rem] max-w-6xl overflow-hidden rounded-3xl sm:min-h-[36rem]">
         <img
-          src={proof7}
-          alt="Partecipanti di Ambiziosa 2026 insieme"
-          className="absolute inset-0 h-full w-full object-cover"
+          src={netChiacchiere}
+          alt="Due partecipanti di Ambiziosa che chiacchierano sorridendo"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
           loading="lazy"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/55 to-[#282828]/10"
+          className="absolute inset-0 bg-gradient-to-t from-[#282828] via-[#282828]/55 to-[#282828]/5"
           aria-hidden
         />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-12 sm:pb-16">
-          <Appear className="mx-auto max-w-6xl">
-            <NetTitle dark className="max-w-3xl sm:text-6xl" />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 sm:px-12 sm:pb-14">
+          <Appear>
+            <h2 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.5rem]">
+              Il punto forte di Ambiziosa: dopo l'evento torni a casa{" "}
+              <br className="hidden lg:block" />
+              con <span className="text-primary">nuovi contatti e potenziali partner di lavoro</span>
+            </h2>
           </Appear>
         </div>
       </div>
-      <div className="px-5 py-12 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
+      <div className="py-12 sm:py-16">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-16">
+          <div
+            className="grid h-[26rem] grid-cols-2 gap-3 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] sm:gap-4 md:sticky md:top-28 md:h-[40rem]"
+            aria-label="Foto delle partecipanti delle edizioni passate"
+          >
+            <NetColonna foto={NET_COL_A} durata="55s" />
+            <NetColonna foto={NET_COL_B} durata="70s" className="-mt-16" />
+          </div>
           <Appear className={`space-y-5 ${P_LIGHT}`}>
-            {NET_BLOCKS.slice(0, 4).map((b, i) => (
-              <Fragment key={i}>{b}</Fragment>
-            ))}
-          </Appear>
-          <Appear className={`space-y-5 ${P_LIGHT}`}>
-            <img
-              src={proof1}
-              alt="Partecipanti di Ambiziosa 2026 sorridenti"
-              className="mb-8 aspect-square w-48 rounded-full object-cover ring-8 ring-card sm:w-60"
-              loading="lazy"
-            />
-            {NET_BLOCKS.slice(4).map((b, i) => (
+            {NET_BLOCKS.map((b, i) => (
               <Fragment key={i}>{b}</Fragment>
             ))}
           </Appear>

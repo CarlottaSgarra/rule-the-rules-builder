@@ -1613,31 +1613,37 @@ function Domenica() {
             prendiamo tutto quello che abbiamo visto e lo mettiamo in pratica, insieme.
           </p>
         </Appear>
-        <div className="mt-10 grid items-center gap-10 md:grid-cols-2 md:gap-14">
-          <Appear>
-            <img
-              src={fotoDomenica}
-              alt="Un gruppo di donne che lavora insieme attorno a un tavolo con i computer"
-              className="aspect-[4/5] w-full rounded-[2rem] object-cover object-center shadow-xl"
-              loading="lazy"
-            />
-          </Appear>
-          <Appear>
-            <ul className="space-y-5">
+        <Appear>
+          <div className="mt-10 grid overflow-hidden rounded-[2rem] bg-[#282828] shadow-xl md:grid-cols-[1fr_1.1fr]">
+            <div className="relative min-h-[18rem] md:min-h-[34rem]">
+              <img
+                src={fotoDomenica}
+                alt="Un gruppo di donne che lavora insieme attorno a un tavolo con i computer"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+                loading="lazy"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-b from-transparent via-[#282828]/30 to-[#282828] md:bg-gradient-to-r md:via-[#282828]/45"
+                aria-hidden
+              />
+            </div>
+            <ul className="space-y-6 px-6 pb-10 pt-2 sm:px-10 md:self-center md:py-14 md:pl-4 md:pr-12">
               {DOMENICA_PUNTI.map((punto, i) => (
-                <li key={i} className="flex gap-4">
+                <li key={i} className="flex items-start gap-4">
                   <span
                     className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-condensed text-sm font-semibold text-[#282828]"
                     style={{ backgroundImage: "var(--gradient-gold)" }}
                   >
                     {i + 1}
                   </span>
-                  <p className={P_LIGHT}>{punto}</p>
+                  <p className="text-[15px] leading-relaxed text-[#f4f2ee]/85 sm:text-base [&_strong]:font-semibold [&_strong]:text-[#f4f2ee]">
+                    {punto}
+                  </p>
                 </li>
               ))}
             </ul>
-          </Appear>
-        </div>
+          </div>
+        </Appear>
       </div>
     </div>
   );
