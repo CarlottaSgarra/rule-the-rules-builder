@@ -79,8 +79,8 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Te lo dico subito: per diventare un'azienda i contenuti da soli non bastano,{" "}
-      <span className={`${GOLD} sm:whitespace-nowrap`}>serve tutto il resto.</span>
+      Per diventare un'azienda i contenuti da soli non bastano,{" "}
+      <span className={GOLD}>ti serve anche tutto il resto</span>.
     </h2>
   );
 }
@@ -1589,7 +1589,7 @@ export function DueAnime() {
       <div className="mx-auto max-w-6xl">
         <Appear className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Ah, una cosa a cui tengo tantissimo: ogni imprenditrice ha{" "}
+            Sai cosa credo? Che ogni imprenditrice abbia{" "}
             <span className={GOLD}>un'anima da guerriera e una da angelo</span>
           </h2>
           <p className={`mt-6 ${P_LIGHT}`}>
@@ -1719,7 +1719,8 @@ function Domenica() {
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-6xl">
-            Domenica, invece, <span className={GOLD}>ecco cosa farai</span>
+            La domenica, invece,{" "}
+            <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>
           </h2>
           <p className={`mt-5 max-w-3xl ${P_LIGHT}`}>
             Il sabato ascolti, la domenica <strong>si lavora in gruppo</strong>. Dalle 9 alle 16

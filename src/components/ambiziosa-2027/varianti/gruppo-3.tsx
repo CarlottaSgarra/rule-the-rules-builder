@@ -501,8 +501,8 @@ export function VipA() {
             Solo per il biglietto Armatura
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            E quando torni a casa? Con il biglietto Armatura{" "}
-            <span className="text-primary">il team lavora sulla tua attività</span>
+            Con il biglietto Armatura il team lavora sulla tua attività{" "}
+            <span className="text-primary">anche quando torni a casa</span>
           </h2>
           <p className={`mt-6 ${P_DARK}`}>
             La domenica ti alleni con il tuo gruppo su un progetto preparato dal mio team.

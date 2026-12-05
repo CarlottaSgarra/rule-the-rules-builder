@@ -190,6 +190,7 @@ function Header() {
       {/* Da telefono "Hai una domanda?" diventa un tondo in basso a sinistra. */}
       <a
         href="#domande"
+        data-flottante
         aria-label="Hai una domanda?"
         className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-xl text-foreground shadow-lg transition-[opacity,transform] duration-300 md:hidden ${
           roundVisible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
@@ -785,8 +786,8 @@ function Ambiziosa2027() {
       <main>
         <Hero />
         <VideoIntro />
-        <FilterA />
         <AfterA />
+        <FilterA />
         <DueAnime />
         <BuildB />
         <TwoDays />

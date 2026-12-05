@@ -64,7 +64,12 @@ export function PrezziRiservatiPopup() {
           pts.some(([x, y]) =>
             document
               .elementsFromPoint(x, y)
-              .some((el) => !pill.contains(el) && el.closest("a, button, input")),
+              .some(
+                (el) =>
+                  !pill.contains(el) &&
+                  !el.closest("[data-flottante]") &&
+                  el.closest("a, button, input"),
+              ),
           ),
         );
       }
@@ -195,7 +200,7 @@ export function PrezziRiservatiPopup() {
           type="button"
           onClick={apri}
           tabIndex={pillShown ? undefined : -1}
-          className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-2 border-primary bg-background py-2.5 pl-3 pr-5 text-left font-condensed text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-foreground shadow-lg transition-opacity duration-200 sm:text-[12px] ${
+          className={`flex min-h-12 max-w-[calc(100vw-6rem)] cursor-pointer items-center gap-2.5 rounded-full md:max-w-none border-2 border-primary bg-background py-2.5 pl-3 pr-5 text-left font-condensed text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-foreground shadow-lg transition-opacity duration-200 sm:text-[12px] ${
             pillShown ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
