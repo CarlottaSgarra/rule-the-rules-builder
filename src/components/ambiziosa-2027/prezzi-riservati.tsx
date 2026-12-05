@@ -8,7 +8,7 @@ import { cercaAccesso } from "@/lib/ambiziosa-2027-accesso";
 
 // Testi del popup (copywriter, controllati dal verificatore).
 export const COPY_PREZZI = {
-  pill: "Sei in lista d'attesa?",
+  pill: "Sei in lista d'attesa o già mia cliente?",
   title: "Sei in lista d'attesa?",
   body: "Scrivi l'email con cui ti sei iscritta alla lista d'attesa e qui sotto vedi i prezzi che ho riservato a te.",
   placeholder: "La tua email",
@@ -19,6 +19,11 @@ export const COPY_PREZZI = {
   invalid: "Controlla l'email: forse c'è un errore di battitura.",
   error: "Qualcosa è andato storto. Riprova tra un attimo.",
   close: "Chiudi",
+  clienti:
+    "Se invece sei una cliente nei miei percorsi, inviami un'email: ho un'offerta esclusiva per te",
+  clientiHref:
+    "mailto:info@carlottasgarra.it?subject=" +
+    encodeURIComponent("Sono una tua cliente: offerta per Ambiziosa 2027"),
   bannerLista: "Sei in lista d'attesa: qui sotto vedi i prezzi che ho riservato a te.",
   bannerClienti:
     "Bentornata! Qui sotto trovi i prezzi che ho riservato a chi c'era nel 2026 e a chi ha già lavorato con me.",
@@ -177,6 +182,12 @@ export function PrezziRiservatiPopup() {
                     : ""}
             </p>
           </form>
+          <a
+            href={COPY_PREZZI.clientiHref}
+            className="mt-3 block text-center text-[12px] leading-relaxed text-foreground/80 underline decoration-primary underline-offset-2 hover:text-foreground"
+          >
+            {COPY_PREZZI.clienti}
+          </a>
         </div>
       ) : (
         <button

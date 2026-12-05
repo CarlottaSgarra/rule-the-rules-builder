@@ -104,7 +104,7 @@ function HostCover() {
 
 // B: foto di Carlotta da uno shooting a sinistra, la sua storia raccontata a destra.
 const HOST_NUMERI = [
-  { n: "800 €", t: "al mese, i primi anni" },
+  { n: "30k/mese", t: "con la mia azienda" },
   { n: "70.000 €", t: "spesi in formazione" },
   { n: "1.500", t: "professioniste accompagnate" },
 ];
@@ -182,7 +182,7 @@ const TEAM: {
     name: "Vito Longo",
     role: "Ads",
     line: "La mattina spiega come far arrivare persone nuove con le ads, il pomeriggio come collegarle al tuo funnel.",
-    bio: "Si definisce l'advertiser cantastorie: fa pubblicità raccontando storie e usa l'AI per farle arrivare a più persone.",
+    bio: "Esperto di ads: segue campagne, creatività e budget delle sponsorizzate. Ti aiuta a far arrivare il tuo messaggio alle persone giuste, anche a quelle che ancora non ti conoscono.",
     photo: fotoVito,
     photoPos: "50% 35%",
   },
@@ -190,13 +190,13 @@ const TEAM: {
     name: "Matteo Pesce",
     role: "Commercialista",
     line: "Chiarisce quando conviene passare da freelance a società, cosa cambia e quanto si paga di tasse.",
-    bio: "Commercialista. È quello che ti mette davanti i conti veri: forfettario, società, tasse e quanto ti resta davvero in tasca.",
+    bio: "Commercialista: la figura che mette più paura alle imprenditrici, ma in realtà quella più preziosa in qualsiasi team. Ti aiuta a capire quanto ti resta davvero in tasca e quando conviene passare a società.",
   },
   {
     name: "Andrea Bonomo",
     role: "Funnel e lanci",
     line: "Fa vedere come si porta una persona dal tuo profilo all'acquisto e come si organizza un lancio.",
-    bio: "Funnel e launch strategist: lancia percorsi e videocorsi insieme a professioniste e creator, senza ansia e senza stress.",
+    bio: "Esperto di funnel e lanci: segue funnel, email e lanci di percorsi e videocorsi. Ti aiuta a portare chi ti segue fino all'acquisto, senza ansia e senza stress.",
     photo: fotoAndrea,
     photoPos: "50% 35%",
   },
@@ -269,28 +269,6 @@ export function TeamCast() {
               </li>
             </Appear>
           ))}
-          <Appear>
-            <li className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[3rem_6.5rem_1fr_auto] sm:items-center sm:gap-6">
-              <span className="hidden font-condensed text-lg text-ink/40 sm:block">05</span>
-              <span
-                className="hidden h-24 w-24 items-center justify-center rounded-full border-2 border-dashed border-ink/25 font-display text-4xl text-ink/30 sm:flex"
-                aria-hidden
-              >
-                +
-              </span>
-              <div>
-                <h3 className="font-display text-3xl leading-tight tracking-tight text-ink/60 sm:text-4xl">
-                  Altri formatori
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink/65 sm:text-base">
-                  Stiamo chiudendo gli ultimi nomi: li scoprirai qui.
-                </p>
-              </div>
-              <p className="font-condensed text-sm uppercase tracking-[0.25em] text-ink/50 sm:text-right">
-                In arrivo
-              </p>
-            </li>
-          </Appear>
         </ul>
       </div>
     </section>
@@ -398,11 +376,23 @@ function TeamBento() {
 
 /* ================================================================ 10. Per chi è */
 
-const YES = [
-  "Hai dei clienti (anche pochi o non tutti i mesi) e fai quasi tutto da sola.",
-  'Ti ripeti spesso "Se mi fermo io, si ferma tutto."',
-  "Questo mese il lavoro c'è, ma non sai se ci sarà anche fra due mesi.",
-  "Vuoi entrare nel 2027 sapendo che fatturato vuoi, con quali offerte e chi lavorerà con te.",
+const YES: React.ReactNode[] = [
+  <>
+    Hai dei clienti, anche pochi o non tutti i mesi, ma <strong>fai quasi tutto da sola</strong>:
+    i contenuti, le call, i preventivi e le risposte ai messaggi alle undici di sera.
+  </>,
+  <>
+    Ti ripeti spesso <strong>"Se mi fermo io, si ferma tutto"</strong>. Infatti l'ultima volta che
+    hai provato a prenderti una settimana di ferie hai lavorato lo stesso, solo dal telefono.
+  </>,
+  <>
+    Questo mese il lavoro c'è, ma <strong>non sai se ci sarà anche fra due mesi</strong>, così
+    finisci per dire di sì a tutto per paura del mese vuoto.
+  </>,
+  <>
+    Vuoi entrare nel 2027 sapendo <strong>che fatturato vuoi, con quali offerte e chi lavorerà
+    con te</strong>, invece di scoprirlo un mese alla volta.
+  </>,
 ];
 const NO = [
   "Non hai ancora venduto niente: in quel caso ti conviene partire dai primi clienti e pensare alla struttura più avanti.",
@@ -421,12 +411,12 @@ function ForWhoTitle({ center = false }: { center?: boolean }) {
 }
 
 // Una riga di checklist che si spunta quando arriva sullo schermo.
-function CheckRow({ text, delay, yes }: { text: string; delay: number; yes: boolean }) {
+function CheckRow({ text, delay, yes }: { text: React.ReactNode; delay: number; yes: boolean }) {
   const { ref, inView } = useInView<HTMLLIElement>({ threshold: 0.4 });
   return (
-    <li ref={ref} className="flex items-start gap-4 border-b border-border py-5 sm:gap-6 sm:py-6">
+    <li ref={ref} className="flex items-center gap-4 border-b border-border py-5 sm:gap-6 sm:py-6">
       <span
-        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 transition-colors duration-500 sm:h-9 sm:w-9 ${
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 transition-colors duration-500 sm:h-9 sm:w-9 ${
           yes
             ? inView
               ? "border-[#b8914a] bg-primary"
@@ -485,7 +475,7 @@ export function ForWhoChecklist() {
           </h3>
           <ul className="mt-4 border-t border-border">
             {YES.map((t, i) => (
-              <CheckRow key={t} text={t} delay={i * 120} yes />
+              <CheckRow key={i} text={t} delay={i * 120} yes />
             ))}
           </ul>
         </Appear>
@@ -528,7 +518,7 @@ function ForWhoMirror() {
           </Appear>
           <div className="mt-10">
             {YES.map((t, i) => (
-              <Appear key={t}>
+              <Appear key={i}>
                 <p
                   className={`border-t border-foreground/15 py-7 font-display text-2xl leading-snug tracking-tight text-foreground sm:py-9 sm:text-4xl ${
                     i % 2 ? "sm:pl-[16%] sm:text-right" : "sm:pr-[16%]"
@@ -1350,10 +1340,37 @@ const CONFRONTO_CENTO: { grandi: string; ambiziosa: React.ReactNode }[] = [
   },
 ];
 
+// Sfondo della sezione: 100 puntini, uno per posto. Quello d'oro è chi sta leggendo.
+const TU_INDEX = 19; // seconda riga, ultima colonna: fuori dal titolo su desktop
+
+function CentoPuntini() {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 grid grid-cols-10 grid-rows-10 place-items-center px-3 py-6"
+      aria-hidden
+    >
+      {Array.from({ length: 100 }, (_, i) =>
+        i === TU_INDEX ? (
+          <span key={i} className="relative flex items-center justify-center">
+            <span className="absolute h-6 w-6 rounded-full bg-primary/25 motion-safe:animate-ping" />
+            <span className="relative h-3.5 w-3.5 rounded-full bg-primary shadow-[0_0_0_4px_rgba(201,164,92,0.25)]" />
+            <span className="absolute bottom-full mb-3 hidden whitespace-nowrap rounded-full bg-secondary px-3 py-1.5 font-condensed text-[11px] font-semibold uppercase tracking-[0.12em] text-primary shadow-md after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-[6px] after:border-transparent after:border-t-secondary after:content-[''] sm:block">
+              Questa sei tu
+            </span>
+          </span>
+        ) : (
+          <span key={i} className="h-2.5 w-2.5 rounded-full bg-foreground/[0.09]" />
+        ),
+      )}
+    </div>
+  );
+}
+
 export function PercheCentoPosti() {
   return (
-    <section className="bg-card px-5 py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative overflow-hidden bg-card px-5 py-14 sm:py-20">
+      <CentoPuntini />
+      <div className="relative mx-auto max-w-6xl">
         <Appear className="mx-auto max-w-3xl text-center">
           <Eyebrow>Perché siamo così poche</Eyebrow>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
