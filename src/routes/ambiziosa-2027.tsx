@@ -15,7 +15,7 @@ import {
   WHATSAPP_DOMANDE,
   EMAIL_DOMANDE,
 } from "@/components/ambiziosa-2027/kit";
-import { AfterA, BuildB, FilterA } from "@/components/ambiziosa-2027/varianti/gruppo-1";
+import { AfterA, BuildB, DueAnime, FilterA } from "@/components/ambiziosa-2027/varianti/gruppo-1";
 import {
   ForWhoChecklist,
   HostTimeline,
@@ -787,6 +787,7 @@ function Ambiziosa2027() {
         <VideoIntro />
         <FilterA />
         <AfterA />
+        <DueAnime />
         <BuildB />
         <TwoDays />
         <HostTimeline />

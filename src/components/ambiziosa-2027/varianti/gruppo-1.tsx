@@ -17,6 +17,8 @@ import {
   type VariantSection,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
+import fotoGuerriera from "@/assets/carlotta-talking.jpg";
+import fotoAngelo from "@/assets/ambiziosa-anima-angelo.jpg";
 import fotoDomenica from "@/assets/domenica-lavoro-gruppo.webp";
 import fotoVito from "@/assets/vito-longo.webp";
 import fotoAndrea from "@/assets/andrea-bonomo.webp";
@@ -1533,6 +1535,107 @@ function BuildA() {
             </Appear>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ================================================================ Le due anime (dal 05/12/2026) */
+
+// Il concept di Carlotta: ogni imprenditrice ha un'anima da guerriera e una da angelo.
+// Riquadro con una foto a sinistra e una a destra e una freccia doppia in mezzo.
+const ANIME: { nome: string; foto: string; pos: string; testo: React.ReactNode }[] = [
+  {
+    nome: "La guerriera",
+    foto: fotoGuerriera,
+    pos: "60% 30%",
+    testo: (
+      <>
+        È quella che <strong>trova clienti, vende, risponde ai messaggi dal letto</strong> e regge
+        tutto sulle sue spalle. È lei che ti ha portata fin qui e meno male che c'è stata.
+      </>
+    ),
+  },
+  {
+    nome: "L'angelo",
+    foto: fotoAngelo,
+    pos: "50% 20%",
+    testo: (
+      <>
+        È quella che vorrebbe <strong>vivere bene, avere del tempo per sé</strong> e restare se
+        stessa mentre il lavoro cresce. Quando la guerriera fa tutto da sola, lei resta senza voce.
+      </>
+    ),
+  },
+];
+
+function FrecciaDoppia() {
+  return (
+    <svg viewBox="0 0 64 24" className="h-6 w-16 text-primary" fill="none" aria-hidden>
+      <path
+        d="M4 12h56M4 12l8-8M4 12l8 8M60 12l-8-8M60 12l-8 8"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function DueAnime() {
+  return (
+    <section className="bg-background px-5 pt-16 sm:pt-24">
+      <div className="mx-auto max-w-6xl">
+        <Appear className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+            Ah, una cosa a cui tengo tantissimo: ogni imprenditrice ha{" "}
+            <span className={GOLD}>un'anima da guerriera e una da angelo</span>
+          </h2>
+          <p className={`mt-6 ${P_LIGHT}`}>
+            Nessuna delle due è sbagliata, anzi: <strong>ti servono tutte e due</strong>. Il
+            problema arriva quando una prende tutto lo spazio e l'altra sparisce.
+          </p>
+        </Appear>
+        <Appear className="mt-12">
+          <div className="relative grid gap-4 rounded-[2rem] bg-card p-4 sm:p-6 md:grid-cols-2 md:gap-6">
+            {ANIME.map((a, i) => (
+              <figure
+                key={a.nome}
+                className={`overflow-hidden rounded-[1.5rem] bg-background ${i === 1 ? "order-3 md:order-none" : ""}`}
+              >
+                <img
+                  src={a.foto}
+                  alt={`Carlotta: ${a.nome.toLowerCase()}`}
+                  loading="lazy"
+                  className="h-72 w-full object-cover sm:h-96"
+                  style={{ objectPosition: a.pos }}
+                />
+                <figcaption className="p-6 sm:p-8">
+                  <p className="font-display text-3xl leading-tight tracking-tight text-foreground">
+                    {a.nome}
+                  </p>
+                  <p className={`mt-3 ${P_LIGHT}`}>{a.testo}</p>
+                </figcaption>
+              </figure>
+            ))}
+            <div className="order-2 -my-10 flex justify-center md:hidden">
+              <div className="relative z-10 flex h-16 w-16 rotate-90 items-center justify-center rounded-full border-2 border-primary bg-background shadow-xl">
+                <FrecciaDoppia />
+              </div>
+            </div>
+            <div className="pointer-events-none absolute left-1/2 top-[13.5rem] hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary bg-background shadow-xl md:flex">
+              <FrecciaDoppia />
+            </div>
+          </div>
+        </Appear>
+        <Appear className={`mx-auto mt-10 max-w-3xl space-y-5 text-center ${P_LIGHT}`}>
+          <p>
+            Ad Ambiziosa non spegniamo la guerriera, <strong>le diamo una struttura</strong>, così
+            smette di reggere tutto da sola e anche l'angelo torna ad avere il suo spazio. Ed è
+            proprio per questo che i biglietti si chiamano Piuma, Spada e Armatura.
+          </p>
+        </Appear>
       </div>
     </section>
   );
