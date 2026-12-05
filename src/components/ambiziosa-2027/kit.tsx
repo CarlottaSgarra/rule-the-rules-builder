@@ -13,7 +13,7 @@ export const TICKET_LINKS = {
 // SEGNAPOSTO: URL dell'embed del video di presentazione (Vimeo o YouTube), quando c'è.
 export const PRESENTATION_VIDEO_EMBED: string | null = null;
 
-// Piazza della Vittoria, in fondo a Viale Brigata Bisagno. Foto di Zairon, CC BY-SA 4.0 (Wikimedia Commons).
+// Piazza della Vittoria, in fondo a Viale Brigata Bisagno.
 export const HOTEL_PHOTO: string | null = fotoPiazzaVittoria;
 
 export const MICROCOPY =
