@@ -565,8 +565,8 @@ function Forfettario() {
           ))}
           <p className={`mt-6 ${testo}`}>
             Per questo ad Ambiziosa ci lavoriamo adesso,{" "}
-            <strong>prima che arrivi il tetto</strong>. E il sabato Matteo, il nostro commercialista,
-            ti spiega per bene <strong>cosa succede con le tasse quando esci dal forfettario</strong>{" "}
+            <strong>prima che arrivi il tetto</strong>. E il sabato ti spieghiamo
+            per bene <strong>cosa succede con le tasse quando esci dal forfettario</strong>{" "}
             e quanto ti resta davvero in tasca.
           </p>
         </div>
@@ -624,11 +624,10 @@ type Relatore = { nome: string; ruolo: string; foto?: string };
 const R_CARLOTTA: Relatore = { nome: "Carlotta Sgarra", ruolo: "Fondatrice", foto: avatarCarlotta };
 const R_SHARON: Relatore = { nome: "Sharon", ruolo: "Contenuti e organico", foto: avatarSharon };
 const R_VITO: Relatore = { nome: "Vito Longo", ruolo: "Ads", foto: fotoVito };
-const R_MATTEO: Relatore = { nome: "Matteo Pesce", ruolo: "Commercialista" };
 const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci", foto: fotoAndrea };
 const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA, R_SHARON, R_VITO],
-  [R_MATTEO],
+  [],
   [R_CARLOTTA, R_ANDREA, R_VITO],
   [R_CARLOTTA],
 ];
@@ -676,6 +675,7 @@ function DomandeTappa({ domande }: { domande: string[] }) {
 }
 
 function RelatoriTappa({ relatori, dark }: { relatori: Relatore[]; dark: boolean }) {
+  if (relatori.length === 0) return null;
   return (
     <div
       className={`mt-8 max-w-3xl rounded-2xl p-5 sm:p-6 ${dark ? "bg-ink/10" : "bg-background ring-1 ring-foreground/10"}`}
@@ -760,13 +760,12 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
     title: "Quando passare a società e quanto pagherai di tasse",
     body: (
       <>
-        <p>Prima di pranzo sale sul palco il commercialista Matteo Pesce.</p>
         <p>
-          Ti spiegherà quando conviene passare da freelance a società, cosa cambia e quanto si paga
+          Prima di pranzo vediamo quando conviene passare da freelance a società, cosa cambia e quanto si paga
           di tasse (so che è un argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
         </p>
         <p>
-          Ti dirà anche <strong>quanto ti resta davvero in tasca</strong> se passi a società, così
+          Vediamo anche <strong>quanto ti resta davvero in tasca</strong> se passi a società, così
           fai due conti con calma e capisci se per te è il momento giusto.
         </p>
       </>

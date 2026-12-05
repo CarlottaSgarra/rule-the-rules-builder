@@ -198,12 +198,6 @@ const TEAM: {
     photoPos: "50% 35%",
   },
   {
-    name: "Matteo Pesce",
-    role: "Commercialista",
-    line: "Chiarisce quando conviene passare da freelance a società, cosa cambia e quanto si paga di tasse.",
-    bio: "Commercialista: la figura che mette più paura alle imprenditrici, ma in realtà quella più preziosa in qualsiasi team. Ti aiuta a capire quanto ti resta davvero in tasca e quando conviene passare a società.",
-  },
-  {
     name: "Andrea Bonomo",
     role: "Funnel e lanci",
     line: "Fa vedere come si porta una persona dal tuo profilo all'acquisto e come si organizza un lancio.",

@@ -273,7 +273,7 @@ function GrazieAcquistoAmbiziosa() {
               <InfoCard icon={<Clock className="size-5" />} title="Orari">
                 <p>
                   <strong className="font-semibold text-foreground">Sabato dalle 9:30 alle 18</strong>: la giornata di
-                  formazione con me, Sharon, Vito, Matteo e Andrea.
+                  formazione con me, Sharon, Vito e Andrea.
                 </p>
                 <p>
                   <strong className="font-semibold text-foreground">Domenica dalle 9 alle 16</strong>: il laboratorio

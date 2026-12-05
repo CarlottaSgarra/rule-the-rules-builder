@@ -29,7 +29,7 @@ export const Route = createFileRoute("/grazie-acquisto-ambiziosa-2027-sei-dentro
 type Tappa = { ora: string; cosa: React.ReactNode };
 
 const SABATO: Tappa[] = [
-  { ora: "9:30", cosa: <>Si parte con la formazione: io, Sharon, Vito, Matteo e Andrea</> },
+  { ora: "9:30", cosa: <>Si parte con la formazione: io, Sharon, Vito e Andrea</> },
   { ora: "18:00", cosa: <>Fine della giornata in sala</> },
   {
     ora: "19:30",
