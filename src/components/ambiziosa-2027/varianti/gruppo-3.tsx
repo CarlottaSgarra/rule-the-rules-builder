@@ -416,11 +416,18 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
   return (
     <div className={`space-y-5 ${dark ? P_DARK : P_LIGHT}`}>
       <p>
-        L'anno scorso ho fatto la prima edizione e sul palco c'erano soprattutto ospiti esterni.
+        Perché ogni settimana parlo con clienti che hanno{" "}
+        <strong>l'ambizione di diventare imprenditrici</strong>, ma non sanno da dove cominciare.
       </p>
       <p>
-        Quest'anno l'ho voluta diversa:{" "}
-        <strong>sul palco ci siamo io, la mia azienda e il mio team</strong>, che la domenica
+        E non è colpa loro: di come funziona davvero l'imprenditoria{" "}
+        <strong>non ne parla mai nessuno</strong>, soprattutto quando sei una donna. Ti spiegano
+        come fare un Reel o come trovare i primi clienti, ma come si costruisce un'azienda (le
+        offerte, il team, i numeri, le tasse) quello no.
+      </p>
+      <p>
+        Io l'ho imparato da sola, sbagliando parecchio. Per questo ho voluto{" "}
+        <strong>un evento tutto su questo</strong>, con me e il mio team sul palco, che la domenica
         corregge tutto quello che costruisci.
       </p>
       <p>
