@@ -567,7 +567,7 @@ function Hero() {
           </p>
           <p className="mt-3 max-w-4xl text-balance font-condensed text-xs uppercase leading-relaxed tracking-[0.2em] text-foreground/75 sm:text-base">
             Lavoriamo su quello che veramente ti serve per creare un'azienda che cresce:{" "}
-            <span className="text-foreground">funnel, ads, fisco, visione aziendale, delega e team.</span>
+            <span className="text-foreground">funnel, ads, visione aziendale, delega e team.</span>
           </p>
         </div>
       </div>
@@ -761,7 +761,7 @@ function Manifesto() {
       <div className="px-6 pb-24 pt-4 md:px-12 md:pb-32">
         <WordReveal
           className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-foreground sm:text-xl"
-          text="Se sei imprenditrice e vuoi trasformare la tua attività in un'azienda, non puoi basare tutto solo sui contenuti, ma devi avere **una struttura solida alle spalle.** Nei **2 giorni di evento live** lavori proprio su questo: **struttura di funnel, ads, fisco, previsione annuale dei clienti.**"
+          text="Se sei imprenditrice e vuoi trasformare la tua attività in un'azienda, non puoi basare tutto solo sui contenuti, ma devi avere **una struttura solida alle spalle.** Nei **2 giorni di evento live** lavori proprio su questo: **struttura di funnel, ads, team, previsione annuale dei clienti.**"
         />
         <WordReveal
           className="mx-auto mt-8 max-w-3xl text-center text-lg leading-relaxed text-foreground/80 sm:text-xl"
@@ -1151,7 +1151,7 @@ const PYRAMID = [
   { label: "Offerte", width: 88 },
   { label: "Funnel e ads", width: 76 },
   { label: "Previsionale", width: 64 },
-  { label: "Fisco e team", width: 52 },
+  { label: "Team", width: 52 },
   { label: "Visione", width: 40 },
 ];
 const PYRAMID_LINE_AFTER = 2;
@@ -1621,7 +1621,7 @@ const FAQS = [
   },
   {
     q: "Su cosa lavoriamo nei 2 giorni?",
-    a: "Su quello che ti serve per creare un'azienda che cresce: funnel, ads, fisco, visione aziendale, delega e team.",
+    a: "Su quello che ti serve per creare un'azienda che cresce: funnel, ads, visione aziendale, delega e team.",
   },
 ];
 

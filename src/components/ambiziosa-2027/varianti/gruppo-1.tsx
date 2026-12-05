@@ -49,7 +49,7 @@ function HeroTitle({ dark = false, className = "" }: { dark?: boolean; className
 }
 
 const HERO_SUB_1 =
-  "Due giorni in cui mettere a terra la struttura per fare il grande passo e trasformare la tua attività attuale in un'azienda stabile e che fattura: offerte, funnel di vendita, fisco, gestione clienti.";
+  "Due giorni in cui mettere a terra la struttura per fare il grande passo e trasformare la tua attività attuale in un'azienda stabile e che fattura: offerte, funnel di vendita, team, gestione clienti.";
 const HERO_SUB_2 =
   "Accedi alle strategie che ho usato per trasformare la mia attività da freelance in un'azienda con un team alle spalle.";
 
@@ -102,8 +102,8 @@ function FilterBody() {
         .
       </p>
       <p>
-        E la struttura la costruisci solo quando lavori su cinque cose:{" "}
-        <strong>le tue offerte, i funnel, il team, la visione e il fisco</strong>.
+        E la struttura la costruisci solo quando lavori su quattro cose:{" "}
+        <strong>le tue offerte, i funnel, il team e la visione</strong>.
       </p>
       <p>
         Senza queste puoi anche pubblicare tutti i giorni, però alla fine{" "}
@@ -565,9 +565,7 @@ function Forfettario() {
           ))}
           <p className={`mt-6 ${testo}`}>
             Per questo ad Ambiziosa ci lavoriamo adesso,{" "}
-            <strong>prima che arrivi il tetto</strong>. E il sabato ti spieghiamo
-            per bene <strong>cosa succede con le tasse quando esci dal forfettario</strong>{" "}
-            e quanto ti resta davvero in tasca.
+            <strong>prima che arrivi il tetto</strong>.
           </p>
         </div>
       </div>
@@ -614,7 +612,6 @@ const STAIRS_UP = [
   "I funnel di vendita",
   "Le ads",
   "Il previsionale",
-  "Il fisco",
   "Il team",
   "La visione della tua azienda",
 ];
@@ -627,7 +624,6 @@ const R_VITO: Relatore = { nome: "Vito Longo", ruolo: "Ads", foto: fotoVito };
 const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci", foto: fotoAndrea };
 const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA, R_SHARON, R_VITO],
-  [],
   [R_CARLOTTA, R_ANDREA, R_VITO],
   [R_CARLOTTA],
 ];
@@ -754,27 +750,6 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
       "Come faccio a farmi distinguere nel mio campo?",
       "Cosa racconto di me senza sembrare uguale a tutte le altre?",
       "Quanto devo investire in ads all'inizio per vedere qualcosa?",
-    ],
-  },
-  {
-    title: "Quando passare a società e quanto pagherai di tasse",
-    body: (
-      <>
-        <p>
-          Prima di pranzo vediamo quando conviene passare da freelance a società, cosa cambia e quanto si paga
-          di tasse (so che è un argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
-        </p>
-        <p>
-          Vediamo anche <strong>quanto ti resta davvero in tasca</strong> se passi a società, così
-          fai due conti con calma e capisci se per te è il momento giusto.
-        </p>
-      </>
-    ),
-    close: "Fidati, è l'intervento che ti farà tirare un bel sospiro di sollievo.",
-    domande: [
-      "Sono forfettaria: cosa succede quando supero il tetto?",
-      "Quando mi conviene aprire una società?",
-      "Su 100 euro che incasso, quanti me ne restano davvero?",
     ],
   },
   {

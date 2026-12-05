@@ -307,7 +307,7 @@ const FAQS: Faq[] = [
         <p>
           Con il biglietto Piuma, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
           <strong>hai un sabato intero di formazione con me, Sharon, Vito e Andrea</strong>:
-          identità, contenuti, ads, fisco, offerte, funnel, team e previsionale.
+          identità, contenuti, ads, offerte, funnel, team e previsionale.
         </p>
         <p>
           Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
@@ -364,7 +364,7 @@ const FAQS: Faq[] = [
       <>
         <p>È una domanda che mi sono fatta anch'io, quindi ti capisco benissimo.</p>
         <p>
-          Il sabato, tra la parte sulle tasse e il previsionale,{" "}
+          Il sabato, con il previsionale,{" "}
           <strong>lo scopri con i numeri</strong>: quanto incassi, quanto ti resta e cosa ti serve
           per farla reggere.
         </p>
@@ -395,7 +395,6 @@ const FAQS: Faq[] = [
           <strong>una struttura rodata e dei sistemi che ti portano clienti</strong>, sennò è un
           bel casino.
         </p>
-        <p>E il sabato vediamo bene cosa succede con le tasse quando esci dal forfettario.</p>
       </>
     ),
   },

@@ -355,7 +355,7 @@ function Hero() {
               <strong>
                 trasformare la tua attività attuale in un'azienda stabile, che ti lascia il tempo e la testa per vivere
               </strong>
-              : offerte, funnel di vendita, fisco, gestione clienti.
+              : offerte, funnel di vendita, team, gestione clienti.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
               Ti porto <strong>i miei sbagli e quello che ho capito</strong> mentre trasformavo la
@@ -521,7 +521,7 @@ function TwoDays() {
                   Il sabato ti facciamo vedere come si costruisce un'azienda, un pezzo alla volta.
                 </p>
                 <p>
-                  La mattina si parte da te, con identità, contenuti, organico, ads e fisco. Il
+                  La mattina si parte da te, con identità, contenuti, organico e ads. Il
                   pomeriggio passiamo alle offerte, ai funnel e alle ads collegate al
                   funnel e alla fine chiudo io con il team e il previsionale.
                 </p>
