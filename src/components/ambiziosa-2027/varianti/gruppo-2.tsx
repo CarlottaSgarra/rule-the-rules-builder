@@ -1088,8 +1088,8 @@ const NET_BLOCKS: React.ReactNode[] = [
   </p>,
   <div key="c" className="space-y-4">
     <p>
-      Quando prenoti, ti chiederemo di rispondere a <strong>un quiz</strong>: ci serve per
-      abbinarti alle professioniste giuste per te.
+      Qualche settimana prima dell'evento ti chiederemo di rispondere a{" "}
+      <strong>un breve quiz</strong>: ci serve per abbinarti alle professioniste giuste per te.
     </p>
     <p>
       Così la domenica lavorerai in <strong>un gruppo di imprenditrici con professioni diverse</strong>{" "}
