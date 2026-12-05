@@ -1502,7 +1502,7 @@ const WHATSAPP_LINE =
 export function LocationA() {
   // Cartolina: a sinistra il messaggio, a destra le righe "dell'indirizzo" con date e orari, e il francobollo.
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+    <section className="relative overflow-hidden px-5 py-16 sm:py-20">
       <Sky />
       <div className="relative mx-auto max-w-6xl">
         <LocationTitle />
@@ -1590,7 +1590,7 @@ function LocationB() {
     },
   ];
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-24 sm:pb-24 sm:pt-32">
+    <section className="relative overflow-hidden px-5 py-16 sm:py-20">
       <Sky />
       <div className="relative mx-auto max-w-6xl">
         <LocationTitle />
