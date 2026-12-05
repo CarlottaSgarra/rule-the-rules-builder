@@ -168,6 +168,35 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
   );
 }
 
+// Riquadro sopra i biglietti: chi ha già un team o dei collaboratori scrive per le condizioni speciali.
+const EMAIL_TEAM = `mailto:info@carlottasgarra.it?subject=${encodeURIComponent("Ambiziosa 2027 con il mio team")}`;
+
+function RiquadroTeam() {
+  return (
+    <Appear className="mx-auto mt-10 max-w-2xl">
+      <div className="rounded-3xl border-2 border-primary/60 bg-background px-6 py-6 text-center shadow-lg sm:px-8">
+        <p className="font-condensed text-[11px] uppercase tracking-[0.18em] text-[#9a7634] sm:text-xs">
+          Vieni con il tuo team?
+        </p>
+        <p className={`mt-3 ${P_LIGHT}`}>
+          Se hai già <strong>un team o dei collaboratori</strong> e vuoi venire ad Ambiziosa insieme
+          a loro, per te ci sono <strong>delle condizioni speciali</strong>.
+        </p>
+        <p className={`mt-3 ${P_LIGHT}`}>
+          Scrivimi a{" "}
+          <a
+            href={EMAIL_TEAM}
+            className="font-semibold text-foreground underline decoration-[#9a7634] decoration-2 underline-offset-4"
+          >
+            info@carlottasgarra.it
+          </a>{" "}
+          e ti spiego come funziona.
+        </p>
+      </div>
+    </Appear>
+  );
+}
+
 function TicketsOutro() {
   return (
     <Appear className="mt-10">
@@ -1170,6 +1199,7 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
       <div className="mx-auto max-w-6xl">
         <TicketsIntro />
         {riservati ? <BannerPrezziRiservati gruppo={riservati.gruppo} /> : null}
+        <RiquadroTeam />
         <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
           {tickets.map((t, i) => (
             <Appear key={t.name}>
