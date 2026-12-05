@@ -1271,6 +1271,11 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
                   <GoldButton href={t.href} className="w-full !px-4">
                     {t.cta}
                   </GoldButton>
+                  {/* Sotto il bottone: come si paga e che si può fare a rate. */}
+                  <p className="mt-3 text-center text-[13px] leading-relaxed text-foreground/70">
+                    Paghi con PayPal e <strong>puoi anche pagare a rate</strong>, con PayPal o
+                    Klarna.
+                  </p>
                 </div>
               </article>
             </Appear>
