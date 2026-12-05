@@ -31,7 +31,6 @@ import {
   MAPS_SPEED_DATE,
   TicketsD,
   VipA,
-  WorkbookA,
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
@@ -798,7 +797,6 @@ function Ambiziosa2027() {
         <NetFullBleed />
         <SpeedDate />
         <VipA />
-        <WorkbookA />
         <LocationA />
         <TicketsD riservati={riservati} />
         <FaqA />

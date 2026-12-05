@@ -63,8 +63,7 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>L'analisi dei tuoi contenuti fatta da me</strong>, dopo l'evento.
   </>,
   <>
-    <strong>L'anello di Ambiziosa</strong>, un ricordo che ti resta per sempre (spoiler: sarà un
-    gioiello).
+    <strong>L'anello di Ambiziosa</strong>, un ricordo che ti resta per sempre.
   </>,
 ];
 
@@ -117,7 +116,7 @@ const TICKETS: Ticket[] = [
       "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
       "Una mastermind di circa due ore con Carlotta, sulla tua azienda",
       "L'analisi dei tuoi contenuti fatta da Carlotta, dopo l'evento",
-      "L'anello di Ambiziosa, un ricordo per sempre (spoiler: sarà un gioiello)",
+      "L'anello di Ambiziosa, un ricordo per sempre",
     ],
     cta: "Prendi il biglietto",
     href: TICKET_LINKS.premium,
@@ -1157,17 +1156,42 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
                   <span className="absolute -left-9 -top-3 h-6 w-6 rounded-full bg-card" />
                   <span className="absolute -right-9 -top-3 h-6 w-6 rounded-full bg-card" />
                 </div>
-                <ul className="flex-1 space-y-3 px-6">
-                  {t.features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex gap-3 text-[15px] leading-relaxed text-foreground/85"
-                    >
-                      <span className={`mt-0.5 font-semibold ${GOLD}`}>✓</span>
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* "Tutto quello che c'è nella..." resta fuori, le cose in più vanno nel riquadro. */}
+                {(() => {
+                  const base = t.features.filter((f) => f.startsWith("Tutto quello"));
+                  const extra = t.features.filter((f) => !f.startsWith("Tutto quello"));
+                  return (
+                    <div className="flex-1 px-6">
+                      {base.map((f) => (
+                        <p
+                          key={f}
+                          className="mb-4 flex gap-3 text-[15px] font-semibold leading-relaxed text-foreground"
+                        >
+                          <span className={`mt-0.5 ${GOLD}`}>✓</span>
+                          <span>{f}</span>
+                        </p>
+                      ))}
+                      <div className="rounded-2xl border-2 border-[#b8914a]/60 bg-primary/10 p-4">
+                        <p
+                          className={`font-condensed text-[11px] font-bold uppercase tracking-[0.18em] ${GOLD}`}
+                        >
+                          {base.length ? "In più hai" : "Cosa c'è dentro"}
+                        </p>
+                        <ul className="mt-3 space-y-3">
+                          {extra.map((f) => (
+                            <li
+                              key={f}
+                              className="flex gap-3 text-[15px] leading-relaxed text-foreground/90"
+                            >
+                              <span className={`mt-0.5 font-semibold ${GOLD}`}>✓</span>
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  );
+                })()}
                 <div className="p-6 pt-8">
                   <GoldButton href={t.href} className="w-full !px-4">
                     {t.cta}
