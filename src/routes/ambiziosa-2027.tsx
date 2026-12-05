@@ -583,8 +583,8 @@ function TwoDays() {
                 <p>
                   Con 100 persone in sala il team non riuscirebbe a correggerne 100 diverse e io
                   preferisco prometterti solo quello che riesco a mantenere. Se vuoi che guardino
-                  proprio la tua, <strong>c'è la mastermind del biglietto Armatura</strong> (te
-                  la spiego più giù).
+                  proprio la tua, <strong>c'è il mastermind del biglietto Armatura</strong> (te
+                  lo spiego più giù).
                 </p>
               </div>
             </RiquadroFoto>

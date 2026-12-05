@@ -42,7 +42,7 @@ const VIP_ITEMS: React.ReactNode[] = [
 ];
 
 // Dal 05/12/2026 (Carlotta) la call del workbook non c'è più: sulla tua attività si lavora
-// nella mastermind dell'Armatura.
+// nel mastermind dell'Armatura.
 const CALL_STEPS: React.ReactNode[] = [
   <>Dopo Genova riporti sulla tua attività quello che hai costruito nel weekend.</>,
   <>Circa un mese dopo ci ritroviamo online, una sera di circa tre ore, con tutto il team.</>,
@@ -55,12 +55,12 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>Tutto quello che c'è nel biglietto Spada.</strong>
   </>,
   <>
-    <strong>La mastermind online con tutto il mio team</strong>, circa un mese dopo l'evento: una
+    <strong>Il mastermind online con tutto il mio team</strong>, circa un mese dopo l'evento: una
     sera di circa tre ore in cui correggiamo il progetto di ognuna, uno alla volta, davanti al
     gruppo e sui numeri della sua attività. La data te la diamo a Genova.
   </>,
   <>
-    <strong>Una mastermind con me</strong>, di circa due ore, tutta sulla tua azienda.
+    <strong>Un mastermind con me</strong>, di circa due ore, tutto sulla tua azienda.
   </>,
   <>
     <strong>L'analisi dei tuoi contenuti fatta da me</strong>, dopo l'evento.
@@ -116,8 +116,8 @@ const TICKETS: Ticket[] = [
     price: "771 €",
     features: [
       "Tutto quello che c'è nel biglietto Spada",
-      "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
-      "Una mastermind di circa due ore con Carlotta, sulla tua azienda",
+      "Il mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
+      "Un mastermind di circa due ore con Carlotta, sulla tua azienda",
       "L'analisi dei tuoi contenuti fatta da Carlotta, dopo l'evento",
       "Un regalo speciale che ti darò durante l'evento live",
     ],
@@ -289,7 +289,7 @@ const FAQS: Faq[] = [
           azienda.
         </p>
         <p>
-          <strong>Per la tua attività c'è la mastermind del biglietto Armatura</strong>, circa un
+          <strong>Per la tua attività c'è il mastermind del biglietto Armatura</strong>, circa un
           mese dopo l'evento.
         </p>
         <p>
@@ -634,7 +634,7 @@ export function VipA() {
 
         <Appear className="mt-14">
           <p className="text-center font-condensed text-xs uppercase tracking-[0.2em] text-ink/70 sm:text-sm">
-            Come funziona la mastermind del biglietto Armatura:
+            Come funziona il mastermind del biglietto Armatura:
           </p>
           <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
             <span
