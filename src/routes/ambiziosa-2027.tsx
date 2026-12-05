@@ -511,7 +511,7 @@ function TwoDays() {
                 <p>
                   Con 100 persone in sala il team non riuscirebbe a correggerne 100 diverse e io
                   preferisco prometterti solo quello che riesco a mantenere. Se vuoi che guardino
-                  proprio la tua, <strong>c'è la call del workbook del biglietto Spada</strong> (te
+                  proprio la tua, <strong>c'è la mastermind del biglietto Armatura</strong> (te
                   la spiego più giù).
                 </p>
               </div>
@@ -654,7 +654,8 @@ function SpeedDate() {
                   </p>
                   <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">
                     Al posto della solita serata libera, in cui ognuna finisce a cena con chi
-                    conosce già, <strong>alle 19:30 ci ritroveremo per lo speed date</strong>.
+                    conosce già, <strong>alle 19:30 ci ritroveremo per lo speed date</strong>. La
+                    consumazione al bistrot la paghi lì.
                   </p>
                 </div>
                 <p className="mt-5 text-[15px] leading-relaxed text-[#282828]/85 sm:text-base">

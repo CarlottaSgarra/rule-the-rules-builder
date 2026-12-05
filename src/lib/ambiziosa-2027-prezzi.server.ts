@@ -38,8 +38,8 @@ const TAG_GRUPPO: Record<Gruppo, string[]> = {
   ],
 };
 
-// Se un contatto ha più tag vale il gruppo con lo sconto più forte.
-const PRIORITA: Gruppo[] = ["clienti", "lista"];
+// Gruppi che si possono sbloccare scrivendo l'email nel popup della pagina: solo la lista d'attesa.
+const SBLOCCABILI_DA_EMAIL: Gruppo[] = ["lista"];
 
 // Sconti decisi da Andrea il 02/12/2026: base di calcolo = prezzo pieno, arrotondati all'euro.
 // Lista d'attesa: -20%. Clienti e partecipanti 2026: -50%.
@@ -73,7 +73,6 @@ const SCADENZA = Date.parse("2027-02-08T00:00:00+01:00");
 // Contatti finti per l'anteprima locale, usati solo quando manca SYSTEME_API_KEY e non siamo in produzione.
 const MOCK: Record<string, Gruppo> = {
   "test-lista@esempio.it": "lista",
-  "test-cliente@esempio.it": "clienti",
 };
 
 const isProd = process.env["NODE_ENV"] === "production";
@@ -101,7 +100,9 @@ export async function gruppoDaEmail(email: string): Promise<Gruppo | null> {
   const contatto = data.items?.find((c) => c.email?.toLowerCase() === e);
   if (!contatto) return null;
   const tags = new Set((contatto.tags ?? []).map((t) => (t.name ?? "").trim().toLowerCase()));
-  return PRIORITA.find((g) => TAG_GRUPPO[g].some((t) => tags.has(t.toLowerCase()))) ?? null;
+  // Dal 05/12/2026 (Carlotta) l'email sblocca solo i prezzi della lista d'attesa: lo sconto delle
+  // clienti si dà solo con il link personale (?accesso=... o checkout "clienti"), mai dal popup.
+  return SBLOCCABILI_DA_EMAIL.find((g) => TAG_GRUPPO[g].some((t) => tags.has(t.toLowerCase()))) ?? null;
 }
 
 /* ------------------------------------------------------------ Token firmato */

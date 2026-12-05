@@ -36,18 +36,15 @@ const VIP_ITEMS: React.ReactNode[] = [
   <>
     <strong>Tutti i miei corsi</strong>: Rule the Rules, Identity Code e The Content Playbook.
   </>,
-  <>
-    <strong>La call del workbook sulla tua attività</strong>, qualche giorno dopo l'evento.
-  </>,
 ];
 
+// Dal 05/12/2026 (Carlotta) la call del workbook non c'è più: sulla tua attività si lavora
+// nella mastermind dell'Armatura.
 const CALL_STEPS: React.ReactNode[] = [
-  <>Dopo Genova compili il workbook sulla tua attività.</>,
-  <>
-    Qualche giorno dopo l'evento lo riprendiamo insieme in call.
-  </>,
-  <>Il team lo corregge, ognuno per la sua parte.</>,
-  <>Torni al lavoro con il workbook della tua attività corretto.</>,
+  <>Dopo Genova riporti sulla tua attività quello che hai costruito nel weekend.</>,
+  <>Circa un mese dopo ci ritroviamo online, una sera di circa tre ore, con tutto il team.</>,
+  <>Correggiamo il progetto di ognuna, uno alla volta, davanti al gruppo e sui numeri della sua attività.</>,
+  <>Torni al lavoro con la tua attività corretta, pezzo per pezzo.</>,
 ];
 
 const PREMIUM_ITEMS: React.ReactNode[] = [
@@ -58,6 +55,16 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
     <strong>La mastermind online con tutto il mio team</strong>, circa un mese dopo l'evento: una
     sera di circa tre ore in cui correggiamo il progetto di ognuna, uno alla volta, davanti al
     gruppo e sui numeri della sua attività. La data te la diamo a Genova.
+  </>,
+  <>
+    <strong>Una mastermind con me</strong>, di circa due ore, tutta sulla tua azienda.
+  </>,
+  <>
+    <strong>L'analisi dei tuoi contenuti fatta da me</strong>, dopo l'evento.
+  </>,
+  <>
+    <strong>L'anello di Ambiziosa</strong>, un ricordo che ti resta per sempre (spoiler: sarà un
+    gioiello).
   </>,
 ];
 
@@ -81,7 +88,6 @@ const TICKETS: Ticket[] = [
     features: [
       "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica con la correzione del team",
       "Il workbook per gli appunti del sabato e il lavoro della domenica",
-      "Lo speed date del sabato sera",
       "Il gruppo WhatsApp riservato a chi ha il biglietto",
     ],
     cta: "Prendi il biglietto",
@@ -97,7 +103,6 @@ const TICKETS: Ticket[] = [
       "Un posto nelle prime file il sabato",
       "Le registrazioni degli interventi, per sempre",
       "Tutti i corsi di Carlotta",
-      "La call del workbook sulla tua attività, qualche giorno dopo l'evento, con la correzione del team",
     ],
     cta: "Prendi il biglietto",
     href: TICKET_LINKS.vip,
@@ -110,6 +115,9 @@ const TICKETS: Ticket[] = [
     features: [
       "Tutto quello che c'è nella Spada",
       "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
+      "Una mastermind di circa due ore con Carlotta, sulla tua azienda",
+      "L'analisi dei tuoi contenuti fatta da Carlotta, dopo l'evento",
+      "L'anello di Ambiziosa, un ricordo per sempre (spoiler: sarà un gioiello)",
     ],
     cta: "Prendi il biglietto",
     href: TICKET_LINKS.premium,
@@ -134,6 +142,11 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
         Scegli il tuo biglietto per <span className={GOLD}>Ambiziosa 2027</span>.
       </h2>
       <p className={`mt-6 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
+        Ogni imprenditrice ha dentro <strong>un'anima angelo e un'anima guerriera</strong>: quella
+        che vuole leggerezza, tempo e libertà e quella che tiene in piedi tutto. Per questo i
+        biglietti si chiamano Piuma, Spada e Armatura e ognuno ti dà un pezzo in più.
+      </p>
+      <p className={`mt-4 max-w-2xl ${c ? "mx-auto text-center" : ""} ${P_LIGHT}`}>
         I posti sono 100 in tutto: ho voluto un evento piccolo, così il mio team riesce a correggere
         il lavoro di tutti i gruppi e nessuna si perde in sala.
       </p>
@@ -182,7 +195,7 @@ const FAQS: Faq[] = [
         </p>
         <p>
           Lo speed date del sabato sera è al <strong>Mentelocale Bistrot di Palazzo Ducale</strong>,
-          in Piazza Matteotti 5: sono 15 minuti a piedi.
+          in Piazza Matteotti 5: sono 15 minuti a piedi. La consumazione la paghi lì.
         </p>
         <p>
           Sei nel pieno centro di Genova e la stazione più comoda è <strong>Genova Brignole</strong>
@@ -210,8 +223,8 @@ const FAQS: Faq[] = [
           azienda.
         </p>
         <p>
-          <strong>Per la tua attività c'è la call del workbook del biglietto Spada</strong>, qualche
-          giorno dopo l'evento.
+          <strong>Per la tua attività c'è la mastermind del biglietto Armatura</strong>, circa un
+          mese dopo l'evento.
         </p>
         <p>
           Con 100 persone in sala è il modo in cui ognuno del team riesce a correggere la sua parte
@@ -232,8 +245,7 @@ const FAQS: Faq[] = [
         </p>
         <p>
           Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
-          del tuo gruppo, più il workbook, lo
-          speed date e il gruppo WhatsApp con le altre partecipanti.
+          del tuo gruppo, più il workbook e il gruppo WhatsApp con le altre partecipanti.
         </p>
         <p>
           Se ti è più comodo, <strong>puoi anche pagarlo a rate</strong>.
@@ -456,7 +468,7 @@ export function VipA() {
             Solo per i biglietti Spada e Armatura
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Con Spada e Armatura il team lavora{" "}
+            Con l'Armatura il team lavora{" "}
             <span className="text-primary">sulla tua attività quando torni a casa</span>.
           </h2>
           <p className={`mt-6 ${P_DARK}`}>
@@ -499,7 +511,7 @@ export function VipA() {
         </div>
         <Appear className="mt-14">
           <p className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/70 sm:text-sm">
-            Come funziona la call del workbook:
+            Come funziona la mastermind dell'Armatura:
           </p>
           <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
             <span

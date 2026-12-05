@@ -8,14 +8,14 @@ import { cercaAccesso } from "@/lib/ambiziosa-2027-accesso";
 
 // Testi del popup (copywriter, controllati dal verificatore).
 export const COPY_PREZZI = {
-  pill: "In lista d'attesa o già mia cliente?",
-  title: "Già cliente o in lista d'attesa?",
-  body: "Scrivi l'email con cui sei in lista d'attesa o hai già acquistato da me: se c'è un'offerta per te, te la mostro qui.",
+  pill: "Sei in lista d'attesa?",
+  title: "Sei in lista d'attesa?",
+  body: "Scrivi l'email con cui ti sei iscritta alla lista d'attesa e qui sotto vedi i prezzi che ho riservato a te.",
   placeholder: "La tua email",
   submit: "Accedi all'offerta per te",
   loading: "Un attimo...",
   generic:
-    "Con questa email non vedo prezzi riservati, quindi valgono quelli qui sotto. Se pensi sia un errore, prova con l'altra email che usi o scrivimi a info@carlottasgarra.it.",
+    "Con questa email non risulti in lista d'attesa, quindi valgono i prezzi qui sotto. Se pensi sia un errore, prova con l'altra email che usi o scrivimi a info@carlottasgarra.it.",
   invalid: "Controlla l'email: forse c'è un errore di battitura.",
   error: "Qualcosa è andato storto. Riprova tra un attimo.",
   close: "Chiudi",
