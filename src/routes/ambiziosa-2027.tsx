@@ -35,7 +35,7 @@ import {
 import { createFileRoute } from "@tanstack/react-router";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
-import { ChevronLeft, ChevronRight, Mail } from "lucide-react";
+import { ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import carlottaTalking from "@/assets/carlotta-talking.jpg";
 import fotoLaboratorio from "@/assets/social-proof-10.jpg";
@@ -187,20 +187,91 @@ function Header() {
         </div>
       </header>
 
-      {/* Da telefono "Hai una domanda?" diventa un tondo in basso a sinistra. */}
-      <a
-        href="#domande"
-        data-flottante
-        aria-label="Hai una domanda?"
-        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-xl text-foreground shadow-lg transition-[opacity,transform] duration-300 md:hidden ${
-          roundVisible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
-        }`}
-        aria-hidden={!roundVisible}
-        tabIndex={roundVisible ? undefined : -1}
-      >
-        ?
-      </a>
+      {/* Da telefono "Hai una domanda?" diventa un tondo in basso a sinistra: toccandolo si apre il fumetto con WhatsApp ed email. */}
+      <DomandaMobile visible={roundVisible} />
     </>
+  );
+}
+
+function DomandaMobile({ visible }: { visible: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  // Si chiude toccando fuori o quando il tondo sparisce.
+  useEffect(() => {
+    if (!visible) setOpen(false);
+  }, [visible]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={ref}
+      data-flottante
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 transition-[opacity,transform] duration-300 md:hidden ${
+        visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+      aria-hidden={!visible}
+    >
+      {open ? (
+        <div
+          role="dialog"
+          aria-label="Hai una domanda?"
+          className="absolute bottom-full left-0 mb-3 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-primary/40 bg-secondary p-2 shadow-2xl"
+        >
+          <p className="px-4 pb-1 pt-3 font-condensed text-[11px] uppercase tracking-[0.16em] text-primary">
+            Hai una domanda?
+          </p>
+          <a
+            href={WHATSAPP_DOMANDE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] text-ink transition-colors hover:bg-ink/10"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white">
+              <IconaWhatsApp className="h-5 w-5" />
+            </span>
+            Scrivimi su WhatsApp
+          </a>
+          <a
+            href={EMAIL_DOMANDE}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] text-ink transition-colors hover:bg-ink/10"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/60 text-primary">
+              <Mail className="h-[18px] w-[18px]" aria-hidden />
+            </span>
+            Oppure mandami un'email
+          </a>
+          {/* Punta del fumetto verso il tondo */}
+          <span
+            className="absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-b border-r border-primary/40 bg-secondary"
+            aria-hidden
+          />
+        </div>
+      ) : null}
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Hai una domanda?"
+        aria-expanded={open}
+        tabIndex={visible ? undefined : -1}
+        className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-xl text-foreground shadow-lg"
+      >
+        {open ? <X className="h-5 w-5" aria-hidden /> : "?"}
+      </button>
+    </div>
   );
 }
 
