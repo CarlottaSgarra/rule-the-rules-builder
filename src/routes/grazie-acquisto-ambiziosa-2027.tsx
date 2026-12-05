@@ -277,7 +277,7 @@ function GrazieAcquistoAmbiziosa() {
                 </p>
                 <p>
                   <strong className="font-semibold text-foreground">Domenica dalle 9 alle 16</strong>: il laboratorio
-                  in gruppo, poi l'aperitivo con il team.
+                  in gruppo.
                 </p>
               </InfoCard>
             </Reveal>

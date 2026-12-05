@@ -328,7 +328,6 @@ const GIORNI = [
     data: "07",
     orari: [
       ["9-16", "Laboratorio"],
-      ["16", "Aperitivo"],
     ],
   },
 ];
@@ -500,7 +499,6 @@ function TwoDays() {
                 <strong>quello più convincente vince un premio</strong>.
               </p>
               <Ph dark>numero e grandezza dei gruppi, tempi della giornata e premio</Ph>
-              <p>E poi aperitivo, con me e con il team.</p>
               <div className="space-y-3 rounded-2xl bg-ink/10 p-5">
                 <p>
                   Una cosa te la dico subito:{" "}
@@ -752,9 +750,17 @@ function Footer() {
             Contatti
           </a>
         </nav>
-        <Ph kind="DA FORNIRE" dark className="mx-auto max-w-xl text-left">
-          ragione sociale, sede e partita IVA della società di Carlotta
-        </Ph>
+        <div className="space-y-1 text-xs text-ink/70">
+          <p className="font-semibold uppercase tracking-[0.16em] text-ink">C.S. ENDLESS GROUP SRL</p>
+          <p>P.iva: 14295170964</p>
+          <p>Viale Emilio Caldara 44 - Milano</p>
+          <p>
+            Email:{" "}
+            <a href="mailto:info@carlottasgarra.it" className="underline underline-offset-2">
+              info@carlottasgarra.it
+            </a>
+          </p>
+        </div>
         <Ph kind="DA APPROVARE" dark className="mx-auto max-w-xl text-left">
           I risultati raccontati in questa pagina vengono da percorsi diversi da Ambiziosa 2027 e
           dipendono dal lavoro di ognuna: non sono una garanzia di risultato.

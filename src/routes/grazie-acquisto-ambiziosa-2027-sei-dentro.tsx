@@ -45,7 +45,6 @@ const SABATO: Tappa[] = [
 ];
 const DOMENICA: Tappa[] = [
   { ora: "9:00", cosa: <>Laboratorio in gruppo, con il mio team che corregge il vostro lavoro</> },
-  { ora: "16:00", cosa: <>Aperitivo con il team</> },
 ];
 
 function Giorno({ giorno, data, tappe }: { giorno: string; data: string; tappe: Tappa[] }) {

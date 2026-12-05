@@ -120,8 +120,7 @@ function FilterBody() {
         <strong>il mio team correggerà tutto quello che costruisci</strong>.
       </p>
       <p>
-        <strong>Un proiettore, le slide e tanto lavoro</strong> (tipo università, ma con l'aperitivo
-        alla fine).
+        <strong>Un proiettore, le slide e tanto lavoro</strong> (tipo università).
       </p>
       <p>
         <strong>È pensato per chi ha già dei clienti</strong>, anche pochi, anche non tutti i mesi,
@@ -1637,9 +1636,6 @@ function Domenica() {
                 </li>
               ))}
             </ul>
-            <p className={`mt-8 ${P_LIGHT}`}>
-              Alle 16 chiudiamo con <strong>l'aperitivo tutte insieme</strong>.
-            </p>
           </Appear>
         </div>
       </div>

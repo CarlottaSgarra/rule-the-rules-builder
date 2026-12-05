@@ -1087,8 +1087,7 @@ const NET_BLOCKS: React.ReactNode[] = [
     non concorrenti regge con gruppi da circa 20
   </Ph>,
   <p key="e">
-    Il sabato sera ci sarà lo speed date e la domenica si chiuderà con l'aperitivo insieme a me e al
-    team.
+    Il sabato sera ci sarà lo speed date.
   </p>,
   <div key="f" className="space-y-4">
     <p>

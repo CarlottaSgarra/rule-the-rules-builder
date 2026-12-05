@@ -216,8 +216,7 @@ function VarianteBiglietto() {
                 <strong className="font-semibold text-foreground">Sabato 9:30-18</strong>, la formazione.
               </p>
               <p>
-                <strong className="font-semibold text-foreground">Domenica 9-16</strong>, il laboratorio e poi l'aperitivo
-                con il team.
+                <strong className="font-semibold text-foreground">Domenica 9-16</strong>, il laboratorio.
               </p>
             </Info>
             <Info icon={<Wine className="size-5" />} title="Speed date">

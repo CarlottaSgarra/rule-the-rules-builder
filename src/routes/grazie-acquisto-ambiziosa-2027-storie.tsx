@@ -126,8 +126,7 @@ function VarianteStorie() {
                 speed date dalle 19:30 al Mentelocale Bistrot di Palazzo Ducale.
               </p>
               <p>
-                <strong className="font-semibold text-foreground">Domenica 7 febbraio dalle 9 alle 16</strong>, poi
-                l'aperitivo con il team.
+                <strong className="font-semibold text-foreground">Domenica 7 febbraio dalle 9 alle 16</strong>, il laboratorio in gruppo.
               </p>
               <p>
                 Siamo da Space4Business, Viale Brigata Bisagno 2/25 (

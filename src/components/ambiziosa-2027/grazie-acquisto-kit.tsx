@@ -16,7 +16,7 @@ export const SPEED_DATE_MAPS_HREF = `https://www.google.com/maps/search/?api=1&q
 
 export const CALENDAR_TITLE = "Ambiziosa 2027 a Genova";
 export const CALENDAR_DETAILS =
-  "Sabato 9:30-18 formazione, dalle 19:30 speed date al Mentelocale Bistrot di Palazzo Ducale. Domenica 9-16 laboratorio, poi aperitivo con il team. Porta il computer.";
+  "Sabato 9:30-18 formazione, dalle 19:30 speed date al Mentelocale Bistrot di Palazzo Ducale. Domenica 9-16 laboratorio. Porta il computer.";
 export const GOOGLE_CALENDAR_URL = (() => {
   const params = new URLSearchParams({
     action: "TEMPLATE",

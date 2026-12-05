@@ -86,11 +86,10 @@ const TICKETS: Ticket[] = [
     features: [
       "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica con la correzione del team",
       "Il workbook per gli appunti del sabato e il lavoro della domenica",
-      "L'aperitivo della domenica",
       "Lo speed date del sabato sera",
       "Il gruppo WhatsApp riservato a chi ha il biglietto",
     ],
-    cta: "Prenota la Piuma",
+    cta: "Prendi il biglietto",
     href: TICKET_LINKS.standard,
   },
   {
@@ -105,7 +104,7 @@ const TICKETS: Ticket[] = [
       "Tutti i corsi di Carlotta",
       "La call del workbook sulla tua attività, qualche giorno dopo l'evento, con la correzione del team",
     ],
-    cta: "Prenota la Spada",
+    cta: "Prendi il biglietto",
     href: TICKET_LINKS.vip,
   },
   {
@@ -117,7 +116,7 @@ const TICKETS: Ticket[] = [
       "Tutto quello che c'è nella Spada",
       "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
     ],
-    cta: "Prenota l'Armatura",
+    cta: "Prendi il biglietto",
     href: TICKET_LINKS.premium,
     badge: "Solo 10 posti",
   },
@@ -205,7 +204,7 @@ const FAQS: Faq[] = [
     a: (
       <>
         <p>Il sabato dalle 9:30 alle 18, con lo speed date dalle 19:30.</p>
-        <p>La domenica dalle 9 alle 16, poi l'aperitivo con il team.</p>
+        <p>La domenica dalle 9 alle 16.</p>
       </>
     ),
   },
@@ -241,7 +240,7 @@ const FAQS: Faq[] = [
         </p>
         <p>
           Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
-          del tuo gruppo, più il workbook, l'aperitivo della domenica, lo
+          del tuo gruppo, più il workbook, lo
           speed date e il gruppo WhatsApp con le altre partecipanti.
         </p>
         <p>
@@ -1446,8 +1445,7 @@ export function LocationA() {
                     speed date dalle 19:30 a Palazzo Ducale, a 15 minuti a piedi
                   </>,
                   <>
-                    <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16,
-                    poi aperitivo con il team
+                    <span className="font-semibold">Domenica</span> · Laboratorio dalle 9 alle 16
                   </>,
                   <>
                     <span className="font-semibold">Dormire</span> · Hotel convenzionati:{" "}
@@ -1491,7 +1489,6 @@ function LocationB() {
       day: "Domenica 7 febbraio",
       stops: [
         { time: "9", what: "Laboratorio dalle 9 alle 16" },
-        { time: "16", what: "poi aperitivo con il team" },
       ],
     },
   ];
