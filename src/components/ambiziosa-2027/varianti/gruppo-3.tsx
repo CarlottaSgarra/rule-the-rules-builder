@@ -188,27 +188,40 @@ function RiquadroTeam() {
   );
 }
 
-// Loghi delle carte (Visa, Mastercard, American Express) e la riga sul pagamento a rate.
+// Loghi dei metodi di pagamento (Visa, Mastercard, American Express, PayPal, Klarna) e la riga sul pagamento a rate.
 function MetodiPagamento() {
-  const badge = "flex h-6 w-10 items-center justify-center rounded-[5px] border border-black/10 bg-white";
+  const badge = "flex h-5 w-[30px] items-center justify-center rounded-[4px] border border-black/10 bg-white";
   return (
     <div className="mt-4 flex flex-col items-center gap-2">
-      <div className="flex items-center gap-1.5" aria-label="Carte accettate: Visa, Mastercard, American Express">
+      <div className="flex flex-wrap items-center justify-center gap-1" aria-label="Carte accettate: Visa, Mastercard, American Express, PayPal, Klarna">
         <span className={badge} aria-hidden>
-          <svg viewBox="0 0 48 16" className="h-3 w-8">
+          <svg viewBox="0 0 48 16" className="h-2.5 w-[26px]">
             <text x="24" y="13" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fontWeight="900" fontStyle="italic" fill="#1a1f71">VISA</text>
           </svg>
         </span>
         <span className={badge} aria-hidden>
-          <svg viewBox="0 0 32 20" className="h-4 w-7">
+          <svg viewBox="0 0 32 20" className="h-3.5 w-6">
             <circle cx="12" cy="10" r="8" fill="#eb001b" />
             <circle cx="20" cy="10" r="8" fill="#f79e1b" />
             <path d="M16 3.07a8 8 0 0 1 0 13.86 8 8 0 0 1 0-13.86z" fill="#ff5f00" />
           </svg>
         </span>
         <span className={`${badge} !border-[#2e77bc] !bg-[#2e77bc]`} aria-hidden>
-          <svg viewBox="0 0 48 16" className="h-3 w-8">
+          <svg viewBox="0 0 48 16" className="h-2.5 w-[26px]">
             <text x="24" y="12.5" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="12" fontWeight="900" fill="#fff">AMEX</text>
+          </svg>
+        </span>
+        <span className={`${badge} !w-[40px]`} aria-hidden>
+          <svg viewBox="0 0 56 16" className="h-2.5 w-[35px]">
+            <text x="28" y="12.5" textAnchor="middle" fontFamily="Verdana, Arial, Helvetica, sans-serif" fontSize="13" fontWeight="700" fontStyle="italic">
+              <tspan fill="#003087">Pay</tspan>
+              <tspan fill="#009cde">Pal</tspan>
+            </text>
+          </svg>
+        </span>
+        <span className={`${badge} !w-[40px] !border-[#ffb3c7] !bg-[#ffb3c7]`} aria-hidden>
+          <svg viewBox="0 0 56 16" className="h-2.5 w-[35px]">
+            <text x="28" y="12.5" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="13" fontWeight="700" fill="#0b051d">Klarna.</text>
           </svg>
         </span>
       </div>
