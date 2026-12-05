@@ -1063,42 +1063,61 @@ function NetTitle({ dark = false, className = "" }: { dark?: boolean; className?
 const NET_BLOCKS: React.ReactNode[] = [
   <div key="a" className="space-y-4">
     <p>
-      Una partecipante di un mio percorso mi ha detto che la cosa più bella sono state le compagne
-      che ha trovato lì.
+      Una partecipante della <strong>prima edizione di Ambiziosa, quella del 2026</strong>, mi ha
+      detto che la cosa più bella sono state <strong>le compagne che ha trovato lì</strong>.
     </p>
-    <p>C'è un gruppo nato a uno dei miei primi percorsi che esiste ancora oggi.</p>
+    <p>
+      E c'è un gruppo nato a uno dei miei primi percorsi che{" "}
+      <strong>esiste ancora oggi</strong>.
+    </p>
   </div>,
-  <p key="b">Per questo ad Ambiziosa le altre partecipanti le conosci lavorandoci insieme.</p>,
+  <div key="z" className="space-y-4">
+    <p>
+      Negli altri eventi fare networking è <strong>quasi impossibile</strong>: ci sono{" "}
+      <strong>troppe persone</strong>, ti scambi due parole in pausa caffè e poi ognuna torna al
+      suo posto.
+    </p>
+    <p>
+      Non c'è mai un momento in cui{" "}
+      <strong>ti siedi a un tavolo e lavori davvero insieme alle altre</strong>, ed è proprio lì
+      che nascono i rapporti che restano.
+    </p>
+  </div>,
+  <p key="b">
+    Per questo ad Ambiziosa <strong>le altre partecipanti le conosci lavorandoci insieme</strong>.
+  </p>,
   <div key="c" className="space-y-4">
     <p>
-      Quando prenoti, ti chiederemo di rispondere a un quiz: ci serve per abbinarti alle
-      professioniste giuste per te.
+      Quando prenoti, ti chiederemo di rispondere a <strong>un quiz</strong>: ci serve per
+      abbinarti alle professioniste giuste per te.
     </p>
     <p>
-      Così la domenica lavorerai in un gruppo di imprenditrici con professioni diverse che si
-      completano, dove <strong>ognuna porta un punto di vista che tu non hai</strong>.
+      Così la domenica lavorerai in <strong>un gruppo di imprenditrici con professioni diverse</strong>{" "}
+      che si completano, dove <strong>ognuna porta un punto di vista che tu non hai</strong>.
     </p>
     <p>
-      Faremo il possibile perché nello stesso gruppo non ci siano tue concorrenti dirette (niente
-      due social media manager una accanto all'altra, per capirci).
+      Faremo il possibile perché nello stesso gruppo{" "}
+      <strong>non ci siano tue concorrenti dirette</strong> (niente due social media manager una
+      accanto all'altra, per capirci).
     </p>
   </div>,
   <p key="d">
-    I gruppi si formano dopo lo speed date del sabato sera e, se qualcuna resta fuori, ci pensa il
-    mio team a trovarle il posto giusto.
-  </p>,
-  <p key="e">
-    Il sabato sera ci sarà lo speed date.
+    I gruppi si formano <strong>dopo lo speed date del sabato sera</strong> e, se qualcuna resta
+    fuori, ci pensa il mio team a trovarle il posto giusto.
   </p>,
   <div key="f" className="space-y-4">
     <p>
       Prima ancora di partire, poi, entrerai nel{" "}
       <strong>gruppo WhatsApp riservato a chi ha il biglietto</strong>.
     </p>
-    <p>Lì ci si conosce prima dell'evento e magari ci si organizza per il viaggio e per dormire.</p>
+    <p>
+      Lì <strong>ci si conosce prima dell'evento</strong> e magari ci si organizza per il viaggio e
+      per dormire.
+    </p>
   </div>,
   <p key="g">
-    Il link del gruppo ti arriva subito dopo l'acquisto, nella pagina di conferma e nell'email.
+    Il link del gruppo ti arriva <strong>subito dopo l'acquisto</strong>, nella pagina di conferma
+    e nell'email.
   </p>,
 ];
 

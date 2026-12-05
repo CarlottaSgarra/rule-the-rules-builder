@@ -19,6 +19,9 @@ import {
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import carlottaChiusura from "@/assets/ambiziosa-carlotta-muro-web.jpg";
 import proof3 from "@/assets/social-proof-3.jpg";
+import sharonSpeaking from "@/assets/sharon-speaking.jpg";
+import fotoVito from "@/assets/vito-longo.webp";
+import fotoAndrea from "@/assets/andrea-bonomo.webp";
 
 /* Varianti delle sezioni 16, 17, 18, 19, 21 e 22. Copy identico a src/routes/ambiziosa-2027.tsx:
    cambia solo l'impaginazione. */
@@ -81,7 +84,7 @@ type Ticket = {
 const TICKETS: Ticket[] = [
   {
     n: "01",
-    name: "Piuma",
+    name: "Biglietto Piuma",
     full: "357 €",
     price: "321 €",
     features: [
@@ -94,7 +97,7 @@ const TICKETS: Ticket[] = [
   },
   {
     n: "02",
-    name: "Spada",
+    name: "Biglietto Spada",
     full: "427 €",
     price: "384 €",
     features: [
@@ -108,7 +111,7 @@ const TICKETS: Ticket[] = [
   },
   {
     n: "03",
-    name: "Armatura",
+    name: "Biglietto Armatura",
     full: "857 €",
     price: "771 €",
     features: [
@@ -238,7 +241,7 @@ const FAQS: Faq[] = [
       <>
         <p>Facciamo due conti insieme.</p>
         <p>
-          Con la Piuma, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
+          Con il biglietto Piuma, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
           <strong>hai un sabato intero di formazione con me, Sharon, Vito, Matteo e Andrea</strong>:
           identità, contenuti, ads, fisco, offerte, funnel, team e previsionale.
         </p>
@@ -462,17 +465,43 @@ function Signature({ dark = true, className = "" }: { dark?: boolean; className?
 
 /* ============================================================ 16. VIP e Premium */
 
+// Mastermind del biglietto Armatura (dal 05/12/2026): figurina della partecipante al centro e,
+// sotto, le foto tonde del team collegate a lei. La card del biglietto Spada è stata tolta per
+// dare tutto il peso all'Armatura.
+const MASTERMIND_TEAM: { name: string; photo?: string; pos?: string }[] = [
+  { name: "Carlotta", photo: carlottaPointing, pos: "50% 25%" },
+  { name: "Sharon", photo: sharonSpeaking, pos: "35% 40%" },
+  { name: "Vito", photo: fotoVito, pos: "50% 35%" },
+  { name: "Andrea", photo: fotoAndrea, pos: "50% 35%" },
+  { name: "Matteo" },
+];
+
+function FigurinaTu() {
+  return (
+    <div className="flex flex-col items-center">
+      <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-primary bg-primary/10 shadow-[0_0_60px_-10px_hsl(var(--primary)/0.6)] sm:h-36 sm:w-36">
+        <svg viewBox="0 0 64 64" className="h-16 w-16 text-primary sm:h-20 sm:w-20" aria-hidden>
+          <circle cx="32" cy="20" r="11" fill="currentColor" />
+          <path d="M10 58c0-13 10-22 22-22s22 9 22 22z" fill="currentColor" />
+        </svg>
+      </div>
+      <p className="mt-4 font-condensed text-sm uppercase tracking-[0.2em] text-ink">
+        Tu, con la tua attività
+      </p>
+    </div>
+  );
+}
+
 export function VipA() {
-  // I due biglietti fianco a fianco e la call come percorso orizzontale (striscia di foto tolta il 03/12: le foto stanno già nello speed date).
   return (
     <section className="bg-secondary py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
-        <Appear className="max-w-3xl">
+        <Appear className="mx-auto max-w-3xl text-center">
           <p className="font-condensed text-xs uppercase tracking-[0.25em] text-primary sm:text-sm">
-            Solo per i biglietti Spada e Armatura
+            Solo per il biglietto Armatura
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Con l'Armatura il team lavora{" "}
+            Con il biglietto Armatura il team lavora{" "}
             <span className="text-primary">sulla tua attività quando torni a casa</span>.
           </h2>
           <p className={`mt-6 ${P_DARK}`}>
@@ -483,39 +512,60 @@ export function VipA() {
             perché è lì che ti vengono i primi dubbi.
           </p>
         </Appear>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {[
-            { title: <>Con il biglietto Spada</>, items: VIP_ITEMS },
-            {
-              title: (
-                <>
-                  Con il biglietto Armatura, <span className="text-primary">solo 10 posti</span>
-                </>
-              ),
-              items: PREMIUM_ITEMS,
-            },
-          ].map((b, bi) => (
-            <Appear key={bi}>
-              <div
-                className={`h-full rounded-[2rem] p-6 sm:p-8 ${bi === 0 ? "bg-ink/[0.06]" : "border border-primary/50"}`}
-              >
-                <h3 className="font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">
-                  {b.title}
-                </h3>
-                <ul className={`mt-6 space-y-4 ${P_DARK}`}>
-                  {b.items.map((it, i) => (
-                    <li key={i} className="border-t border-ink/10 pt-4">
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Appear>
-          ))}
-        </div>
+
+        <Appear className="mt-14 flex flex-col items-center">
+          <FigurinaTu />
+          <span className="h-12 w-px bg-primary/50" aria-hidden />
+          <div className="relative w-full max-w-3xl">
+            <span
+              className="absolute left-[10%] right-[10%] top-0 hidden h-px bg-primary/50 sm:block"
+              aria-hidden
+            />
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-6 sm:grid sm:grid-cols-5 sm:gap-0">
+              {MASTERMIND_TEAM.map((p) => (
+                <li key={p.name} className="flex flex-col items-center">
+                  <span className="hidden h-6 w-px bg-primary/50 sm:block" aria-hidden />
+                  {p.photo ? (
+                    <img
+                      src={p.photo}
+                      alt={p.name}
+                      loading="lazy"
+                      className="h-20 w-20 rounded-full border-2 border-primary/60 object-cover sm:h-24 sm:w-24"
+                      style={{ objectPosition: p.pos }}
+                    />
+                  ) : (
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-primary/60 bg-ink/[0.06] font-display text-3xl text-primary sm:h-24 sm:w-24">
+                      {p.name[0]}
+                    </span>
+                  )}
+                  <span className="mt-3 text-sm text-ink/80">{p.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-8 text-center font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">
+            Mastermind di gruppo <span className="text-primary">con me e il mio team</span>
+          </p>
+        </Appear>
+
+        <Appear className="mx-auto mt-14 max-w-3xl">
+          <div className="rounded-[2rem] border border-primary/50 p-6 sm:p-8">
+            <h3 className="font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">
+              Con il biglietto Armatura, <span className="text-primary">solo 10 posti</span>
+            </h3>
+            <ul className={`mt-6 space-y-4 ${P_DARK}`}>
+              {PREMIUM_ITEMS.map((it, i) => (
+                <li key={i} className="border-t border-ink/10 pt-4">
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Appear>
+
         <Appear className="mt-14">
-          <p className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/70 sm:text-sm">
-            Come funziona la mastermind dell'Armatura:
+          <p className="text-center font-condensed text-xs uppercase tracking-[0.2em] text-ink/70 sm:text-sm">
+            Come funziona la mastermind del biglietto Armatura:
           </p>
           <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
             <span
@@ -533,7 +583,7 @@ export function VipA() {
           </ol>
         </Appear>
         <div className="mt-14">
-          <BookCta dark align="left" />
+          <BookCta dark />
         </div>
       </div>
     </section>
