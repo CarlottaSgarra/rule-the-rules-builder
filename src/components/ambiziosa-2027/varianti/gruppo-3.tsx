@@ -49,7 +49,7 @@ const CALL_STEPS: React.ReactNode[] = [
 
 const PREMIUM_ITEMS: React.ReactNode[] = [
   <>
-    <strong>Tutto quello che c'è nella Spada.</strong>
+    <strong>Tutto quello che c'è nel biglietto Spada.</strong>
   </>,
   <>
     <strong>La mastermind online con tutto il mio team</strong>, circa un mese dopo l'evento: una
@@ -98,7 +98,7 @@ const TICKETS: Ticket[] = [
     full: "427 €",
     price: "384 €",
     features: [
-      "Tutto quello che c'è nella Piuma",
+      "Tutto quello che c'è nel biglietto Piuma",
       "Un posto nelle prime file il sabato",
       "Le registrazioni degli interventi, per sempre",
       "Tutti i corsi di Carlotta",
@@ -112,7 +112,7 @@ const TICKETS: Ticket[] = [
     full: "857 €",
     price: "771 €",
     features: [
-      "Tutto quello che c'è nella Spada",
+      "Tutto quello che c'è nel biglietto Spada",
       "La mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
       "Una mastermind di circa due ore con Carlotta, sulla tua azienda",
       "L'analisi dei tuoi contenuti fatta da Carlotta, dopo l'evento",
