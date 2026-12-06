@@ -1545,11 +1545,10 @@ function BuildA() {
 
 // Il concept di Carlotta: ogni imprenditrice ha un'anima da guerriera e una da angelo.
 // Riquadro con una foto a sinistra e una a destra e una freccia doppia in mezzo.
-const ANIME: { nome: string; foto: string; pos: string; testo: React.ReactNode }[] = [
+const ANIME: { nome: string; foto: string; testo: React.ReactNode }[] = [
   {
     nome: "La guerriera",
     foto: fotoGuerriera,
-    pos: "50% 30%",
     testo: (
       <>
         È quella che <strong>trova clienti, vende, risponde ai messaggi dal letto</strong> e regge
@@ -1560,7 +1559,6 @@ const ANIME: { nome: string; foto: string; pos: string; testo: React.ReactNode }
   {
     nome: "L'angelo",
     foto: fotoAngelo,
-    pos: "60% 30%",
     testo: (
       <>
         È quella che vorrebbe <strong>vivere bene, avere del tempo per sé</strong> e restare se
@@ -1598,20 +1596,29 @@ export function DueAnime() {
             problema arriva quando una prende tutto lo spazio e l'altra sparisce.
           </p>
         </Appear>
-        <Appear className="mt-12">
+        <Appear className="mx-auto mt-12 max-w-4xl">
           <div className="relative grid gap-4 rounded-[2rem] bg-card p-4 sm:p-6 md:grid-cols-2 md:gap-6">
             {ANIME.map((a, i) => (
               <figure
                 key={a.nome}
-                className={`overflow-hidden rounded-[1.5rem] bg-background ${i === 1 ? "order-3 md:order-none" : ""}`}
+                className={`rounded-[1.5rem] bg-background ${i === 1 ? "order-3 md:order-none" : ""}`}
               >
-                <img
-                  src={a.foto}
-                  alt={`Carlotta: ${a.nome.toLowerCase()}`}
-                  loading="lazy"
-                  className="h-72 w-full object-cover sm:h-96"
-                  style={{ objectPosition: a.pos }}
-                />
+                {/* Foto intera, senza ritaglio: deve vedersi bene che sono la guerriera e l'angelo. */}
+                <div className="relative">
+                  <img
+                    src={a.foto}
+                    alt={`Carlotta: ${a.nome.toLowerCase()}`}
+                    loading="lazy"
+                    width={1200}
+                    height={1800}
+                    className="aspect-[2/3] h-auto w-full rounded-t-[1.5rem] object-cover"
+                  />
+                  {i === 0 && (
+                    <div className="pointer-events-none absolute -right-3 top-1/2 z-10 hidden h-20 w-20 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border-2 border-primary bg-background shadow-xl md:flex">
+                      <FrecciaDoppia />
+                    </div>
+                  )}
+                </div>
                 <figcaption className="p-6 sm:p-8">
                   <p className="font-display text-3xl leading-tight tracking-tight text-foreground">
                     {a.nome}
@@ -1624,9 +1631,6 @@ export function DueAnime() {
               <div className="relative z-10 flex h-16 w-16 rotate-90 items-center justify-center rounded-full border-2 border-primary bg-background shadow-xl">
                 <FrecciaDoppia />
               </div>
-            </div>
-            <div className="pointer-events-none absolute left-1/2 top-[13.5rem] hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary bg-background shadow-xl md:flex">
-              <FrecciaDoppia />
             </div>
           </div>
         </Appear>
