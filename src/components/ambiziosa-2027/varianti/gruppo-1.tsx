@@ -17,8 +17,8 @@ import {
   type VariantSection,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
-import fotoGuerriera from "@/assets/carlotta-talking.jpg";
-import fotoAngelo from "@/assets/ambiziosa-anima-angelo.jpg";
+import fotoGuerriera from "@/assets/ambiziosa-guerriera.jpg";
+import fotoAngelo from "@/assets/ambiziosa-angelo.jpg";
 import fotoDomenica from "@/assets/domenica-lavoro-gruppo.webp";
 import fotoVito from "@/assets/vito-longo.webp";
 import fotoAndrea from "@/assets/andrea-bonomo.webp";
@@ -1549,7 +1549,7 @@ const ANIME: { nome: string; foto: string; pos: string; testo: React.ReactNode }
   {
     nome: "La guerriera",
     foto: fotoGuerriera,
-    pos: "60% 30%",
+    pos: "50% 30%",
     testo: (
       <>
         È quella che <strong>trova clienti, vende, risponde ai messaggi dal letto</strong> e regge
@@ -1560,7 +1560,7 @@ const ANIME: { nome: string; foto: string; pos: string; testo: React.ReactNode }
   {
     nome: "L'angelo",
     foto: fotoAngelo,
-    pos: "50% 20%",
+    pos: "60% 30%",
     testo: (
       <>
         È quella che vorrebbe <strong>vivere bene, avere del tempo per sé</strong> e restare se
