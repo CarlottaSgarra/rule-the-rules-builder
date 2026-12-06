@@ -5,8 +5,6 @@ import {
   GoldButton,
   P_LIGHT,
   Ph,
-  PlayCircle,
-  PRESENTATION_VIDEO_EMBED,
   useInView,
   useIsDesktop,
   useReducedMotion,
@@ -272,50 +270,6 @@ function DomandaMobile({ visible }: { visible: boolean }) {
         {open ? <X className="h-5 w-5" aria-hidden /> : "?"}
       </button>
     </div>
-  );
-}
-
-/* ---------------------------------------------------------------- 2. Video di presentazione */
-
-function VideoIntro() {
-  // Variante 3A: la fascia scura dell'hero continua dietro la parte alta del video, il testo sta sul chiaro.
-  return (
-    <section className="relative bg-background">
-      {/* La fascia scura copre solo la parte alta del video: il testo sta sempre tutto sul chiaro. */}
-      <div className="absolute inset-x-0 top-0 h-32 bg-secondary sm:h-40" aria-hidden />
-      <div className="relative mx-auto max-w-6xl px-5 pb-4 sm:pb-6">
-        <div className="grid gap-8 md:grid-cols-[0.75fr_1.25fr] md:items-start md:gap-12">
-          <Appear className="pt-6 md:order-2">
-            <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-secondary shadow-2xl ring-4 ring-primary/60">
-              {PRESENTATION_VIDEO_EMBED ? (
-                <iframe
-                  src={PRESENTATION_VIDEO_EMBED}
-                  title="Video di presentazione di Ambiziosa 2027"
-                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full"
-                />
-              ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 sm:gap-5">
-                  <PlayCircle />
-                  <Ph kind="DA FORNIRE" dark className="max-w-md text-xs sm:text-sm">
-                    video di presentazione orizzontale 16:9, montato da Thomas
-                  </Ph>
-                </div>
-              )}
-            </div>
-          </Appear>
-          <Appear className="md:order-1 md:pt-52">
-            <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
-              Prima di tutto, <span className={GOLD}>guarda questo video</span>.
-            </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
-              Ti racconto cosa faremo a Genova e perché ho deciso di farlo così.
-            </p>
-          </Appear>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -856,7 +810,6 @@ function Ambiziosa2027() {
       <Header />
       <main>
         <Hero />
-        <VideoIntro />
         <AfterA />
         <FilterA />
         <DueAnime />
