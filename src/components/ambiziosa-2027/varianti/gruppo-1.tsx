@@ -619,7 +619,7 @@ const STAIRS_UP = [
 // Chi parla in ogni tappa: cerchietto con la foto (o le iniziali finché manca) e ruolo.
 type Relatore = { nome: string; ruolo: string; foto?: string };
 const R_CARLOTTA: Relatore = { nome: "Carlotta Sgarra", ruolo: "Fondatrice", foto: avatarCarlotta };
-const R_SHARON: Relatore = { nome: "Sharon", ruolo: "Contenuti e organico", foto: avatarSharon };
+const R_SHARON: Relatore = { nome: "Sharon Convertino", ruolo: "Contenuti e organico", foto: avatarSharon };
 const R_VITO: Relatore = { nome: "Vito Longo", ruolo: "Ads", foto: fotoVito };
 const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci", foto: fotoAndrea };
 const RELATORI_TAPPE: Relatore[][] = [

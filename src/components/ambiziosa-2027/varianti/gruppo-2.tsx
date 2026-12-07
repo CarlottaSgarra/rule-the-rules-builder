@@ -182,7 +182,7 @@ const TEAM: {
   photoPos?: string;
 }[] = [
   {
-    name: "Sharon",
+    name: "Sharon Convertino",
     role: "Contenuti e organico",
     line: "Ti mostra dal vivo come si costruisce una strategia di contenuti tua per crescere in organico.",
     bio: "Content creation expert: segue strategia, riprese, montaggio e identità dei contenuti. Ti aiuta a creare quello che le altre non hanno il coraggio di pubblicare.",
