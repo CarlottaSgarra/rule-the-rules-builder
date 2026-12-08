@@ -234,8 +234,8 @@ export function StorieInstagram() {
             Prima di tutto, <span className={GOLD}>guarda queste storie</span>.
           </h2>
           <p className={`mt-4 ${P_LIGHT}`}>
-            Ti racconto <strong>cosa faremo a Genova</strong> e perché ho deciso di farlo così.
-            Toccale e parte tutto, audio compreso.
+            Perché dovresti partecipare ad <strong>Ambiziosa 2027</strong>? Te lo spiego nelle storie
+            qui sotto. <strong>Guardale, mi raccomando.</strong>
           </p>
         </Appear>
 
