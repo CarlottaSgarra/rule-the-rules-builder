@@ -9,15 +9,16 @@ import { Appear, GOLD, P_LIGHT, useReducedMotion } from "@/components/ambiziosa-
    - Al clic: la prima storia a schermo intero con l'audio già attivo. Clic a destra = avanti
      (la storia appena vista scivola in fondo al mazzo), clic a sinistra = indietro, in loop.
      Finito un video si passa da soli al successivo. X in alto (o Esc) per uscire.
-   SEGNAPOSTO: i video in public/ambiziosa-2027-prova/ sono finti (foto di Carlotta con un tono).
-   Quando arrivano quelli veri basta sostituire i file (verticali 9:16, mp4) o cambiare STORIE. */
+   I video sono le 8 storie di Carlotta su Ambiziosa 2027 (scaricate da Andrea l'08/12/2026, in ordine:
+   storia-1 "Ambiziosa 2027 è qui" ... storia-8 sconto clienti e lista d'attesa), in public/ambiziosa-2027-prova/.
+   Nel ventaglio della pagina si vedono le prime tre; la prima gira muta con anteprima.mp4 (5 secondi, leggera). */
 
 type Storia = { video: string; poster: string };
-const STORIE: Storia[] = [
-  { video: "/ambiziosa-2027-prova/storia-1.mp4", poster: "/ambiziosa-2027-prova/storia-1.jpg" },
-  { video: "/ambiziosa-2027-prova/storia-2.mp4", poster: "/ambiziosa-2027-prova/storia-2.jpg" },
-  { video: "/ambiziosa-2027-prova/storia-3.mp4", poster: "/ambiziosa-2027-prova/storia-3.jpg" },
-];
+const STORIE: Storia[] = Array.from({ length: 8 }, (_, i) => ({
+  video: `/ambiziosa-2027-prova/storia-${i + 1}.mp4`,
+  poster: `/ambiziosa-2027-prova/storia-${i + 1}.jpg`,
+}));
+const ANTEPRIMA = "/ambiziosa-2027-prova/anteprima.mp4";
 const N = STORIE.length;
 
 // Posizione nel ventaglio della pagina: 0 davanti, 1 a destra dietro, 2 a sinistra dietro.
@@ -39,11 +40,13 @@ function stileMazzo(pos: number): React.CSSProperties {
     { x: 9, s: 0.9, o: 0.55 },
     { x: 17, s: 0.8, o: 0.3 },
   ];
+  // Dalla quarta in poi le storie stanno nascoste in fondo al mazzo.
+  const nascosta = pos >= passi.length;
   const p = passi[Math.min(pos, passi.length - 1)] ?? passi[0]!;
   return {
     transform: `translateX(${p.x}%) scale(${p.s})`,
-    opacity: p.o,
-    zIndex: 30 - pos * 10,
+    opacity: nascosta ? 0 : p.o,
+    zIndex: Math.max(1, 30 - pos * 10),
   };
 }
 
@@ -270,7 +273,7 @@ export function StorieInstagram() {
                 </span>
               </>
             )}
-            {STORIE.map((s, i) => (
+            {STORIE.slice(0, 3).map((s, i) => (
               <span
                 key={s.video}
                 className="absolute inset-0 block overflow-hidden rounded-[1.4rem] border-[3px] border-background bg-secondary shadow-2xl"
@@ -282,7 +285,7 @@ export function StorieInstagram() {
               >
                 {i === 0 && montato && !ridotto ? (
                   <video
-                    src={s.video}
+                    src={ANTEPRIMA}
                     poster={s.poster}
                     muted
                     autoPlay
