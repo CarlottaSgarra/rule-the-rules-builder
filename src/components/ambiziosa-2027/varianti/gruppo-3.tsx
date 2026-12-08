@@ -479,7 +479,11 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
   return (
     <div className={`space-y-5 ${dark ? P_DARK : P_LIGHT}`}>
       <p>
-        Perché ogni settimana parlo con clienti che hanno{" "}
+        L'anno scorso ho lanciato <strong>Ambiziosa per la prima volta</strong> ed è diventato{" "}
+        <strong>il mio evento live esclusivo</strong>.
+      </p>
+      <p>
+        E ho deciso di rifarlo perché ogni settimana parlo con clienti che hanno{" "}
         <strong>l'ambizione di diventare imprenditrici</strong>, ma non sanno da dove cominciare.
       </p>
       <p>
@@ -1811,7 +1815,7 @@ function ClosingA() {
       </div>
       <Appear className="px-5 py-16 sm:px-10 sm:py-24 md:px-14 lg:px-20">
         <h2 className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-5xl">
-          Perché ho deciso di rifare <span className="text-primary">Ambiziosa</span>?
+          Perché ho deciso di fare una seconda edizione di <span className="text-primary">Ambiziosa</span>?
         </h2>
         <div className="mt-8">
           <ClosingText />
@@ -1829,7 +1833,7 @@ export function ClosingB() {
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="font-display text-[2.6rem] leading-[1.02] tracking-tight text-foreground sm:text-7xl lg:text-8xl">
-            Perché ho deciso di rifare <span className={GOLD}>Ambiziosa</span>?
+            Perché ho deciso di fare una seconda edizione di <span className={GOLD}>Ambiziosa</span>?
           </h2>
         </Appear>
         {/* Da telefono: testo, foto, firma. Da computer la foto sta a destra su tutta l'altezza. */}
