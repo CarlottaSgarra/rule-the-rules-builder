@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Appear, GOLD, P_LIGHT, useReducedMotion } from "@/components/ambiziosa-2027/kit";
 
-/* Storie Instagram al posto del video di presentazione (PROVA, dal 08/12/2026, solo su /ambiziosa-2027-prova).
+/* Storie Instagram al posto del video di presentazione (dal 08/12/2026): su /ambiziosa-2027 (live),
+   /ambiziosa-2027-prova e /ambiziosa-2027-storie (solo la sezione).
    - Nella pagina: tre storie sovrapposte a ventaglio. Al passaggio del mouse il ventaglio si apre un po'
      e intorno gira un alone che invita a cliccare.
    - Al clic: la prima storia a schermo intero con l'audio già attivo. Clic a destra = avanti
@@ -37,8 +38,8 @@ function stileVentaglio(pos: number, aperto: boolean): React.CSSProperties {
 function stileMazzo(pos: number): React.CSSProperties {
   const passi = [
     { x: 0, s: 1, o: 1 },
-    { x: 9, s: 0.9, o: 0.55 },
-    { x: 17, s: 0.8, o: 0.3 },
+    { x: 18, s: 0.9, o: 0.55 },
+    { x: 34, s: 0.8, o: 0.3 },
   ];
   // Dalla quarta in poi le storie stanno nascoste in fondo al mazzo.
   const nascosta = pos >= passi.length;
@@ -147,7 +148,7 @@ export function StorieInstagram() {
         <X className="h-6 w-6" aria-hidden />
       </button>
 
-      <div className="relative aspect-[9/16] h-[min(92dvh,calc(100vw*16/9))] max-w-full sm:-translate-x-[6%]">
+      <div className="relative aspect-[9/16] h-[min(92dvh,calc(100vw*16/9))] max-w-full sm:-translate-x-[7%]">
         {STORIE.map((s, i) => {
           const pos = (i - attuale + N) % N;
           return (
@@ -192,14 +193,32 @@ export function StorieInstagram() {
           type="button"
           onClick={indietro}
           aria-label="Storia precedente"
-          className="absolute inset-y-0 left-0 z-30 w-1/3 cursor-w-resize"
+          className="absolute inset-y-0 left-0 z-30 w-1/3 cursor-pointer focus:outline-none"
         />
         <button
           type="button"
           onClick={avanti}
           aria-label="Storia successiva"
-          className="absolute inset-y-0 right-0 z-30 w-2/3 cursor-e-resize"
+          className="absolute inset-y-0 right-0 z-30 w-2/3 cursor-pointer focus:outline-none"
         />
+
+        {/* Frecce fuori dalle storie (da tablet in su; sul telefono si tocca la storia) */}
+        <button
+          type="button"
+          onClick={indietro}
+          aria-label="Storia precedente"
+          className="absolute left-0 top-1/2 z-40 hidden h-12 w-12 -translate-x-[calc(100%+1.5rem)] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:flex"
+        >
+          <ChevronLeft className="h-7 w-7" aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={avanti}
+          aria-label="Storia successiva"
+          className="absolute left-[134%] top-1/2 z-40 hidden h-12 w-12 -translate-y-1/2 translate-x-6 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:flex"
+        >
+          <ChevronRight className="h-7 w-7" aria-hidden />
+        </button>
 
         {senzaAudio && (
           <button

@@ -31,6 +31,7 @@ import {
   VipA,
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
+import { StorieInstagram } from "@/components/ambiziosa-2027/storie-instagram";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
@@ -810,6 +811,7 @@ function Ambiziosa2027() {
       <Header />
       <main>
         <Hero />
+        <StorieInstagram />
         <AfterA />
         <FilterA />
         <DueAnime />
