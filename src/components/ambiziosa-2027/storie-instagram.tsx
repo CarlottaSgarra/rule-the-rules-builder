@@ -234,8 +234,10 @@ export function StorieInstagram() {
             Prima di tutto, <span className={GOLD}>guarda queste storie</span>.
           </h2>
           <p className={`mt-4 ${P_LIGHT}`}>
+            {/* Su desktop le storie stanno a fianco del testo, su telefono sotto. */}
             Perché dovresti partecipare ad <strong>Ambiziosa 2027</strong>? Te lo spiego nelle storie
-            qui sotto. <strong>Guardale, mi raccomando.</strong>
+            che trovi <span className="md:hidden">qui sotto</span>
+            <span className="hidden md:inline">qui a fianco</span>. <strong>Guardale, mi raccomando.</strong>
           </p>
         </Appear>
 
