@@ -8,8 +8,9 @@ import { Appear, GOLD, P_LIGHT, useReducedMotion } from "@/components/ambiziosa-
    - Nella pagina: tre storie sovrapposte a ventaglio. Al passaggio del mouse il ventaglio si apre un po'
      e intorno gira un alone che invita a cliccare.
    - Al clic: la prima storia a schermo intero con l'audio già attivo. Clic a destra = avanti
-     (la storia appena vista scivola in fondo al mazzo), clic a sinistra = indietro, in loop.
-     Finito un video si passa da soli al successivo. X in alto (o Esc) per uscire.
+     e clic a sinistra = indietro, con cambio immediato come su Instagram, in loop. Tieni premuto = pausa.
+     Trascinando la storia verso il basso (o rotella giù) si chiude; anche X in alto o Esc.
+     Finito un video si passa da soli al successivo. Si scaricano in anticipo la storia attiva e la successiva.
    I video sono le 8 storie di Carlotta su Ambiziosa 2027 (scaricate da Andrea l'08/12/2026, in ordine:
    storia-1 "Ambiziosa 2027 è qui" ... storia-8 sconto clienti e lista d'attesa), in public/ambiziosa-2027-prova/.
    Nel ventaglio della pagina si vedono le prime tre; la prima gira muta con anteprima.mp4 (5 secondi, leggera). */
@@ -56,27 +57,51 @@ export function StorieInstagram() {
   const [sopra, setSopra] = useState(false);
   const [aperto, setAperto] = useState(false);
   const [attuale, setAttuale] = useState(0);
-  const [progresso, setProgresso] = useState(0);
   const [senzaAudio, setSenzaAudio] = useState(false);
   const [montato, setMontato] = useState(false);
+  const [vista, setVista] = useState(false);
   const video = useRef<(HTMLVideoElement | null)[]>([]);
+  const barre = useRef<(HTMLDivElement | null)[]>([]);
+  const sezione = useRef<HTMLElement | null>(null);
+  const sfondo = useRef<HTMLDivElement | null>(null);
+  const pannello = useRef<HTMLDivElement | null>(null);
+  // Gesti sul pannello: trascinamento verso il basso per chiudere, tieni premuto per mettere in pausa.
+  const gesto = useRef({ x: 0, y: 0, attivo: false, trascina: false, tenuto: false, timer: 0 });
+  const ignoraClic = useRef(false);
 
   useEffect(() => setMontato(true), []);
+
+  // Quando la sezione arriva vicino allo schermo si comincia a scaricare la prima storia,
+  // così al clic parte subito.
+  useEffect(() => {
+    const el = sezione.current;
+    if (!el) return;
+    const oss = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setVista(true);
+          oss.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    oss.observe(el);
+    return () => oss.disconnect();
+  }, []);
 
   // Fa partire la storia i (con l'audio) e ferma le altre. Va chiamata dentro il clic,
   // così il browser lascia partire l'audio.
   const avvia = useCallback((i: number) => {
     video.current.forEach((v, k) => {
-      if (v && k !== i) {
-        v.pause();
-        v.currentTime = 0;
-      }
+      if (v && k !== i && !v.paused) v.pause();
     });
     const v = video.current[i];
     setAttuale(i);
-    setProgresso(0);
+    barre.current.forEach((b, k) => {
+      if (b) b.style.width = k < i ? "100%" : "0%";
+    });
     if (!v) return;
-    v.currentTime = 0;
+    if (v.currentTime > 0) v.currentTime = 0;
     v.muted = false;
     v.play()
       .then(() => setSenzaAudio(false))
@@ -92,14 +117,113 @@ export function StorieInstagram() {
     setAperto(true);
     avvia(0);
   };
+  const azzeraGesto = () => {
+    const p = pannello.current;
+    const f = sfondo.current;
+    if (p) {
+      p.style.transition = "";
+      p.style.transform = "";
+    }
+    if (f) f.style.opacity = "";
+  };
   const chiudi = useCallback(() => {
     setAperto(false);
     video.current.forEach((v) => v?.pause());
+    window.setTimeout(azzeraGesto, 320);
   }, []);
+  // Chiusura con la storia che scivola giù, come su Instagram.
+  const chiudiGiu = useCallback(() => {
+    const p = pannello.current;
+    const f = sfondo.current;
+    if (p && !ridotto) {
+      p.style.transition = "transform 240ms ease-in";
+      p.style.transform = "translateY(105dvh) scale(0.85)";
+    }
+    if (f) {
+      f.style.transition = "opacity 240ms ease-in";
+      f.style.opacity = "0";
+    }
+    window.setTimeout(chiudi, ridotto ? 0 : 230);
+  }, [chiudi, ridotto]);
   const avanti = useCallback(() => avvia((attuale + 1) % N), [attuale, avvia]);
   const indietro = useCallback(() => avvia((attuale - 1 + N) % N), [attuale, avvia]);
+  // I tocchi valgono solo se non si stava trascinando o tenendo premuto.
+  const tocco = (fn: () => void) => () => {
+    if (ignoraClic.current) {
+      ignoraClic.current = false;
+      return;
+    }
+    fn();
+  };
 
-  // Tastiera e blocco dello scorrimento della pagina mentre le storie sono aperte.
+  const giu = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    const g = gesto.current;
+    g.x = e.clientX;
+    g.y = e.clientY;
+    g.attivo = true;
+    g.trascina = false;
+    g.tenuto = false;
+    window.clearTimeout(g.timer);
+    g.timer = window.setTimeout(() => {
+      if (!g.attivo || g.trascina) return;
+      g.tenuto = true;
+      video.current[attuale]?.pause();
+    }, 220);
+  };
+  const muovi = (e: React.PointerEvent) => {
+    const g = gesto.current;
+    if (!g.attivo) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (!g.trascina && dy > 10 && dy > Math.abs(dx)) {
+      g.trascina = true;
+      window.clearTimeout(g.timer);
+      pannello.current?.setPointerCapture(e.pointerId);
+    }
+    if (!g.trascina) return;
+    const d = Math.max(0, dy);
+    const p = pannello.current;
+    const f = sfondo.current;
+    if (p) {
+      p.style.transition = "none";
+      p.style.transform = `translateY(${d}px) scale(${1 - Math.min(d, 500) / 2500})`;
+    }
+    if (f) {
+      f.style.transition = "none";
+      f.style.opacity = String(Math.max(0.25, 1 - d / 500));
+    }
+  };
+  const su = (e: React.PointerEvent) => {
+    const g = gesto.current;
+    if (!g.attivo) return;
+    g.attivo = false;
+    window.clearTimeout(g.timer);
+    if (g.trascina) {
+      ignoraClic.current = true;
+      window.setTimeout(() => (ignoraClic.current = false), 50);
+      if (e.clientY - g.y > 110) {
+        chiudiGiu();
+      } else {
+        const p = pannello.current;
+        const f = sfondo.current;
+        if (p) {
+          p.style.transition = "transform 220ms cubic-bezier(.2,.8,.2,1)";
+          p.style.transform = "";
+        }
+        if (f) {
+          f.style.transition = "opacity 220ms";
+          f.style.opacity = "";
+        }
+      }
+    } else if (g.tenuto) {
+      ignoraClic.current = true;
+      window.setTimeout(() => (ignoraClic.current = false), 50);
+      video.current[attuale]?.play().catch(() => {});
+    }
+  };
+
+  // Tastiera, rotella del mouse verso il basso e blocco dello scorrimento della pagina.
   useEffect(() => {
     if (!aperto) return;
     const tasto = (e: KeyboardEvent) => {
@@ -107,27 +231,45 @@ export function StorieInstagram() {
       if (e.key === "ArrowRight") avanti();
       if (e.key === "ArrowLeft") indietro();
     };
+    let chiusa = false;
+    const rotella = (e: WheelEvent) => {
+      e.preventDefault();
+      if (!chiusa && e.deltaY > 40) {
+        chiusa = true;
+        chiudiGiu();
+      }
+    };
     window.addEventListener("keydown", tasto);
+    window.addEventListener("wheel", rotella, { passive: false });
     const prima = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", tasto);
+      window.removeEventListener("wheel", rotella);
       document.body.style.overflow = prima;
     };
-  }, [aperto, chiudi, avanti, indietro]);
+  }, [aperto, chiudi, chiudiGiu, avanti, indietro]);
 
-  // Barra di avanzamento della storia attiva.
+  // Barra di avanzamento della storia attiva (scritta direttamente, senza ridisegnare tutto).
   useEffect(() => {
     if (!aperto) return;
     let id = 0;
     const giro = () => {
       const v = video.current[attuale];
-      if (v && v.duration) setProgresso(v.currentTime / v.duration);
+      const b = barre.current[attuale];
+      if (v && b && v.duration) b.style.width = `${(v.currentTime / v.duration) * 100}%`;
       id = requestAnimationFrame(giro);
     };
     id = requestAnimationFrame(giro);
     return () => cancelAnimationFrame(id);
   }, [aperto, attuale]);
+
+  // Si scarica in anticipo la storia attiva e la successiva; le altre solo le prime informazioni.
+  const precarica = (i: number): "auto" | "metadata" => {
+    if (!aperto) return vista && i === 0 ? "auto" : "metadata";
+    const pos = (i - attuale + N) % N;
+    return pos <= 1 ? "auto" : "metadata";
+  };
 
   const visore = (
     <div
@@ -135,110 +277,121 @@ export function StorieInstagram() {
       aria-modal="true"
       aria-label="Storie di Carlotta"
       aria-hidden={!aperto}
-      className={`fixed inset-0 z-[200] flex items-center justify-center bg-[#111] transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[200] flex items-center justify-center transition-opacity duration-200 ${
         aperto ? "opacity-100" : "pointer-events-none invisible opacity-0"
       }`}
     >
+      <div ref={sfondo} className="absolute inset-0 bg-[#111]" aria-hidden />
       <button
         type="button"
         onClick={chiudi}
         aria-label="Chiudi le storie"
-        className="absolute right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25"
+        className="absolute right-4 top-4 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25"
       >
         <X className="h-6 w-6" aria-hidden />
       </button>
 
-      <div className="relative aspect-[9/16] h-[min(92dvh,calc(100vw*16/9))] max-w-full sm:-translate-x-[7%]">
-        {STORIE.map((s, i) => {
-          const pos = (i - attuale + N) % N;
-          return (
-            <div
-              key={s.video}
-              className="absolute inset-0 overflow-hidden rounded-none bg-neutral-900 shadow-2xl sm:rounded-2xl"
-              style={{
-                ...stileMazzo(pos),
-                transformOrigin: "left center",
-                transition: ridotto ? "none" : "transform 450ms cubic-bezier(.2,.8,.2,1), opacity 450ms",
-              }}
-            >
-              <video
-                ref={(el) => {
-                  video.current[i] = el;
-                }}
-                src={s.video}
-                poster={s.poster}
-                playsInline
-                preload="metadata"
-                onEnded={() => i === attuale && avanti()}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          );
-        })}
-
-        {/* Barre di avanzamento, come su Instagram */}
-        <div className="absolute inset-x-3 top-3 z-40 flex gap-1.5">
-          {STORIE.map((s, i) => (
-            <div key={s.video} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/35">
+      <div
+        ref={pannello}
+        onPointerDown={giu}
+        onPointerMove={muovi}
+        onPointerUp={su}
+        onPointerCancel={su}
+        onContextMenu={(e) => e.preventDefault()}
+        className="relative touch-none select-none"
+      >
+        <div className="relative aspect-[9/16] h-[min(92dvh,calc(100vw*16/9))] max-w-full sm:-translate-x-[7%]">
+          {STORIE.map((s, i) => {
+            const pos = (i - attuale + N) % N;
+            return (
               <div
-                className="h-full bg-white"
-                style={{ width: `${i < attuale ? 100 : i === attuale ? progresso * 100 : 0}%` }}
-              />
-            </div>
-          ))}
-        </div>
+                key={s.video}
+                className={`absolute inset-0 overflow-hidden rounded-none bg-neutral-900 shadow-2xl sm:rounded-2xl ${
+                  pos === 0 ? "" : "max-sm:hidden"
+                }`}
+                style={{ ...stileMazzo(pos), transformOrigin: "left center" }}
+              >
+                <video
+                  ref={(el) => {
+                    video.current[i] = el;
+                  }}
+                  src={s.video}
+                  poster={s.poster}
+                  playsInline
+                  preload={precarica(i)}
+                  onEnded={() => i === attuale && avanti()}
+                  className="pointer-events-none h-full w-full object-cover"
+                />
+              </div>
+            );
+          })}
 
-        {/* Zone di tocco: sinistra indietro, destra avanti */}
-        <button
-          type="button"
-          onClick={indietro}
-          aria-label="Storia precedente"
-          className="absolute inset-y-0 left-0 z-30 w-1/3 cursor-pointer focus:outline-none"
-        />
-        <button
-          type="button"
-          onClick={avanti}
-          aria-label="Storia successiva"
-          className="absolute inset-y-0 right-0 z-30 w-2/3 cursor-pointer focus:outline-none"
-        />
+          {/* Barre di avanzamento, come su Instagram */}
+          <div className="absolute inset-x-3 top-3 z-40 flex gap-1.5">
+            {STORIE.map((s, i) => (
+              <div key={s.video} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/35">
+                <div
+                  ref={(el) => {
+                    barre.current[i] = el;
+                  }}
+                  className="h-full w-0 bg-white"
+                />
+              </div>
+            ))}
+          </div>
 
-        {/* Frecce fuori dalle storie (da tablet in su; sul telefono si tocca la storia) */}
-        <button
-          type="button"
-          onClick={indietro}
-          aria-label="Storia precedente"
-          className="absolute left-0 top-1/2 z-40 hidden h-12 w-12 -translate-x-[calc(100%+1.5rem)] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:flex"
-        >
-          <ChevronLeft className="h-7 w-7" aria-hidden />
-        </button>
-        <button
-          type="button"
-          onClick={avanti}
-          aria-label="Storia successiva"
-          className="absolute left-[134%] top-1/2 z-40 hidden h-12 w-12 -translate-y-1/2 translate-x-6 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:flex"
-        >
-          <ChevronRight className="h-7 w-7" aria-hidden />
-        </button>
-
-        {senzaAudio && (
+          {/* Zone di tocco: metà sinistra indietro, metà destra avanti */}
           <button
             type="button"
-            onClick={() => {
-              const v = video.current[attuale];
-              if (v) v.muted = false;
-              setSenzaAudio(false);
-            }}
-            className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full bg-white px-5 py-2.5 font-condensed text-sm uppercase tracking-[0.14em] text-black shadow-lg"
+            onClick={tocco(indietro)}
+            aria-label="Storia precedente"
+            className="absolute inset-y-0 left-0 z-30 w-1/2 cursor-pointer focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={tocco(avanti)}
+            aria-label="Storia successiva"
+            className="absolute inset-y-0 right-0 z-30 w-1/2 cursor-pointer focus:outline-none"
+          />
+
+          {/* Frecce fuori dalle storie (da tablet in su; sul telefono si tocca la storia) */}
+          <button
+            type="button"
+            onClick={indietro}
+            aria-label="Storia precedente"
+            className="absolute left-0 top-1/2 z-40 hidden h-12 w-12 -translate-x-[calc(100%+1.5rem)] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:flex"
           >
-            Attiva l'audio
+            <ChevronLeft className="h-7 w-7" aria-hidden />
           </button>
-        )}
+          <button
+            type="button"
+            onClick={avanti}
+            aria-label="Storia successiva"
+            className="absolute left-[134%] top-1/2 z-40 hidden h-12 w-12 -translate-y-1/2 translate-x-6 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:flex"
+          >
+            <ChevronRight className="h-7 w-7" aria-hidden />
+          </button>
+
+          {senzaAudio && (
+            <button
+              type="button"
+              onClick={() => {
+                const v = video.current[attuale];
+                if (v) v.muted = false;
+                setSenzaAudio(false);
+              }}
+              className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full bg-white px-5 py-2.5 font-condensed text-sm uppercase tracking-[0.14em] text-black shadow-lg"
+            >
+              Attiva l'audio
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
 
   return (
-    <section className="bg-background px-5 pt-14 sm:pt-20">
+    <section ref={sezione} className="bg-background px-5 pt-14 sm:pt-20">
       <style>{`
         @keyframes storie-alone {
           0% { transform: scale(0.96); opacity: .75; }
