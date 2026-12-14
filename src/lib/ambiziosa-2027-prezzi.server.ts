@@ -7,8 +7,12 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export type Gruppo = "lista" | "clienti";
 type Biglietto = "standard" | "vip" | "premium";
 
-// Prezzo pieno dei biglietti (lo stesso della pagina pubblica).
-const PIENO: Record<Biglietto, number> = { standard: 357, vip: 427, premium: 857 };
+// Prezzo pieno dei biglietti (quello barrato sulla pagina pubblica). Nuovi prezzi del 14/12/2026 (Andrea):
+// Piuma pieno 297, Spada pieno 367, Armatura invariata 857.
+const PIENO: Record<Biglietto, number> = { standard: 297, vip: 367, premium: 857 };
+
+// Prezzo early bird pubblico (fino al 31 dicembre): è la base degli sconti di lista e clienti (Andrea, 14/12/2026).
+const EARLY: Record<Biglietto, number> = { standard: 197, vip: 257, premium: 771 };
 
 // Tag su Systeme per ogni gruppo, letti dall'account di Carlotta e confermati da Andrea il 02/12/2026
 // (si confrontano senza maiuscole). Conta come cliente chiunque abbia comprato qualcosa.
@@ -41,15 +45,14 @@ const TAG_GRUPPO: Record<Gruppo, string[]> = {
 // Gruppi che si possono sbloccare scrivendo l'email nel popup della pagina: solo la lista d'attesa.
 const SBLOCCABILI_DA_EMAIL: Gruppo[] = ["lista"];
 
-// Sconti decisi da Andrea il 02/12/2026: base di calcolo = prezzo pieno, arrotondati all'euro.
-// Lista d'attesa: -20%. Clienti e partecipanti 2026: -50%.
-// Sul Premium (Armatura) lo sconto è 200 € per tutti e due i gruppi: 657 € (deciso da Andrea il 04/12/2026).
+// Sconti (Andrea, 14/12/2026): base di calcolo = prezzo early bird, arrotondato all'euro per eccesso.
+// Lista d'attesa: -20% (Piuma 158 €, Spada 206 €). Clienti e partecipanti 2026: -50% (Piuma 99 €, Spada 129 €).
+// L'Armatura resta invariata: 657 € per tutti e due i gruppi (deciso da Andrea il 04/12/2026).
 const SCONTO: Record<Gruppo, number> = { lista: 0.2, clienti: 0.5 };
-const TETTO_PREMIUM = 200;
+const ARMATURA_RISERVATA = 657;
 function prezzoScontato(g: Gruppo, b: Biglietto): number {
-  const p = PIENO[b];
-  const scontato = Math.round(p * (1 - SCONTO[g]));
-  return b === "premium" ? p - TETTO_PREMIUM : scontato;
+  if (b === "premium") return ARMATURA_RISERVATA;
+  return Math.ceil(Math.round(EARLY[b] * (1 - SCONTO[g]) * 100) / 100);
 }
 
 // Link di checkout scontati per gruppo e biglietto (Systeme, funnel "Ambiziosa Live 2027", 04/12/2026).
@@ -160,7 +163,9 @@ export type PrezziRiservati = {
   biglietti: Record<Biglietto, { prezzo: string; pieno: string; href: string }>;
 };
 
-const euro = (n: number) => `${n} €`;
+// "157,60 €" con i centesimi, "297 €" senza quando il prezzo è intero.
+const euro = (n: number) =>
+  `${Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",")} €`;
 
 export function prezziPer(g: Gruppo): PrezziRiservati {
   const riga = (b: Biglietto) => ({

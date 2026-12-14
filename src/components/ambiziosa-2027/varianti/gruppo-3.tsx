@@ -85,8 +85,8 @@ const TICKETS: Ticket[] = [
   {
     n: "01",
     name: "Biglietto Piuma",
-    full: "357 €",
-    price: "321 €",
+    full: "297 €",
+    price: "197 €",
     features: [
       "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica con la correzione del team",
       "Il workbook per gli appunti del sabato e il lavoro della domenica",
@@ -98,8 +98,8 @@ const TICKETS: Ticket[] = [
   {
     n: "02",
     name: "Biglietto Spada",
-    full: "427 €",
-    price: "384 €",
+    full: "367 €",
+    price: "257 €",
     features: [
       "Tutto quello che c'è nel biglietto Piuma",
       "Un posto nelle prime file il sabato",
@@ -149,9 +149,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
         </span>
         <div className="space-y-3 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
           <p>Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.</p>
-          <p>
-            Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
-          </p>
+          <p>A gennaio il prezzo sale e a febbraio torna il prezzo pieno.</p>
           <p>Puoi pagare anche a rate.</p>
         </div>
       </div>
@@ -300,12 +298,12 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "321 € sono tanti per due giorni?",
+    q: "197 € sono tanti per due giorni?",
     a: (
       <>
         <p>Facciamo due conti insieme.</p>
         <p>
-          Con il biglietto Piuma, che da questa pagina costa 321 € fino al 31 dicembre,{" "}
+          Con il biglietto Piuma, che da questa pagina costa 197 € fino al 31 dicembre,{" "}
           <strong>hai un sabato intero di formazione con me, Sharon, Vito e Andrea</strong>:
           identità, contenuti, ads, offerte, funnel, team e previsionale.
         </p>
@@ -1209,10 +1207,11 @@ function TicketsC() {
   );
 }
 
-// Quanto si risparmia rispetto al prezzo pieno (prezzi scritti come "357 €").
+// Quanto si risparmia rispetto al prezzo pieno (prezzi scritti come "297 €" o "157,60 €"), già scritto con la virgola.
 function risparmio(t: { full: string; price: string }) {
-  const n = (x: string) => Number(x.replace(/[^0-9]/g, ""));
-  return n(t.full) - n(t.price);
+  const n = (x: string) => Number(x.replace(/[^0-9,]/g, "").replace(",", "."));
+  const d = Math.round((n(t.full) - n(t.price)) * 100) / 100;
+  return Number.isInteger(d) ? String(d) : d.toFixed(2).replace(".", ",");
 }
 
 export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | null } = {}) {
@@ -1274,7 +1273,7 @@ export function TicketsD({ riservati = null }: { riservati?: PrezziRiservati | n
                     <p className="font-display text-6xl leading-none tracking-tight text-foreground">
                       {t.price}
                     </p>
-                    {risparmio(t) > 0 ? (
+                    {risparmio(t) !== "0" ? (
                       <span className="rounded-full bg-[#282828] px-3 py-1.5 font-condensed text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                         Risparmi {risparmio(t)} €
                       </span>
