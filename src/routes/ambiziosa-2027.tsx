@@ -308,8 +308,8 @@ function Hero() {
             </h1>
             <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
               A Genova mettiamo a terra insieme{" "}
-              <strong>quello che ti serve per trasformarla in un'azienda</strong>, adesso che è il
-              momento più facile per farlo: offerte, percorso di vendita, team e previsionale.
+              <strong>quello che ti serve per trasformarla in un'azienda</strong>: offerte, percorso di
+              vendita, team e previsionale.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
               Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo
