@@ -307,9 +307,9 @@ function Hero() {
               <span className="text-primary">visione imprenditoriale</span>.
             </h1>
             <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
-              Se oggi lavori da freelance, a Genova costruiamo insieme{" "}
-              <strong>quello che ti serve per trasformare la tua attività in un'azienda</strong>:
-              offerte, percorso di vendita, team e previsionale.
+              A Genova lavoriamo insieme sui pezzi che servono per{" "}
+              <strong>far diventare la tua attività un'azienda</strong>: offerte, percorso di
+              vendita, team e previsionale.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
               Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo
