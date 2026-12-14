@@ -303,16 +303,13 @@ function Hero() {
               <span>Genova</span>
             </div>
             <h1 className="mt-8 font-display text-[2.1rem] leading-[1.1] tracking-tight text-ink sm:text-6xl">
-              Oggi hai pochi clienti ma una visione enorme?{" "}
-              <span className="mt-4 block text-[1.5rem] leading-[1.2] sm:text-[2.4rem]">
-                Costruisci adesso la struttura che ti farà diventare{" "}
-                <span className="text-primary">un'azienda</span>.
-              </span>
+              Due giorni dal vivo, con me e il mio team, per costruire la struttura della tua{" "}
+              <span className="text-primary">visione imprenditoriale</span>.
             </h1>
             <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
-              Due giorni a Genova per mettere a terra{" "}
-              <strong>la struttura della tua futura azienda</strong>, adesso che è il momento più
-              facile per farlo: offerte, funnel di vendita, team e previsionale.
+              A Genova mettiamo a terra insieme{" "}
+              <strong>quello che ti serve per trasformarla in un'azienda</strong>, adesso che è il
+              momento più facile per farlo: offerte, percorso di vendita, team e previsionale.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
               Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo
