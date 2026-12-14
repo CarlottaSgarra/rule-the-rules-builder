@@ -32,6 +32,7 @@ import {
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
 import { StorieInstagram } from "@/components/ambiziosa-2027/storie-instagram";
+import { InvestimentoNumeriPiccoli, QuattroLeve } from "@/components/ambiziosa-2027/leve-e-investimento";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
@@ -297,24 +298,25 @@ function Hero() {
         <div className="relative w-full px-5 pb-10 pt-64 sm:px-10 sm:pb-16 sm:pt-[26rem] xl:max-w-[min(46rem,60%)] xl:py-16">
           <Appear>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink/20 pb-4 font-condensed text-xs uppercase tracking-[0.2em] text-ink/75">
-              <span className="text-primary">Da freelance ad azienda</span>
+              <span className="text-primary">Piccola oggi, con una visione grande</span>
               <span>Sabato 6 e domenica 7 febbraio 2027</span>
               <span>Genova</span>
             </div>
             <h1 className="mt-8 font-display text-[2.1rem] leading-[1.1] tracking-tight text-ink sm:text-6xl">
-              Costruisci la struttura per trasformare la tua attività da freelance in{" "}
-              <span className="text-primary">un'azienda che ti sostiene</span>.
+              Oggi hai pochi clienti ma una visione enorme?{" "}
+              <span className="mt-4 block text-[1.5rem] leading-[1.2] sm:text-[2.4rem]">
+                Costruisci adesso la struttura che ti farà diventare{" "}
+                <span className="text-primary">un'azienda</span>.
+              </span>
             </h1>
             <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
-              Due giorni in cui mettere a terra la struttura per fare il grande passo e{" "}
-              <strong>
-                trasformare la tua attività attuale in un'azienda stabile, che ti lascia il tempo e la testa per vivere
-              </strong>
-              : offerte, funnel di vendita, team, gestione clienti.
+              Due giorni a Genova per mettere a terra{" "}
+              <strong>la struttura della tua futura azienda</strong>, adesso che è il momento più
+              facile per farlo: offerte, funnel di vendita, team e previsionale.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
-              Ti porto <strong>i miei sbagli e quello che ho capito</strong> mentre trasformavo la
-              mia attività da freelance in un'azienda con un team alle spalle, così tu non perdi il
+              Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo
+              mesi da 800 euro e una visione molto più grande del mio fatturato, così tu non perdi il
               tempo che ci ho perso io.
             </p>
           </Appear>
@@ -804,8 +806,21 @@ function Footer() {
 
 /* ---------------------------------------------------------------- Pagina */
 
+// Indirizzo pubblico della pagina: Systeme la mostra dentro un iframe da questo indirizzo.
+const INDIRIZZO_PUBBLICO = "https://ambiziosa.carlottasgarra.it/iscriviti-ambiziosa-2027";
+
 function Ambiziosa2027() {
   const riservati = Route.useLoaderData();
+  // Se qualcuno apre la pagina direttamente su vercel.app (non dentro l'iframe di Systeme),
+  // la porto all'indirizzo di Ambiziosa tenendo parametri (?accesso=, utm) e ancora.
+  useEffect(() => {
+    if (window.self !== window.top) return;
+    if (!window.location.hostname.endsWith("vercel.app")) return;
+    const url = new URL(INDIRIZZO_PUBBLICO);
+    url.search = window.location.search;
+    url.hash = window.location.hash;
+    window.location.replace(url.toString());
+  }, []);
   return (
     <div id="top" className="theme-ambiziosa-2027 bg-background text-foreground">
       <Header />
@@ -817,6 +832,7 @@ function Ambiziosa2027() {
         <DueAnime />
         <BuildB />
         <TwoDays />
+        <QuattroLeve />
         <HostTimeline />
         <TeamCast />
         <ForWhoChecklist />
@@ -826,6 +842,7 @@ function Ambiziosa2027() {
         <SpeedDate />
         <VipA />
         <LocationA />
+        <InvestimentoNumeriPiccoli />
         <TicketsD riservati={riservati} />
         <FaqA />
         <ClosingB />

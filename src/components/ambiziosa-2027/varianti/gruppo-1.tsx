@@ -131,12 +131,13 @@ function FilterBody() {
         <strong>Un proiettore, le slide e tanto lavoro</strong> (tipo università).
       </p>
       <p>
-        <strong>È pensato per chi ha già dei clienti</strong>, anche pochi, anche non tutti i mesi,
-        che tu sia consulente, coach, estetista, insegnante di yoga o architetta.
+        <strong>È pensato soprattutto per chi oggi è ancora piccola ma ha una visione grande</strong>
+        : hai dei clienti (anche pochi e anche non tutti i mesi) e sai già che non vuoi restare una
+        freelance che fa tutto da sola.
       </p>
       <p>
-        Se hai la visione in grande va bene anche se sei agli inizi, perché{" "}
-        <strong>vedrai già tutta la strada</strong> e ti risparmierai un sacco di errori.
+        Che tu sia consulente, coach, estetista, insegnante di yoga o architetta, conta di più{" "}
+        <strong>dove vuoi arrivare</strong> che quanto fatturi oggi.
       </p>
       <p>
         Se invece parti da zero, cioè non hai ancora venduto niente, per ora aspetta, perché prima
@@ -347,7 +348,7 @@ function AfterClose() {
         Quindi, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, non è colpa
         tua.
       </p>
-      <p>Se sei arrivata fin qui con dei clienti, la bravura l'hai già dimostrata.</p>
+      <p>Se sei arrivata fin qui con dei clienti, anche pochi, la bravura l'hai già dimostrata.</p>
       <p>Ti manca solo la struttura (e quella, tranquilla, si impara).</p>
       <p>
         <strong>Ambiziosa 2027 è l'evento da seguire se vuoi capire come si struttura

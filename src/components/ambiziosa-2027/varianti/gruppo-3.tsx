@@ -498,7 +498,7 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
         corregge tutto quello che costruisci.
       </p>
       <p>
-        È per chi ha già dei clienti e vuole un'azienda che regga, per chi preferisce decidere con
+        È per chi oggi è ancora piccola ma ha una visione grande e vuole un'azienda che regga, per chi preferisce decidere con
         altre persone accanto invece che da sola alle 23 e per chi vuole far crescere la sua attività
         senza perdere se stessa (e divertendosi ancora un po').
       </p>

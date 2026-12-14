@@ -475,7 +475,7 @@ export function ForWhoChecklist() {
             Fa per te se
           </p>
           <h3 className="mt-2 text-center font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
-            Hai già dei clienti e l'ambizione di trasformare la tua attività in un'azienda
+            Sei ancora piccola ma hai l'ambizione di trasformare la tua attività in un'azienda
           </h3>
           <ul className="mt-4 border-t border-border">
             {YES.map((t, i) => (
@@ -517,7 +517,7 @@ function ForWhoMirror() {
             <h3
               className={`mx-auto mt-2 max-w-2xl font-display text-xl leading-tight tracking-tight sm:text-2xl ${GOLD}`}
             >
-              Hai già dei clienti e l'ambizione di trasformare la tua attività in un'azienda
+              Sei ancora piccola ma hai l'ambizione di trasformare la tua attività in un'azienda
             </h3>
           </Appear>
           <div className="mt-10">
