@@ -68,7 +68,13 @@ export const Route = createFileRoute("/ambiziosa-2027")({
       {
         name: "description",
         content:
-          "Due giorni dal vivo a Genova per costruire la struttura che trasforma la tua attività da freelance in un'azienda che ti sostiene. 100 posti.",
+          "Due giorni dal vivo a Genova per costruire la struttura della tua visione imprenditoriale, con offerte, percorso di vendita e un piano per il 2027. 100 posti.",
+      },
+      { property: "og:title", content: "Ambiziosa 2027 · Due giorni dal vivo a Genova" },
+      {
+        property: "og:description",
+        content:
+          "Il 6 e 7 febbraio vedi come si costruisce la struttura per trovare clienti in modo più prevedibile nel 2027.",
       },
       // Pagina ancora con i segnaposto: online solo per chi ha il link. Togliere prima del lancio.
       { name: "robots", content: "noindex, nofollow" },
@@ -298,7 +304,7 @@ function Hero() {
         <div className="relative w-full px-5 pb-10 pt-64 sm:px-10 sm:pb-16 sm:pt-[26rem] xl:max-w-[min(46rem,60%)] xl:py-16">
           <Appear>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink/20 pb-4 font-condensed text-xs uppercase tracking-[0.2em] text-ink/75">
-              <span className="text-primary">Piccola oggi, con una visione grande</span>
+              <span className="text-primary">Per chi è freelance, con una visione grande</span>
               <span>Sabato 6 e domenica 7 febbraio 2027</span>
               <span>Genova</span>
             </div>
@@ -306,16 +312,8 @@ function Hero() {
               Due giorni dal vivo, con me e il mio team, per costruire la struttura della tua{" "}
               <span className="text-primary">visione imprenditoriale</span>.
             </h1>
-            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">
-              A Genova lavoriamo insieme sui pezzi che servono per{" "}
-              <strong>far diventare la tua attività un'azienda</strong>: offerte, percorso di
-              vendita, team e previsionale.
-            </p>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
-              Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo
-              mesi da 800 euro e una visione molto più grande del mio fatturato, così tu non perdi il
-              tempo che ci ho perso io.
-            </p>
+            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">A Genova vedi come si costruiscono offerte chiare, un percorso di vendita e un piano per l'anno: sono i pezzi che ti servono per <strong>trovare clienti in modo più prevedibile nel 2027</strong>.<br />La domenica ci lavori in gruppo, su un progetto preparato dal mio team.</p>
+            <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo mesi da 5.000 euro e poi mesi da 800, così ti risparmi un bel pezzo della strada che ho fatto io.</p>
           </Appear>
           <Appear className="mt-8">
             <div className="inline-flex flex-col items-center gap-3">
@@ -453,7 +451,7 @@ function TwoDays() {
             Ok, ma in pratica <span className={GOLD}>come funzionano i due giorni</span>?
           </h2>
           <p className={`mx-auto mt-5 max-w-2xl text-center ${P_LIGHT}`}>
-            Un weekend intero a Genova, sabato e domenica. Ti racconto com'è fatta ogni giornata.
+            Un weekend intero a Genova, sabato e domenica.<br />Ti racconto com'è fatta ogni giornata.
           </p>
         </Appear>
         <Appear>
@@ -472,12 +470,10 @@ function TwoDays() {
                 titolo="La formazione"
               >
                 <p>
-                  Il sabato ti facciamo vedere come si costruisce un'azienda, un pezzo alla volta.
+                  Il sabato ti facciamo vedere come si costruisce la struttura, un pezzo alla volta.
                 </p>
                 <p>
-                  La mattina si parte da te, con identità, contenuti, organico e ads. Il
-                  pomeriggio passiamo alle offerte, ai funnel e alle ads collegate al
-                  funnel e alla fine chiudo io con il team e il previsionale.
+                  La mattina si parte da te, con identità, contenuti, organico e ads.<br />Il pomeriggio passiamo alle offerte, al percorso di vendita e alle ads collegate a quel percorso e alla fine chiudo io con il team e il previsionale.
                 </p>
                 <p>
                   Gli appunti li prendi <strong>direttamente sul workbook</strong>, che tanto la
@@ -494,8 +490,7 @@ function TwoDays() {
                 titolo="Lo speed date"
               >
                 <p>
-                  Invece della solita serata libera ci vediamo per conoscerci tutte, un minuto a
-                  testa. Te lo spiego meglio più giù.
+                  Invece della solita serata libera ci vediamo per conoscerci tutte, un minuto a testa.<br />Te lo spiego meglio più giù.
                 </p>
               </RiquadroFoto>
             </Appear>
@@ -511,14 +506,10 @@ function TwoDays() {
               className="ring-2 ring-primary/60"
             >
               <p>
-                Qui si lavora sul serio. Ti siedi con il tuo gruppo, apri il computer e insieme alle
-                altre <strong>costruite la struttura aziendale completa</strong> di un progetto
-                che il mio team ha preparato prima, cioè la stessa struttura che poi riporterai
-                nella tua azienda.
+                Qui si lavora sul serio.<br />Ti siedi con il tuo gruppo, apri il computer e insieme alle altre <strong>costruite la struttura completa di un progetto</strong> che il mio team ha preparato prima, così quando torni a casa sai già come si fa e puoi rifarla sulla tua attività.
               </p>
               <p>
-                Per prima cosa riempite il workbook con quello che avete visto il sabato. Poi passa
-                il team a correggere, ognuno la sua parte, dall'identità al funnel.
+                Per prima cosa riempite il workbook con quello che avete visto il sabato.<br />Poi passa il team a correggere, ognuno la sua parte, dall'identità al percorso di vendita.
               </p>
               <p>
                 Alla fine ogni gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
@@ -536,7 +527,7 @@ function TwoDays() {
                 </p>
                 <p>
                   Con 100 persone in sala il team non riuscirebbe a correggerne 100 diverse e io
-                  preferisco prometterti solo quello che riesco a mantenere. Se vuoi che guardino
+                  preferisco prometterti solo quello che riesco a mantenere.<br />Se vuoi che guardino
                   proprio la tua, <strong>c'è il mastermind del biglietto Armatura</strong> (te
                   lo spiego più giù).
                 </p>
@@ -758,7 +749,7 @@ function Footer() {
             ·
           </span>
           <span className="font-condensed text-xs uppercase tracking-[0.2em] text-ink/75">
-            Da freelance ad azienda
+            La struttura della tua visione imprenditoriale
           </span>
         </p>
         <nav className="flex flex-wrap justify-center gap-x-2 gap-y-1 text-sm text-ink/75">

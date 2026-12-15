@@ -79,7 +79,7 @@ function VideoBox({ className = "" }: { className?: string }) {
 function FilterTitle({ className = "" }: { className?: string }) {
   return (
     <h2 className={`font-display leading-tight tracking-tight text-foreground ${className}`}>
-      Per diventare un'azienda i contenuti da soli non bastano,{" "}
+      Per avere clienti più costanti i contenuti da soli non bastano,{" "}
       <span className={GOLD}>ti serve anche tutto il resto</span>.
     </h2>
   );
@@ -89,60 +89,21 @@ function FilterTitle({ className = "" }: { className?: string }) {
 function FilterBody() {
   return (
     <>
-      <p>Capiamoci subito.</p>
-      <p>
-        Tutte inseguono il Reel virale, il gancio magico o la strategia "giusta" che finalmente
-        porterà più clienti (spoiler: l'anno prossimo ce ne sarà un'altra).
-      </p>
-      <p>
-        Nessuna si ferma a guardare la cosa più ovvia:{" "}
-        <strong>
-          a farti guadagnare in modo prevedibile sono la struttura e il sistema che ci sono dietro
-        </strong>
-        .
-      </p>
-      <p>
-        E la struttura la costruisci solo quando lavori su quattro cose:{" "}
-        <strong>le tue offerte, i funnel, il team e la visione</strong>.
-      </p>
-      <p>
-        Senza queste puoi anche pubblicare tutti i giorni, però alla fine{" "}
-        <strong>resti una freelance che corre dalla mattina alla sera</strong> e piano piano ti
-        senti soffocare.
-      </p>
-      <p>
-        E non ci perdi solo dei soldi, ci perdi anche{" "}
-        <strong>la tua vena imprenditoriale</strong>: quando non hai mai tempo né spazio in testa,
-        non riesci più a capire cosa vuoi davvero e come vuoi evolvere.
-      </p>
-      <p>
-        Ambiziosa 2027 è l'evento dal vivo di due giorni a Genova in cui costruiamo proprio{" "}
-        <strong>QUESTA parte</strong>.
-      </p>
-      <p>
-        Il sabato ti mostreremo come si costruisce un'azienda e gli appunti li prenderai sul
-        workbook, perché la domenica ti serviranno subito.
-      </p>
-      <p>
-        Ci metteremo all'opera al computer in un laboratorio pratico in gruppo e{" "}
-        <strong>il mio team correggerà tutto quello che costruisci</strong>.
-      </p>
-      <p>
-        <strong>Un proiettore, le slide e tanto lavoro</strong> (tipo università).
-      </p>
-      <p>
-        <strong>È pensato soprattutto per chi oggi è ancora piccola ma ha una visione grande</strong>
-        : hai dei clienti (anche pochi e anche non tutti i mesi) e sai già che non vuoi restare una
-        freelance che fa tutto da sola.
-      </p>
-      <p>
-        Che tu sia consulente, coach, estetista, insegnante di yoga o architetta, conta di più{" "}
-        <strong>dove vuoi arrivare</strong> che quanto fatturi oggi.
-      </p>
-      <p>
-        Se invece parti da zero, cioè non hai ancora venduto niente, per ora aspetta, perché prima
-        di pensare alla struttura ti servono dei clienti.
-      </p>
+<p><strong>Capiamoci subito.</strong></p>
+<p>Tutte inseguono il Reel virale, il gancio magico o la strategia "giusta" che finalmente porterà più clienti (spoiler: l'anno prossimo ce ne sarà un'altra).<br />Poche si fermano a guardare la cosa più ovvia, cioè quello che succede <strong>dopo che una persona ha visto il contenuto</strong>.</p>
+<p>Per questo la struttura parte da tre cose.</p>
+<p><strong>Un'offerta chiara</strong>, così chi ti trova capisce subito cosa può comprare da te e a che prezzo.</p>
+<p><strong>Una strada che porta le persone fino a te</strong>, cioè il percorso di vendita, dal contenuto che vedono oggi all'offerta che magari compreranno fra due mesi.</p>
+<p><strong>Un piano per l'anno</strong>, dove decidi quanto vuoi incassare, con quali offerte e in quali mesi proporle.</p>
+<p>E per non fare tutto da sola ti serve anche sapere a chi passare un lavoro: il sabato vediamo pure questo.</p>
+<p>Senza queste tre cose puoi anche pubblicare tutti i giorni, però alla fine corri dalla mattina alla sera e piano piano ti senti soffocare.<br />E oltre ai soldi ci perdi <strong>la tua vena imprenditoriale</strong>: quando non hai mai tempo né spazio in testa, non riesci più a capire cosa vuoi davvero e come vuoi evolvere.</p>
+<p>Se un giorno vorrai far diventare la tua attività un'azienda, quello è il passo dopo.<br />Prima ti serve una base che regga.</p>
+<p><strong>Ambiziosa 2027 è l'evento dal vivo di due giorni a Genova in cui lavoriamo proprio su QUESTA parte.</strong></p>
+<p>Il sabato ti mostreremo come si costruisce e gli appunti li prenderai sul workbook, perché la domenica ti serviranno subito.</p>
+<p>La domenica ci metteremo all'opera al computer, in un laboratorio pratico in gruppo su un progetto preparato dal mio team, che <strong>correggerà tutto quello che costruite</strong>.<br />Un proiettore, le slide e tanto lavoro (tipo università).</p>
+<p><strong>È pensato per chi è freelance e ha una visione più grande di quello che fattura oggi.</strong><br />Va bene anche se non hai ancora clienti stabili, perché magari sono pochi o un mese ci sono e quello dopo no.</p>
+<p>Che tu sia consulente, coach, estetista, insegnante di yoga o architetta, conta di più <strong>dove vuoi arrivare</strong> che quanto fatturi adesso.</p>
+<p>Se invece parti da zero, cioè non hai ancora venduto niente, per ora aspetta, perché prima di pensare alla struttura ti servono i primi clienti.</p>
     </>
   );
 }
@@ -172,30 +133,11 @@ const AFTER_TITLE_B = (
 function AfterIntro() {
   return (
     <>
-      <p>
-        A fare contenuti e a trovare i primi clienti, prima o poi, ci arrivi. Però i clienti che
-        arrivano ogni mese, in modo prevedibile,{" "}
-        <strong>non sono una botta di c**o</strong>.
-      </p>
-      <p>
-        E no, non te li porta nemmeno <strong>il Reel virale</strong>. Lo so che tutti ti dicono di
-        inseguirlo, ma un Reel che fa 300.000 visualizzazioni ti porta qualche follower, un po' di
-        DM e magari un paio di clienti. Poi passa la settimana e sei di nuovo lì a chiederti cosa
-        inventarti per il prossimo.
-      </p>
-      <p>
-        <strong>Nessuna azienda si regge su un Reel andato bene.</strong> Se i tuoi incassi
-        dipendono da quanto gira un contenuto, a decidere quanto guadagni questo mese è
-        l'algoritmo, non tu.
-      </p>
-      <p>
-        Dietro c'è <strong>il lavoro dell'imprenditrice</strong>: costruire{" "}
-        <strong>un SISTEMA e una struttura</strong>. È proprio la parte che nessuno ti insegna ed è
-        quella che ti permette di <strong>trasformare la tua attività da freelance in un'azienda</strong>,
-        di costruire <strong>un team sano</strong>, di avere una vita fuori dal lavoro, di evolvere e
-        anche di divertirti. Insomma, di portare avanti <strong>la tua ambizione</strong> senza
-        farti schiacciare.
-      </p>
+<p>A fare contenuti e a trovare i primi clienti, prima o poi, ci arrivi.<br />Però i clienti che arrivano ogni mese, in modo prevedibile, <strong>non sono una botta di c**o</strong>.</p>
+<p>E no, non te li porta nemmeno <strong>il Reel virale</strong>.<br />Lo so che tutti ti dicono di inseguirlo, ma un Reel che fa 300.000 visualizzazioni ti porta qualche follower, un po' di DM e magari un paio di clienti.<br />Poi passa la settimana e sei di nuovo lì a chiederti cosa inventarti per il prossimo.</p>
+<p>Di solito, poi, va così: <strong>quando hai clienti smetti di farti vedere</strong>, perché il tempo va tutto a loro.<br />Il lavoro finisce, non c'è nessuno che sta aspettando di iniziare con te e riparti da zero.</p>
+<p>Quello che ti manca sono le fondamenta: <strong>offerte chiare, una strada che porta le persone fino a te e un piano per l'anno</strong>.<br />È questa <strong>la STRUTTURA</strong> ed è proprio la parte che nessuno ti insegna.</p>
+<p>Ti serve per farti trovare anche mentre stai seguendo le clienti che hai già, per decidere con calma e per avere una vita fuori dal lavoro.<br />Insomma, per portare avanti <strong>la tua ambizione</strong> senza farti schiacciare.</p>
     </>
   );
 }
@@ -205,15 +147,11 @@ const PRIMA_DOPO: { ora: React.ReactNode; poi: React.ReactNode }[] = [
   {
     ora: (
       <>
-        <strong>I clienti arrivano a ondate</strong>: un mese hai l'agenda piena, quello dopo è
-        vuota e speri che qualcuno ti scriva.
-      </>
+        <strong>I clienti arrivano a ondate</strong>: consegni un lavoro e ricominci a cercare il prossimo cliente, così un mese hai l'agenda piena e quello dopo è vuota.</>
     ),
     poi: (
       <>
-        <strong>Sai quanti clienti arrivano ogni mese</strong> e da dove, grazie a offerte e funnel
-        che lavorano anche quando non pubblichi.
-      </>
+        <strong>Sai da dove arrivano i tuoi clienti</strong>, grazie a offerte e a un percorso di vendita che lavorano anche quando non pubblichi.</>
     ),
   },
   {
@@ -225,9 +163,7 @@ const PRIMA_DOPO: { ora: React.ReactNode; poi: React.ReactNode }[] = [
     ),
     poi: (
       <>
-        <strong>Hai un team e dei processi</strong> che mandano avanti il lavoro anche quando non ci
-        sei.
-      </>
+        <strong>Sai quali lavori puoi passare a qualcun altro</strong> e hai dei processi che ti permettono di staccare ogni tanto.</>
     ),
   },
   {
@@ -344,21 +280,9 @@ function AfterStoryEnd() {
 function AfterClose() {
   return (
     <>
-      <p>
-        Quindi, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, non è colpa
-        tua.
-      </p>
-      <p>Se sei arrivata fin qui con dei clienti, anche pochi, la bravura l'hai già dimostrata.</p>
-      <p>Ti manca solo la struttura (e quella, tranquilla, si impara).</p>
-      <p>
-        <strong>Ambiziosa 2027 è l'evento da seguire se vuoi capire come si struttura
-        un'azienda</strong>: come passi da freelance ad azienda e quale sistema ti serve per farlo
-        davvero, dalle offerte al team.
-      </p>
-      <p>
-        Il sabato ti faccio vedere il sistema che uso nella mia azienda e la domenica ci lavori
-        sopra con il tuo gruppo, con il mio team che ti corregge ogni pezzo.
-      </p>
+<p>Quindi, se oggi corri tutto il giorno e a fine mese speri che arrivino clienti, <strong>non è colpa tua</strong>.<br />Se sei arrivata fin qui con dei clienti, anche pochi, la bravura l'hai già dimostrata.<br />Ti manca solo la struttura (e quella, tranquilla, si impara).</p>
+<p><strong>Ad Ambiziosa 2027 vedi come si costruisce, un pezzo alla volta</strong>: cosa vendere, come farti trovare, come accompagnare le persone fino all'acquisto e quanto vuoi incassare nell'anno.</p>
+<p>Il sabato ti faccio vedere il sistema che uso io ogni giorno.<br />La domenica lo provi con il tuo gruppo, su un progetto che il mio team ha preparato prima.<br />Intanto il team passa tra i tavoli e corregge il lavoro di ogni gruppo.</p>
     </>
   );
 }
@@ -377,13 +301,13 @@ const PENSIERI_FREELANCE = [
 ];
 const TILT_PENSIERI = [-4, 3, -2, 5, -5, 2, -3];
 const PENSIERI_AZIENDA = [
-  "L'ecosistema di offerte",
+  "Le offerte che lavorano insieme",
   "I lanci da fare durante l'anno",
-  "I funnel per acquisire clienti",
-  "Le ads che li alimentano",
-  "La struttura fiscale",
+  "Il percorso che porta clienti",
+  "Le ads che lo alimentano",
+  "Le tasse da mettere da parte",
   "Il previsionale",
-  "Chi assumere nel team",
+  "A chi passare un lavoro",
   "I processi per non fare tutto tu",
   "I numeri e i margini",
   "Dove vuoi essere fra tre anni",
@@ -517,8 +441,7 @@ function Forfettario() {
               Se sei in regime forfettario
             </p>
             <p className="mt-3 font-display text-2xl leading-snug text-[#282828] sm:text-3xl">
-              Sei in forfettario? Allora c'è una cosa che devi sapere prima di diventare
-              un'azienda
+              Sei in forfettario? Allora c'è una cosa che devi sapere prima di crescere
             </p>
           </div>
           <div className="mt-5 space-y-4">
@@ -527,18 +450,11 @@ function Forfettario() {
               benissimo così.
             </p>
             <p className={testo}>
-              Il problema è che ha <strong>un tetto di 85.000 €</strong>. E se hai l'ambizione di
+              Il problema è che ha <strong>un tetto di 85.000 €</strong>.<br />E se hai l'ambizione di
               far crescere la tua attività, prima o poi quel tetto lo tocchi.
             </p>
             <p className={testo}>
-              Quando lo superi, però, non puoi metterti lì a costruire la struttura con calma.{" "}
-              <strong>
-                Le offerte, il team, i funnel, i lanci e le sponsorizzate devono essere già pronti e
-                rodati
-              </strong>
-              , sennò ti ritrovi con più tasse da pagare e un'attività che è ancora tutta sulle tue
-              spalle (e lì sì che diventa un bel casino).
-            </p>
+              Quando lo superi, però, non puoi metterti lì a costruire la struttura con calma.<br /><strong>Le offerte, il percorso di vendita, i lanci, le sponsorizzate e le persone che ti aiutano devono essere già pronti e rodati</strong>, sennò ti ritrovi con più tasse da pagare e un'attività che è ancora tutta sulle tue spalle (e lì sì che diventa un bel casino).</p>
             <p className={testo}>Fidati, non è il momento in cui vuoi improvvisare.</p>
           </div>
         </div>
@@ -549,12 +465,10 @@ function Forfettario() {
               va benissimo, goditelo
             </>,
             <>
-              <span className="font-semibold">Quando inizi ad avvicinarti</span> · è il momento di
-              costruire la struttura
+              <span className="font-semibold">Quando inizi ad avvicinarti</span> · offerte e percorso di vendita devono già esserci
             </>,
             <>
-              <span className="font-semibold">Quando lo superi</span> · la struttura deve già
-              funzionare da sola
+              <span className="font-semibold">Quando lo superi</span> · devono già essere rodati
             </>,
           ].map((riga, i) => (
             <p
@@ -565,8 +479,7 @@ function Forfettario() {
             </p>
           ))}
           <p className={`mt-6 ${testo}`}>
-            Per questo ad Ambiziosa ci lavoriamo adesso,{" "}
-            <strong>prima che arrivi il tetto</strong>.
+            Per questo ad Ambiziosa ne parliamo adesso, anche se a quel tetto magari ti manca ancora tanto: <strong>le stesse cose che ti aiutano a trovare clienti oggi ti serviranno quando ci arrivi</strong>.
           </p>
         </div>
       </div>
@@ -592,11 +505,10 @@ function SchemiFreelanceAzienda() {
       <figure>
         <figcaption className="text-center">
           <p className={`${etichetta} text-[var(--gold-text)]`}>
-            Se vuoi strutturarti come un'azienda
+            Quando hai una struttura
           </p>
           <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-[17px]">
-            Eh, le cose cambiano: c'è tanto altro a cui pensare, ma non lo porti più tutto sulle
-            tue spalle.
+            Eh, le cose cambiano: c'è tanto altro a cui pensare, ma ogni cosa ha il suo posto e non la porti più tutta sulle tue spalle.
           </p>
         </figcaption>
         <div className="mt-6">
@@ -622,7 +534,7 @@ type Relatore = { nome: string; ruolo: string; foto?: string };
 const R_CARLOTTA: Relatore = { nome: "Carlotta Sgarra", ruolo: "Fondatrice", foto: avatarCarlotta };
 const R_SHARON: Relatore = { nome: "Sharon Convertino", ruolo: "Contenuti e organico", foto: avatarSharon };
 const R_VITO: Relatore = { nome: "Vito Longo", ruolo: "Ads", foto: fotoVito };
-const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Funnel e lanci", foto: fotoAndrea };
+const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Percorso di vendita e lanci", foto: fotoAndrea };
 const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA, R_SHARON, R_VITO],
   [R_CARLOTTA, R_ANDREA, R_VITO],
@@ -736,13 +648,10 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
           sola ogni volta che ti servirà.
         </p>
         <p>
-          Vedremo anche <strong>come farti riconoscere nel tuo settore</strong>, anche quando sembra
-          che tutte facciano la stessa identica cosa.
+          Vedremo anche <strong>come farti riconoscere nel tuo settore</strong>, pure quando sembra che tutte facciano la stessa identica cosa.
         </p>
         <p>Subito dopo Vito ti spiegherà come far arrivare persone nuove con le ads.</p>
-        <p>
-          Eh sì, si parte proprio da te, perché l'azienda poi te la porti dietro tutti i giorni.
-        </p>
+        <p><strong>Eh sì, si parte proprio da te, perché quello che costruisci poi te lo porti dietro tutti i giorni.</strong></p>
       </>
     ),
     domande: [
@@ -757,33 +666,17 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
     title: "Le offerte, i funnel e i lanci della tua azienda",
     body: (
       <>
-        <p>Trovi clienti ogni mese, ma sei sicura di trovarli anche fra due mesi?</p>
-        <p>
-          Nel pomeriggio ti farò vedere cosa cambia fra vendere da freelance e vendere da azienda.
-        </p>
-        <p>
-          Finché sei freelance ti basta un'offerta, una call e via, quando diventi azienda invece ti
-          servono più offerte che girano insieme: una più accessibile che porta da te persone
-          nuove (ed è anche il modo per farti provare da chi ancora non si fida), una intermedia e
-          una più importante.
-        </p>
-        <p>
-          Poi Andrea ti porterà i funnel e i lanci: come accompagni una persona dal tuo profilo
-          all'acquisto e come organizzi l'apertura delle vendite di una tua offerta.
-        </p>
-        <p>Infine Vito tornerà sul palco per collegare le ads a quel percorso.</p>
-        <p>
-          <strong>
-            Uscirai con le idee chiare su come impostare le tue offerte e da dove far arrivare i
-            clienti dei prossimi mesi
-          </strong>
-          , invece di sperarci.
-        </p>
+<p>Magari questo mese i clienti li hai, ma sei sicura di trovarli anche fra due mesi?</p>
+<p>Nel pomeriggio ti farò vedere cosa cambia fra vendere una cosa sola e avere un sistema di offerte.<br />All'inizio ti basta un'offerta, una call e via, però se quella rallenta si svuota il mese.</p>
+<p>Per questo ti servono <strong>più offerte che girano insieme</strong>: una più accessibile che porta da te persone nuove (ed è anche il modo per farti provare da chi ancora non si fida), una intermedia e una più importante.</p>
+<p>Poi Andrea ti porterà il percorso di vendita e i lanci: come accompagni una persona dal tuo profilo all'acquisto e come organizzi l'apertura delle vendite di una tua offerta.</p>
+<p>Infine Vito tornerà sul palco per collegare le ads a quel percorso.</p>
+<p>Uscirai sapendo <strong>come si imposta un sistema di offerte e da dove si fanno arrivare i clienti dei mesi dopo</strong>, invece di sperarci.</p>
       </>
     ),
-    close: "Qua creiamo il sistema, non puoi mettere in piedi un'azienda con la fortuna.",
+    close: "Qua vedi come si costruisce quello che ti porta clienti, perché un anno di lavoro non lo puoi affidare alla fortuna.",
     domande: [
-      "Come trovo clienti costanti, invece di essere sempre in cerca?",
+      "Come trovo clienti costanti, invece di dover ricominciare a cercarli ogni mese?",
       "Come trasmetto fiducia in un settore che pensa di sapere già tutto?",
       "Cosa mi manca per avere più numeri?",
       "Quante offerte mi servono e a che prezzo le metto?",
@@ -794,27 +687,16 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
     title: "Come costruire il team e fare il previsionale del 2027",
     body: (
       <>
-        <p>
-          Per chiudere il sabato ti farò vedere come si costruisce un team: a chi passare una parte
-          del lavoro, quanto chiedere e come tenerlo organizzato (e di errori, credimi, ne ho fatti
-          parecchi).
-        </p>
-        <p>
-          Poi faremo il previsionale:{" "}
-          <strong>
-            come si decide che fatturato fare nel 2027, con quali offerte e dove portare la tua
-            azienda
-          </strong>
-          .
-        </p>
+<p>Per chiudere il sabato ti farò vedere come si costruisce un team, anche se oggi lavori da sola: a chi passare una parte del lavoro, quanto chiedere e come tenerlo organizzato (e di errori, credimi, ne ho fatti parecchi).</p>
+<p>Poi faremo il previsionale: <strong>come si decide quanto vuoi fatturare nel 2027, con quali offerte e dove vuoi portare la tua attività</strong>.</p>
       </>
     ),
-    close: "Ed è qui che finalmente smetti di fare tutto da sola.",
+    close: "Ed è qui che capirai da dove cominciare per non fare più tutto da sola.",
     domande: [
       "Come costruisco un team di persone di cui mi posso fidare?",
-      "La mia attività può diventare un'azienda o è solo una passione costosa?",
+      "La mia attività può reggersi sulle sue gambe o è solo una passione costosa?",
       "Riuscirò a investire su di me al 100%?",
-      "Chi assumo per prima e quanto la pago?",
+      "A chi passo il primo pezzo di lavoro e quanto la pago?",
       "Come decido quanto voglio fatturare nel 2027 senza tirare a caso?",
     ],
   },
@@ -1553,7 +1435,7 @@ const ANIME: { nome: string; foto: string; testo: React.ReactNode }[] = [
     testo: (
       <>
         È quella che <strong>trova clienti, vende, risponde ai messaggi dal letto</strong> e regge
-        tutto sulle sue spalle. È lei che ti ha portata fin qui e meno male che c'è stata.
+        tutto sulle sue spalle.<br />È lei che ti ha portata fin qui e meno male che c'è stata.
       </>
     ),
   },
@@ -1563,7 +1445,7 @@ const ANIME: { nome: string; foto: string; testo: React.ReactNode }[] = [
     testo: (
       <>
         È quella che vorrebbe <strong>vivere bene, avere del tempo per sé</strong> e restare se
-        stessa mentre il lavoro cresce. Quando la guerriera fa tutto da sola, lei resta senza voce.
+        stessa mentre il lavoro cresce.<br />Quando la guerriera fa tutto da sola, lei resta senza voce.
       </>
     ),
   },
@@ -1593,8 +1475,7 @@ export function DueAnime() {
             <span className={GOLD}>un'anima da guerriera e una da angelo</span>
           </h2>
           <p className={`mt-6 ${P_LIGHT}`}>
-            Nessuna delle due è sbagliata, anzi: <strong>ti servono tutte e due</strong>. Il
-            problema arriva quando una prende tutto lo spazio e l'altra sparisce.
+            Nessuna delle due è sbagliata, anzi: <strong>ti servono tutte e due</strong>.<br />Il problema arriva quando una prende tutto lo spazio e l'altra sparisce.
           </p>
         </Appear>
         <Appear className="mx-auto mt-12 max-w-4xl">
@@ -1638,8 +1519,7 @@ export function DueAnime() {
         <Appear className={`mx-auto mt-10 max-w-3xl space-y-5 text-center ${P_LIGHT}`}>
           <p>
             Ad Ambiziosa non spegniamo la guerriera, <strong>le diamo una struttura</strong>, così
-            smette di reggere tutto da sola e anche l'angelo torna ad avere il suo spazio. Ed è
-            proprio per questo che i biglietti si chiamano Piuma, Spada e Armatura.
+            smette di reggere tutto da sola e anche l'angelo torna ad avere il suo spazio.<br />Ed è proprio per questo che i biglietti si chiamano Piuma, Spada e Armatura.
           </p>
         </Appear>
       </div>
@@ -1692,31 +1572,12 @@ export function BuildB() {
 }
 
 const DOMENICA_PUNTI: React.ReactNode[] = [
-  <>
-    Ti siedi al tavolo con il tuo gruppo e lavorate su{" "}
-    <strong>un progetto specifico che il mio team ha preparato prima</strong>, con numeri e
-    situazioni vere.
-  </>,
-  <>
-    Mettete giù <strong>tutta la struttura dell'azienda nella pratica</strong>: le offerte, il
-    funnel, come arrivano i clienti, chi fa cosa nel team.
-  </>,
-  <>
-    Riempite il workbook con quello che hai sentito il sabato, così le cose che hai preso di appunti
-    diventano <strong>passaggi concreti</strong>.
-  </>,
-  <>
-    Il mio team gira tra i tavoli e <strong>vi corregge</strong>, ognuno sulla sua parte,
-    dall'identità del brand fino al funnel.
-  </>,
-  <>
-    Ogni gruppo sceglie una capogruppo che presenta il progetto sul palco e{" "}
-    <strong>quello più convincente vince un premio</strong>.
-  </>,
-  <>
-    Torni a casa con uno schema già provato che puoi{" "}
-    <strong>replicare sulla tua azienda</strong> appena rientri.
-  </>,
+<>Ti siedi al tavolo con il tuo gruppo e lavorate su <strong>un progetto specifico che il mio team ha preparato prima</strong>, vicino alle professioni di chi partecipa.</>,
+<>Mettete giù <strong>tutta la struttura di quel progetto</strong>: le offerte, il percorso di vendita, come arrivano i clienti, chi fa cosa.</>,
+<>Riempite il workbook con quello che avete sentito il sabato, così gli appunti che avete preso diventano <strong>passaggi concreti</strong>.</>,
+<>Il mio team gira tra i tavoli e <strong>vi corregge</strong>, ognuno sulla sua parte, dall'identità fino al percorso di vendita.</>,
+<>Ogni gruppo sceglie una capogruppo che presenta il progetto sul palco e <strong>quello più convincente vince un premio</strong>.</>,
+<>Torni a casa con uno schema già provato, <strong>da riportare sulla tua attività</strong> appena rientri.</>,
 ];
 
 function Domenica() {
@@ -1729,7 +1590,7 @@ function Domenica() {
             <span className={GOLD}>metti in pratica quello che hai visto il sabato</span>
           </h2>
           <p className={`mt-5 max-w-3xl ${P_LIGHT}`}>
-            Il sabato ascolti, la domenica <strong>si lavora in gruppo</strong>. Dalle 9 alle 16
+            Il sabato ascolti, la domenica <strong>si lavora in gruppo</strong>.<br />Dalle 9 alle 16
             prendiamo tutto quello che abbiamo visto e lo mettiamo in pratica, insieme.
           </p>
         </Appear>

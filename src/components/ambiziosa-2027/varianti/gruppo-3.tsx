@@ -57,10 +57,10 @@ const PREMIUM_ITEMS: React.ReactNode[] = [
   <>
     <strong>Il mastermind online con tutto il mio team</strong>, circa un mese dopo l'evento: una
     sera di circa tre ore in cui correggiamo il progetto di ognuna, uno alla volta, davanti al
-    gruppo e sui numeri della sua attività. La data te la diamo a Genova.
+    gruppo e sui numeri della sua attività.<br />La data te la diamo a Genova.
   </>,
   <>
-    <strong>Un mastermind con me</strong>, di circa due ore, tutto sulla tua azienda.
+    <strong>Un mastermind con me</strong>, di circa due ore, tutto sulla tua attività.
   </>,
   <>
     <strong>L'analisi dei tuoi contenuti fatta da me</strong>, dopo l'evento.
@@ -117,7 +117,7 @@ const TICKETS: Ticket[] = [
     features: [
       "Tutto quello che c'è nel biglietto Spada",
       "Il mastermind online con tutto il team, circa un mese dopo l'evento: una sera di circa tre ore sul progetto di ognuna",
-      "Un mastermind di circa due ore con Carlotta, sulla tua azienda",
+      "Un mastermind di circa due ore con Carlotta, sulla tua attività",
       "L'analisi dei tuoi contenuti fatta da Carlotta, dopo l'evento",
       "Un regalo speciale che ti darò durante l'evento live",
     ],
@@ -281,19 +281,9 @@ const FAQS: Faq[] = [
     q: "La domenica lavoro sulla mia attività?",
     a: (
       <>
-        <p>
-          <strong>Lavorerai in gruppo su un progetto preparato dal mio team</strong> e ne
-          costruirai tutta la struttura aziendale: la stessa che poi riporterai nella tua futura
-          azienda.
-        </p>
-        <p>
-          <strong>Per la tua attività c'è il mastermind del biglietto Armatura</strong>, circa un
-          mese dopo l'evento.
-        </p>
-        <p>
-          Con 100 persone in sala è il modo in cui ognuno del team riesce a correggere la sua parte
-          per tutti i gruppi.
-        </p>
+<p>No, <strong>lavorerai in gruppo su un progetto preparato dal mio team</strong> e ne costruirai tutta la struttura, così a casa saprai come rifarla sulla tua attività.</p>
+<p>Siamo in 100, quindi ognuno del team corregge la sua parte in tutti i gruppi.</p>
+<p><strong>Per la tua attività c'è il mastermind del biglietto Armatura</strong>, circa un mese dopo l'evento.</p>
       </>
     ),
   },
@@ -305,7 +295,7 @@ const FAQS: Faq[] = [
         <p>
           Con il biglietto Piuma, che da questa pagina costa 197 € fino al 31 dicembre,{" "}
           <strong>hai un sabato intero di formazione con me, Sharon, Vito e Andrea</strong>:
-          identità, contenuti, ads, offerte, funnel, team e previsionale.
+          identità, contenuti, ads, offerte, percorso di vendita, team e previsionale.
         </p>
         <p>
           Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
@@ -330,17 +320,13 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "Sono agli inizi: ha senso che venga?",
+    q: "Non ho ancora clienti stabili: ha senso che venga?",
     a: (
       <>
-        <p>Sì, se hai la visione in grande.</p>
-        <p>
-          Anzi, Ambiziosa <strong>ti dà già tutta la strada tracciata</strong> e ti fa evitare un
-          sacco di errori.
-        </p>
-        <p>
-          Se invece non hai ancora venduto niente, per ora ti conviene partire dai primi clienti.
-        </p>
+<p>Sì, se hai una visione grande.</p>
+<p>Anzi, è proprio quando i clienti vanno e vengono che ti serve capire <strong>da dove farli arrivare e cosa proporre</strong>.</p>
+<p>Ad Ambiziosa ti mostriamo la strada che abbiamo già fatto noi, così ti eviti un sacco di errori.</p>
+<p>Se invece non hai ancora venduto niente, per ora ti conviene partire dai primi clienti.</p>
       </>
     ),
   },
@@ -357,16 +343,12 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "Non so nemmeno se la mia attività può diventare un'azienda o se è solo una passione costosa.",
+    q: "Non so nemmeno se la mia attività può reggersi sulle sue gambe o se è solo una passione costosa.",
     a: (
       <>
-        <p>È una domanda che mi sono fatta anch'io, quindi ti capisco benissimo.</p>
-        <p>
-          Il sabato, con il previsionale,{" "}
-          <strong>lo scopri con i numeri</strong>: quanto incassi, quanto ti resta e cosa ti serve
-          per farla reggere.
-        </p>
-        <p>Almeno la decisione la prendi con i conti davanti.</p>
+<p>È una domanda che mi sono fatta anch'io, quindi ti capisco benissimo.</p>
+<p>Il sabato, con il previsionale, <strong>vedrai come si fanno i conti</strong>: quanto incassi, quanto ti resta e cosa ti serve per farla reggere.</p>
+<p>Almeno la decisione la prendi con i conti davanti.</p>
       </>
     ),
   },
@@ -384,15 +366,11 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "Sono in regime forfettario: è presto per pensare all'azienda?",
+    q: "Sono in regime forfettario: è presto per pensare alla struttura?",
     a: (
       <>
-        <p>No, anzi, è proprio adesso che ci devi pensare.</p>
-        <p>
-          Quando superi il tetto devi avere già{" "}
-          <strong>una struttura rodata e dei sistemi che ti portano clienti</strong>, sennò è un
-          bel casino.
-        </p>
+<p>No, anzi, è proprio adesso che ci devi pensare.</p>
+<p>Quando superi il tetto devi avere già <strong>offerte, percorso di vendita e conti che funzionano</strong>, sennò è un bel casino.</p>
       </>
     ),
   },
@@ -408,7 +386,7 @@ const FAQS: Faq[] = [
         </p>
         <p>
           E poi, diciamocelo,{" "}
-          <strong>è proprio la struttura che ti ridà un po' del tempo che adesso non hai</strong>.
+          <strong>quando sai da dove arrivano i clienti ti riprendi anche un po' del tempo che adesso non hai</strong>.
         </p>
       </>
     ),
@@ -446,8 +424,7 @@ const FAQS: Faq[] = [
     q: "Dove posso dormire?",
     a: (
       <p>
-        La zona più comoda è quella della stazione di Brignole, a due passi dalla location. Nel
-        gruppo WhatsApp di chi ha il biglietto ci si organizza anche per dividere la stanza.
+        La zona più comoda è quella della stazione di Brignole, a due passi dalla location.<br />Nel gruppo WhatsApp di chi ha il biglietto ci si organizza anche per dividere la stanza.
       </p>
     ),
   },
@@ -464,12 +441,22 @@ const FAQS: Faq[] = [
     q: "I prezzi sono IVA inclusa?",
     a: <p>Sì, tutti i prezzi che vedi in questa pagina sono IVA inclusa.</p>,
   },
+  {
+    q: "Non voglio creare un'azienda: Ambiziosa fa per me lo stesso?",
+    a: (
+      <>
+<p>Sì, perché <strong>la struttura ti serve anche se lavori da sola</strong>.</p>
+<p>Ti servono offerte chiare, un modo per farti trovare e un piano per l'anno, senza dipendenti e senza uffici.</p>
+<p>L'azienda è un passo che magari farai più avanti, se ne avrai voglia.</p>
+      </>
+    ),
+  },
 ];
 
 // Gruppi della variante 21A: indici delle domande in FAQS.
 const FAQ_GROUPS: { label: string; items: number[] }[] = [
   { label: "Logistica", items: [0, 1, 9, 10, 11] },
-  { label: "Fa per me?", items: [2, 5, 6, 7, 8] },
+  { label: "Fa per me?", items: [2, 5, 16, 6, 7, 8] },
   { label: "Il biglietto", items: [3, 4, 12, 13] },
 ];
 
@@ -480,36 +467,14 @@ function ClosingText({ dark = true }: { dark?: boolean }) {
         L'anno scorso ho lanciato <strong>Ambiziosa per la prima volta</strong> ed è diventato{" "}
         <strong>il mio evento live esclusivo</strong>.
       </p>
-      <p>
-        E ho deciso di rifarlo perché ogni settimana parlo con clienti che hanno{" "}
-        <strong>l'ambizione di diventare imprenditrici</strong>, ma non sanno da dove cominciare.
-      </p>
-      <p>
-        E non è colpa loro: di come funziona davvero l'imprenditoria{" "}
-        <strong>non ne parla mai nessuno</strong>, soprattutto quando sei una donna. Ti spiegano
-        come fare un Reel o come trovare i primi clienti, ma come si costruisce un'azienda (le
-        offerte, il team, i numeri, le tasse) quello no.
-      </p>
-      <p>
-        Io l'ho imparato da sola, sbagliando parecchio. Per questo ho voluto{" "}
-        <strong>un evento tutto su questo</strong>, con me e il mio team sul palco, che la domenica
-        corregge tutto quello che costruisci.
-      </p>
-      <p>
-        È per chi oggi è ancora piccola ma ha una visione grande e vuole un'azienda che regga, per chi preferisce decidere con
-        altre persone accanto invece che da sola alle 23 e per chi vuole far crescere la sua attività
-        senza perdere se stessa (e divertendosi ancora un po').
-      </p>
-      <p>
-        Quello che voglio darti non è diventare la grande imprenditrice che fa tanti soldi, ma{" "}
-        <strong>un'imprenditrice fedele a se stessa</strong>, con una vita, del tempo libero e lo
-        spazio per continuare a evolvere.
-      </p>
-      <p>
-        Porta il computer, la voglia di metterti in gioco e{" "}
-        <strong>tutte le domande che hai</strong>.
-      </p>
-      <p>Ci vediamo a Genova.</p>
+<p>E ho deciso di rifarlo perché ogni settimana parlo con clienti che hanno <strong>una visione grande</strong>, ma non sanno da dove cominciare per darle una struttura.</p>
+<p>E non è colpa loro: di come funziona l'imprenditoria <strong>non ne parla mai nessuno</strong>, soprattutto quando sei una donna.<br />Ti spiegano come fare un Reel o come trovare i primi clienti, ma come si mette in piedi tutto quello che c'è dietro (le offerte, il percorso di vendita, i numeri, le persone che ti aiutano) quello no.</p>
+<p>Io l'ho imparato da sola, sbagliando parecchio.<br />Per questo ho voluto <strong>un evento tutto su questo</strong>, con me e il mio team sul palco e una domenica in cui correggiamo il lavoro di ogni gruppo.</p>
+<p><strong>È per chi oggi è freelance, magari senza clienti stabili, ma ha una visione grande e vuole una struttura per trovare clienti in modo più prevedibile.</strong></p>
+<p>È per chi preferisce decidere con altre persone accanto invece che da sola alle 23 e per chi vuole far crescere la sua attività senza perdere se stessa (e divertendosi ancora un po').</p>
+<p>Quello che voglio per te non è che diventi la grande imprenditrice che fa tanti soldi, ma <strong>un'imprenditrice fedele a se stessa</strong>, con una vita, del tempo libero e lo spazio per continuare a evolvere.</p>
+<p>Porta il computer, la voglia di metterti in gioco e <strong>tutte le domande che hai</strong>.</p>
+<p><strong>Ci vediamo a Genova.</strong></p>
     </div>
   );
 }

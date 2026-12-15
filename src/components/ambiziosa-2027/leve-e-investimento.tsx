@@ -10,33 +10,34 @@ const LEVE: { titolo: string; righe: string[] }[] = [
     righe: [
       "Agli altri eventi di solito funziona così: stai seduta due giorni ad ascoltare, riempi un quaderno di appunti e il lunedì non sai da dove partire.",
       "Ecco, ci sono passata un sacco di volte anch'io: uscivo carica a mille e dopo una settimana ero punto e a capo.",
-      "Per questo ad Ambiziosa la domenica è un laboratorio, dove ti siedi con il tuo gruppo, apri il computer e costruisci la struttura di un'azienda dall'inizio alla fine.",
+      "Per questo ad Ambiziosa la domenica è un laboratorio, dove ti siedi con il tuo gruppo, apri il computer e costruisci la struttura di un progetto dall'inizio alla fine.",
       "Così torni a casa con uno schema già provato da riportare sulla tua attività.",
     ],
   },
   {
-    titolo: "Ti corregge il lavoro chi lo fa ogni giorno nella mia azienda",
+    titolo: "A correggervi è chi fa questo lavoro ogni giorno insieme a me",
     righe: [
       "Di solito sul palco c'è un relatore che ti spiega la teoria e poi se ne va.",
-      "Qui con me salgono Sharon, Vito e Andrea, cioè le persone che seguono ogni giorno i contenuti, le ads, i funnel e i lanci della mia azienda.",
+      "Qui con me salgono Sharon, Vito e Andrea, cioè le persone che ogni giorno seguono i miei contenuti, le ads, i percorsi di vendita e i lanci.",
       "La domenica poi passeranno da ogni gruppo e ognuno correggerà la sua parte.",
-      "Insomma, vedi con i tuoi occhi chi fa cosa in un'azienda che funziona.",
+      "Insomma, vedi con i tuoi occhi chi fa cosa e come ci dividiamo il lavoro.",
     ],
   },
   {
     titolo: "Siamo in 100 e ci conosciamo tutte",
     righe: [
       "Agli eventi da mille persone di solito torni a casa con le slide e nessun contatto nuovo.",
-      "Qui invece ci si conosce già prima di partire, nel gruppo WhatsApp, e a Genova ci si ritrova allo speed date del sabato sera e al tavolo del laboratorio.",
-      "A Genova magari ci arrivi da sola, ma riparti con delle colleghe con cui restare in contatto.",
+      "Qui invece ci si conosce già prima di partire, nel gruppo WhatsApp.",
+      "A Genova poi ci si ritrova allo speed date del sabato sera e al tavolo del laboratorio.",
+      "Magari ci arrivi da sola, ma riparti con delle colleghe con cui restare in contatto.",
     ],
   },
   {
     titolo: "Te lo racconto io, che ci sono passata",
     righe: [
-      "Capita spesso che a parlare di azienda sul palco sia chi l'ha studiata sui libri.",
-      "Io l'ho costruita un pezzo alla volta, partendo da pochi clienti e da mesi molto magri, quindi i dubbi di chi oggi è ancora piccola li conosco uno per uno.",
-      "Per questo ad Ambiziosa ti racconto le scelte che ho fatto, gli sbagli e quello che rifarei, così ti risparmi un bel po' di strada.",
+      "Capita spesso che a parlare di struttura sul palco sia chi l'ha studiata sui libri.",
+      "Io la mia l'ho costruita un pezzo alla volta, partendo da pochi clienti e da mesi molto magri, quindi i dubbi di chi oggi è ancora piccola li conosco uno per uno.",
+      "Per questo ad Ambiziosa ti racconto le scelte che ho fatto, gli sbagli e quello che rifarei, così ti risparmi un bel po' di errori.",
     ],
   },
 ];
@@ -80,9 +81,9 @@ export function QuattroLeve() {
 
 const INVESTIMENTO = [
   "Ti capisco, perché sono genovese e sono cresciuta sentendomi ripetere che bisogna essere braccino corto e risparmiare su tutto.",
-  "Poi ho aperto la partita IVA e mi sono accorta che per fare impresa i soldi escono in continuazione: commercialista, tasse, strumenti, formazione, collaboratori.",
+  "Poi ho aperto la partita IVA e mi sono accorta che quando lavori in proprio i soldi escono in continuazione: commercialista, tasse, strumenti, formazione, collaboratori.",
   "All'inizio andavo in panico a ogni spesa.",
-  "A un certo punto però ho capito che quei soldi li stavo usando per costruire la mia azienda.",
+  "A un certo punto però ho capito che con quei soldi stavo costruendo le fondamenta di quello che ho oggi.",
   "Ed è proprio nei mesi in cui fatturi poco che conviene scegliere dove andare, perché correggere la rotta più avanti ti costerà tempo e soldi che a quel punto avrai meno voglia di spendere.",
   "Il sabato lo chiudiamo con il previsionale, così tornerai a casa sapendo come si decide quanto fatturare nel 2027, quanto mettere da parte per le tasse e quanto ti resta per crescere.",
 ];

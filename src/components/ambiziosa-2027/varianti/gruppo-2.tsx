@@ -39,17 +39,16 @@ import netSharonCarlotta from "@/assets/ambiziosa-sharon-carlotta-web.jpg";
 // La bio, scritta come la racconterebbe Carlotta a voce.
 const HOST_PARAS: React.ReactNode[] = [
   <>
-    Lavoro con professioniste e imprenditrici che hanno voglia di far crescere la loro attività
-    fino a farla diventare <strong>un'azienda vera</strong>, però senza snaturarsi per strada.
+    Lavoro con professioniste e imprenditrici che hanno voglia di far crescere la loro attività e di darle <strong>una struttura che regga</strong>, però senza snaturarsi per strada.
   </>,
   <>
-    Ti racconto un attimo da dove arrivo. Ho iniziato con un telefono in mano, in una stanza che
+    Ti racconto un attimo da dove arrivo.<br />Ho iniziato con un telefono in mano, in una stanza che
     dividevo con i miei due fratelli, con il gatto che mi faceva compagnia come se fosse il mio
     primo fan e <strong>una paura matta di deludere i miei genitori</strong>.
   </>,
   <>
     Lavoravo dieci ore al giorno e a fine mese sul conto c'erano sempre gli stessi{" "}
-    <strong>800 euro</strong>. Più di una volta mi sono chiesta se fosse un lavoro vero o solo una
+    <strong>800 euro</strong>.<br />Più di una volta mi sono chiesta se fosse un lavoro o solo una
     passione che mi costava un sacco.
   </>,
   <>
@@ -61,17 +60,15 @@ const HOST_PARAS: React.ReactNode[] = [
   </>,
   <>
     Le cose sono cambiate quando ho smesso di guardare cosa facevano le altre e{" "}
-    <strong>ho rimesso al centro me stessa</strong>. Da lì sono cambiati i contenuti, le clienti e
-    anche i soldi. Poi, un pezzo alla volta, sono arrivati la struttura e il team.
+    <strong>ho rimesso al centro me stessa</strong>.<br />Da lì sono cambiati i contenuti, le clienti e anche i soldi.<br />Poi, un pezzo alla volta, sono arrivati la struttura e il team.
   </>,
   <>
     Oggi ho un'azienda, un team che per me è una famiglia e{" "}
     <strong>ho accompagnato più di 1.500 professioniste</strong>.
   </>,
   <>
-    Ti dico la verità: per imparare a fare l'imprenditrice ho perso{" "}
-    <strong>tanto tempo, libertà, felicità e soldi</strong>, perché in Italia nessuno te lo
-    insegna. Un po' di gelosia per la mia azienda ce l'ho, però ad Ambiziosa ti porto lo stesso i
+    Ti dico la verità: per imparare tutto questo ho perso{" "}
+    <strong>tanto tempo, libertà, felicità e soldi</strong>, perché in Italia nessuno te lo insegna.<br />Un po' di gelosia per quello che ho costruito ce l'ho, però ad Ambiziosa ti porto lo stesso i
     miei sbagli e quello che ho capito, così magari tu ci arrivi prima di me (e con qualche errore
     in meno).
   </>,
@@ -192,16 +189,16 @@ const TEAM: {
   {
     name: "Vito Longo",
     role: "Ads",
-    line: "La mattina spiega come far arrivare persone nuove con le ads, il pomeriggio come collegarle al tuo funnel.",
+    line: "La mattina spiega come far arrivare persone nuove con le ads, il pomeriggio come collegarle al tuo percorso di vendita.",
     bio: "Esperto di ads: segue campagne, creatività e budget delle sponsorizzate. Ti aiuta a far arrivare il tuo messaggio alle persone giuste, anche a quelle che ancora non ti conoscono.",
     photo: fotoVito,
     photoPos: "50% 35%",
   },
   {
     name: "Andrea Bonomo",
-    role: "Funnel e lanci",
+    role: "Percorso di vendita e lanci",
     line: "Fa vedere come si porta una persona dal tuo profilo all'acquisto e come si organizza un lancio.",
-    bio: "Esperto di funnel e lanci: segue funnel, email e lanci di percorsi e videocorsi. Ti aiuta a portare chi ti segue fino all'acquisto, senza ansia e senza stress.",
+    bio: "Esperto di percorsi di vendita e lanci: segue pagine, email e lanci di percorsi e videocorsi. Ti aiuta a portare chi ti segue fino all'acquisto, senza ansia e senza stress.",
     photo: fotoAndrea,
     photoPos: "50% 35%",
   },
@@ -215,11 +212,11 @@ function TeamTitle({ dark = false }: { dark?: boolean }) {
       >
         Sul palco non ci salgo da sola, ma con{" "}
         <span className={dark ? "text-primary" : GOLD}>
-          il team che manda avanti la mia azienda
+          il team che lavora con me ogni giorno
         </span>
       </h2>
       <p className={`mt-6 ${dark ? P_DARK : P_LIGHT}`}>
-        Sono le persone che conoscono la mia azienda dall'interno: il sabato saliranno sul palco con
+        Sono le persone che conoscono il mio lavoro dall'interno: il sabato saliranno sul palco con
         i loro interventi e la domenica correggeranno il lavoro del tuo gruppo.
       </p>
     </>
@@ -381,22 +378,10 @@ function TeamBento() {
 /* ================================================================ 10. Per chi è */
 
 const YES: React.ReactNode[] = [
-  <>
-    Hai dei clienti, anche pochi o non tutti i mesi, ma <strong>fai quasi tutto da sola</strong>:
-    i contenuti, le call, i preventivi e le risposte ai messaggi alle undici di sera.
-  </>,
-  <>
-    Ti ripeti spesso <strong>"Se mi fermo io, si ferma tutto"</strong>. Infatti l'ultima volta che
-    hai provato a prenderti una settimana di ferie hai lavorato lo stesso, solo dal telefono.
-  </>,
-  <>
-    Questo mese il lavoro c'è, ma <strong>non sai se ci sarà anche fra due mesi</strong>, così
-    finisci per dire di sì a tutto per paura del mese vuoto.
-  </>,
-  <>
-    Vuoi entrare nel 2027 sapendo <strong>che fatturato vuoi, con quali offerte e chi lavorerà
-    con te</strong>, invece di scoprirlo un mese alla volta.
-  </>,
+<>Hai dei clienti, ma <strong>non sono ancora stabili</strong>: magari sono pochi oppure un mese ci sono e quello dopo no.<br />Intanto fai quasi tutto da sola, dai contenuti ai preventivi alle undici di sera.</>,
+<>Ti ripeti spesso <strong>"Se mi fermo io, si ferma tutto"</strong>.<br />Infatti l'ultima volta che hai provato a prenderti una settimana di ferie hai lavorato lo stesso, solo dal telefono.</>,
+<>Questo mese il lavoro c'è, ma <strong>non sai se ci sarà anche fra due mesi</strong>, così finisci per dire di sì a tutto per paura del mese vuoto.</>,
+<>Vuoi entrare nel 2027 sapendo <strong>quanto vuoi fatturare, con quali offerte e in quali mesi proporle</strong>, invece di scoprirlo un mese alla volta.</>,
 ];
 const NO = [
   "Non hai ancora venduto niente: in quel caso ti conviene partire dai primi clienti e pensare alla struttura più avanti.",
@@ -475,7 +460,7 @@ export function ForWhoChecklist() {
             Fa per te se
           </p>
           <h3 className="mt-2 text-center font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
-            Sei ancora piccola ma hai l'ambizione di trasformare la tua attività in un'azienda
+            Sei freelance, hai una visione grande e ti manca la struttura per portarla avanti
           </h3>
           <ul className="mt-4 border-t border-border">
             {YES.map((t, i) => (
@@ -517,7 +502,7 @@ function ForWhoMirror() {
             <h3
               className={`mx-auto mt-2 max-w-2xl font-display text-xl leading-tight tracking-tight sm:text-2xl ${GOLD}`}
             >
-              Sei ancora piccola ma hai l'ambizione di trasformare la tua attività in un'azienda
+              Sei freelance, hai una visione grande e ti manca la struttura per portarla avanti
             </h3>
           </Appear>
           <div className="mt-10">
@@ -1072,7 +1057,7 @@ const NET_BLOCKS: React.ReactNode[] = [
     </p>
     <p>
       Non c'è mai un momento in cui{" "}
-      <strong>ti siedi a un tavolo e lavori davvero insieme alle altre</strong>, ed è proprio lì
+      <strong>ti siedi a un tavolo e lavori davvero insieme alle altre</strong> ed è proprio lì
       che nascono i rapporti che restano.
     </p>
   </div>,
@@ -1381,8 +1366,7 @@ const CONFRONTO_CENTO: { grandi: string; ambiziosa: React.ReactNode }[] = [
     grandi: "Conosci le due persone sedute accanto a te e il giorno dopo non ti ricordi nemmeno come si chiamano.",
     ambiziosa: (
       <>
-        <strong>Conosci tutte</strong>: il sabato sera c'è lo speed date, un minuto a testa, e
-        arrivi alla domenica sapendo già chi c'è in sala.
+        <strong>Conosci tutte</strong>: il sabato sera c'è lo speed date, un minuto a testa e arrivi alla domenica sapendo già chi c'è in sala.
       </>
     ),
   },
@@ -1390,8 +1374,7 @@ const CONFRONTO_CENTO: { grandi: string; ambiziosa: React.ReactNode }[] = [
     grandi: "Il networking è scambiarsi il profilo Instagram in coda per il caffè.",
     ambiziosa: (
       <>
-        Il networking lo fai lavorando: la domenica sei <strong>in un gruppo piccolo</strong> e
-        con quelle persone ci resti in contatto anche dopo.
+        Il networking lo fai lavorando: la domenica <strong>passi ore con il tuo gruppo</strong> e con quelle persone ci resti in contatto anche dopo.
       </>
     ),
   },
@@ -1399,8 +1382,7 @@ const CONFRONTO_CENTO: { grandi: string; ambiziosa: React.ReactNode }[] = [
     grandi: "Torni a casa con tante pagine di appunti e nessuno che ti dica da dove partire.",
     ambiziosa: (
       <>
-        La domenica costruite <strong>una struttura vera</strong>, che poi riporti sulla tua
-        azienda, e il mio team passa tavolo per tavolo a correggerla.
+        La domenica costruite insieme <strong>la struttura di un progetto</strong> e il mio team passa tavolo per tavolo a correggerla, così poi sai come riportarla sulla tua attività.
       </>
     ),
   },
@@ -1443,7 +1425,7 @@ export function PercheCentoPosti() {
             I posti sono <span className={GOLD}>solo 100</span> e c'è un motivo ben preciso
           </h2>
           <p className={`mt-6 ${P_LIGHT}`}>
-            Lo so, ci sono eventi da 500, 1.000 e anche 2.000 persone. Sono belli, ci sono stata
+            Lo so, ci sono eventi da 500, 1.000 e anche 2.000 persone.<br />Sono belli, ci sono stata
             anche io, però per quello che vogliamo fare noi <strong>servono meno persone</strong>,
             non di più.
           </p>
@@ -1488,7 +1470,7 @@ export function PercheCentoPosti() {
         <Appear className="mx-auto mt-12 max-w-3xl text-center">
           <p className={P_LIGHT}>
             Potevamo prendere una sala più grande, però a quel punto il mio team la domenica non
-            riuscirebbe a passare da ogni tavolo e io non riuscirei a conoscervi una per una.{" "}
+            riuscirebbe a passare da ogni tavolo e io non riuscirei a conoscervi una per una.<br />
             <strong>Per questo quando arriviamo a 100 le iscrizioni si chiudono.</strong>
           </p>
         </Appear>
