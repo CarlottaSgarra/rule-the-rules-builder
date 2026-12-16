@@ -16,8 +16,10 @@ export const PRESENTATION_VIDEO_EMBED: string | null = null;
 // Piazza della Vittoria, in fondo a Viale Brigata Bisagno.
 export const HOTEL_PHOTO: string | null = fotoPiazzaVittoria;
 
-export const MICROCOPY =
-  "100 posti in tutto · early ticket fino al 31 dicembre";
+// Posti ancora liberi sui 100 totali: si aggiorna a mano qui e cambia in tutta la pagina.
+export const POSTI_DISPONIBILI = 98;
+
+export const MICROCOPY = `Ancora ${POSTI_DISPONIBILI} posti disponibili su 100 · early ticket fino al 31 dicembre`;
 
 /* ---------------------------------------------------------------- Utilità */
 

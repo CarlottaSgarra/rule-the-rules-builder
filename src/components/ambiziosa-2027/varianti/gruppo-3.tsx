@@ -15,6 +15,7 @@ import {
   PhotoPh,
   TICKET_LINKS,
   type VariantSection,
+  POSTI_DISPONIBILI,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import carlottaChiusura from "@/assets/ambiziosa-carlotta-muro-web.jpg";
@@ -145,7 +146,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
       </h2>
       <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
-          Early ticket fino al 31 dicembre 2026
+          Ancora {POSTI_DISPONIBILI} posti disponibili · Early ticket fino al 31 dicembre 2026
         </span>
         <div className="space-y-3 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
           <p>Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.</p>
