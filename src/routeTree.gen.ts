@@ -11,10 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccediRegistrazioniRouteImport } from './routes/accedi-registrazioni'
+import { Route as Ambiziosa2027RouteImport } from './routes/ambiziosa-2027'
+import { Route as Ambiziosa2027ProvaRouteImport } from './routes/ambiziosa-2027-prova'
+import { Route as Ambiziosa2027StorieRouteImport } from './routes/ambiziosa-2027-storie'
 import { Route as BRouteImport } from './routes/b'
 import { Route as CandidatiAmbiziosaRouteImport } from './routes/candidati-ambiziosa'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CheckoutVipRouteImport } from './routes/checkout-vip'
+import { Route as GrazieAcquistoAmbiziosa2027RouteImport } from './routes/grazie-acquisto-ambiziosa-2027'
+import { Route as GrazieAcquistoAmbiziosa2027BigliettoRouteImport } from './routes/grazie-acquisto-ambiziosa-2027-biglietto'
+import { Route as GrazieAcquistoAmbiziosa2027SeiDentroRouteImport } from './routes/grazie-acquisto-ambiziosa-2027-sei-dentro'
+import { Route as GrazieAcquistoAmbiziosa2027StorieRouteImport } from './routes/grazie-acquisto-ambiziosa-2027-storie'
+import { Route as GrazieEvergreenRouteImport } from './routes/grazie-evergreen'
 import { Route as GrazieIscrizioneListaAttesaAmbiziosa2027RouteImport } from './routes/grazie-iscrizione-lista-attesa-ambiziosa-2027'
 import { Route as ListaAttesaAmbiziosaRouteImport } from './routes/lista-attesa-ambiziosa'
 import { Route as RegistrazioniRouteImport } from './routes/registrazioni'
@@ -38,6 +46,21 @@ const AccediRegistrazioniRoute = AccediRegistrazioniRouteImport.update({
   path: '/accedi-registrazioni',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Ambiziosa2027Route = Ambiziosa2027RouteImport.update({
+  id: '/ambiziosa-2027',
+  path: '/ambiziosa-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ambiziosa2027ProvaRoute = Ambiziosa2027ProvaRouteImport.update({
+  id: '/ambiziosa-2027-prova',
+  path: '/ambiziosa-2027-prova',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ambiziosa2027StorieRoute = Ambiziosa2027StorieRouteImport.update({
+  id: '/ambiziosa-2027-storie',
+  path: '/ambiziosa-2027-storie',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BRoute = BRouteImport.update({
   id: '/b',
   path: '/b',
@@ -56,6 +79,35 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const CheckoutVipRoute = CheckoutVipRouteImport.update({
   id: '/checkout-vip',
   path: '/checkout-vip',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrazieAcquistoAmbiziosa2027Route =
+  GrazieAcquistoAmbiziosa2027RouteImport.update({
+    id: '/grazie-acquisto-ambiziosa-2027',
+    path: '/grazie-acquisto-ambiziosa-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GrazieAcquistoAmbiziosa2027BigliettoRoute =
+  GrazieAcquistoAmbiziosa2027BigliettoRouteImport.update({
+    id: '/grazie-acquisto-ambiziosa-2027-biglietto',
+    path: '/grazie-acquisto-ambiziosa-2027-biglietto',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GrazieAcquistoAmbiziosa2027SeiDentroRoute =
+  GrazieAcquistoAmbiziosa2027SeiDentroRouteImport.update({
+    id: '/grazie-acquisto-ambiziosa-2027-sei-dentro',
+    path: '/grazie-acquisto-ambiziosa-2027-sei-dentro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GrazieAcquistoAmbiziosa2027StorieRoute =
+  GrazieAcquistoAmbiziosa2027StorieRouteImport.update({
+    id: '/grazie-acquisto-ambiziosa-2027-storie',
+    path: '/grazie-acquisto-ambiziosa-2027-storie',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GrazieEvergreenRoute = GrazieEvergreenRouteImport.update({
+  id: '/grazie-evergreen',
+  path: '/grazie-evergreen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GrazieIscrizioneListaAttesaAmbiziosa2027Route =
@@ -125,10 +177,18 @@ const VipRoute = VipRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accedi-registrazioni': typeof AccediRegistrazioniRoute
+  '/ambiziosa-2027': typeof Ambiziosa2027Route
+  '/ambiziosa-2027-prova': typeof Ambiziosa2027ProvaRoute
+  '/ambiziosa-2027-storie': typeof Ambiziosa2027StorieRoute
   '/b': typeof BRoute
   '/candidati-ambiziosa': typeof CandidatiAmbiziosaRoute
   '/checkout': typeof CheckoutRoute
   '/checkout-vip': typeof CheckoutVipRoute
+  '/grazie-acquisto-ambiziosa-2027': typeof GrazieAcquistoAmbiziosa2027Route
+  '/grazie-acquisto-ambiziosa-2027-biglietto': typeof GrazieAcquistoAmbiziosa2027BigliettoRoute
+  '/grazie-acquisto-ambiziosa-2027-sei-dentro': typeof GrazieAcquistoAmbiziosa2027SeiDentroRoute
+  '/grazie-acquisto-ambiziosa-2027-storie': typeof GrazieAcquistoAmbiziosa2027StorieRoute
+  '/grazie-evergreen': typeof GrazieEvergreenRoute
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
   '/registrazioni': typeof RegistrazioniRoute
@@ -145,10 +205,18 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accedi-registrazioni': typeof AccediRegistrazioniRoute
+  '/ambiziosa-2027': typeof Ambiziosa2027Route
+  '/ambiziosa-2027-prova': typeof Ambiziosa2027ProvaRoute
+  '/ambiziosa-2027-storie': typeof Ambiziosa2027StorieRoute
   '/b': typeof BRoute
   '/candidati-ambiziosa': typeof CandidatiAmbiziosaRoute
   '/checkout': typeof CheckoutRoute
   '/checkout-vip': typeof CheckoutVipRoute
+  '/grazie-acquisto-ambiziosa-2027': typeof GrazieAcquistoAmbiziosa2027Route
+  '/grazie-acquisto-ambiziosa-2027-biglietto': typeof GrazieAcquistoAmbiziosa2027BigliettoRoute
+  '/grazie-acquisto-ambiziosa-2027-sei-dentro': typeof GrazieAcquistoAmbiziosa2027SeiDentroRoute
+  '/grazie-acquisto-ambiziosa-2027-storie': typeof GrazieAcquistoAmbiziosa2027StorieRoute
+  '/grazie-evergreen': typeof GrazieEvergreenRoute
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
   '/registrazioni': typeof RegistrazioniRoute
@@ -166,10 +234,18 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/accedi-registrazioni': typeof AccediRegistrazioniRoute
+  '/ambiziosa-2027': typeof Ambiziosa2027Route
+  '/ambiziosa-2027-prova': typeof Ambiziosa2027ProvaRoute
+  '/ambiziosa-2027-storie': typeof Ambiziosa2027StorieRoute
   '/b': typeof BRoute
   '/candidati-ambiziosa': typeof CandidatiAmbiziosaRoute
   '/checkout': typeof CheckoutRoute
   '/checkout-vip': typeof CheckoutVipRoute
+  '/grazie-acquisto-ambiziosa-2027': typeof GrazieAcquistoAmbiziosa2027Route
+  '/grazie-acquisto-ambiziosa-2027-biglietto': typeof GrazieAcquistoAmbiziosa2027BigliettoRoute
+  '/grazie-acquisto-ambiziosa-2027-sei-dentro': typeof GrazieAcquistoAmbiziosa2027SeiDentroRoute
+  '/grazie-acquisto-ambiziosa-2027-storie': typeof GrazieAcquistoAmbiziosa2027StorieRoute
+  '/grazie-evergreen': typeof GrazieEvergreenRoute
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
   '/registrazioni': typeof RegistrazioniRoute
@@ -188,10 +264,18 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/accedi-registrazioni'
+    | '/ambiziosa-2027'
+    | '/ambiziosa-2027-prova'
+    | '/ambiziosa-2027-storie'
     | '/b'
     | '/candidati-ambiziosa'
     | '/checkout'
     | '/checkout-vip'
+    | '/grazie-acquisto-ambiziosa-2027'
+    | '/grazie-acquisto-ambiziosa-2027-biglietto'
+    | '/grazie-acquisto-ambiziosa-2027-sei-dentro'
+    | '/grazie-acquisto-ambiziosa-2027-storie'
+    | '/grazie-evergreen'
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
     | '/registrazioni'
@@ -208,10 +292,18 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/accedi-registrazioni'
+    | '/ambiziosa-2027'
+    | '/ambiziosa-2027-prova'
+    | '/ambiziosa-2027-storie'
     | '/b'
     | '/candidati-ambiziosa'
     | '/checkout'
     | '/checkout-vip'
+    | '/grazie-acquisto-ambiziosa-2027'
+    | '/grazie-acquisto-ambiziosa-2027-biglietto'
+    | '/grazie-acquisto-ambiziosa-2027-sei-dentro'
+    | '/grazie-acquisto-ambiziosa-2027-storie'
+    | '/grazie-evergreen'
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
     | '/registrazioni'
@@ -228,10 +320,18 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/accedi-registrazioni'
+    | '/ambiziosa-2027'
+    | '/ambiziosa-2027-prova'
+    | '/ambiziosa-2027-storie'
     | '/b'
     | '/candidati-ambiziosa'
     | '/checkout'
     | '/checkout-vip'
+    | '/grazie-acquisto-ambiziosa-2027'
+    | '/grazie-acquisto-ambiziosa-2027-biglietto'
+    | '/grazie-acquisto-ambiziosa-2027-sei-dentro'
+    | '/grazie-acquisto-ambiziosa-2027-storie'
+    | '/grazie-evergreen'
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
     | '/registrazioni'
@@ -249,10 +349,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccediRegistrazioniRoute: typeof AccediRegistrazioniRoute
+  Ambiziosa2027Route: typeof Ambiziosa2027Route
+  Ambiziosa2027ProvaRoute: typeof Ambiziosa2027ProvaRoute
+  Ambiziosa2027StorieRoute: typeof Ambiziosa2027StorieRoute
   BRoute: typeof BRoute
   CandidatiAmbiziosaRoute: typeof CandidatiAmbiziosaRoute
   CheckoutRoute: typeof CheckoutRoute
   CheckoutVipRoute: typeof CheckoutVipRoute
+  GrazieAcquistoAmbiziosa2027Route: typeof GrazieAcquistoAmbiziosa2027Route
+  GrazieAcquistoAmbiziosa2027BigliettoRoute: typeof GrazieAcquistoAmbiziosa2027BigliettoRoute
+  GrazieAcquistoAmbiziosa2027SeiDentroRoute: typeof GrazieAcquistoAmbiziosa2027SeiDentroRoute
+  GrazieAcquistoAmbiziosa2027StorieRoute: typeof GrazieAcquistoAmbiziosa2027StorieRoute
+  GrazieEvergreenRoute: typeof GrazieEvergreenRoute
   GrazieIscrizioneListaAttesaAmbiziosa2027Route: typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   ListaAttesaAmbiziosaRoute: typeof ListaAttesaAmbiziosaRoute
   RegistrazioniRoute: typeof RegistrazioniRoute
@@ -283,6 +391,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccediRegistrazioniRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ambiziosa-2027': {
+      id: '/ambiziosa-2027'
+      path: '/ambiziosa-2027'
+      fullPath: '/ambiziosa-2027'
+      preLoaderRoute: typeof Ambiziosa2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambiziosa-2027-prova': {
+      id: '/ambiziosa-2027-prova'
+      path: '/ambiziosa-2027-prova'
+      fullPath: '/ambiziosa-2027-prova'
+      preLoaderRoute: typeof Ambiziosa2027ProvaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambiziosa-2027-storie': {
+      id: '/ambiziosa-2027-storie'
+      path: '/ambiziosa-2027-storie'
+      fullPath: '/ambiziosa-2027-storie'
+      preLoaderRoute: typeof Ambiziosa2027StorieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/b': {
       id: '/b'
       path: '/b'
@@ -309,6 +438,41 @@ declare module '@tanstack/react-router' {
       path: '/checkout-vip'
       fullPath: '/checkout-vip'
       preLoaderRoute: typeof CheckoutVipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grazie-acquisto-ambiziosa-2027': {
+      id: '/grazie-acquisto-ambiziosa-2027'
+      path: '/grazie-acquisto-ambiziosa-2027'
+      fullPath: '/grazie-acquisto-ambiziosa-2027'
+      preLoaderRoute: typeof GrazieAcquistoAmbiziosa2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grazie-acquisto-ambiziosa-2027-biglietto': {
+      id: '/grazie-acquisto-ambiziosa-2027-biglietto'
+      path: '/grazie-acquisto-ambiziosa-2027-biglietto'
+      fullPath: '/grazie-acquisto-ambiziosa-2027-biglietto'
+      preLoaderRoute: typeof GrazieAcquistoAmbiziosa2027BigliettoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grazie-acquisto-ambiziosa-2027-sei-dentro': {
+      id: '/grazie-acquisto-ambiziosa-2027-sei-dentro'
+      path: '/grazie-acquisto-ambiziosa-2027-sei-dentro'
+      fullPath: '/grazie-acquisto-ambiziosa-2027-sei-dentro'
+      preLoaderRoute: typeof GrazieAcquistoAmbiziosa2027SeiDentroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grazie-acquisto-ambiziosa-2027-storie': {
+      id: '/grazie-acquisto-ambiziosa-2027-storie'
+      path: '/grazie-acquisto-ambiziosa-2027-storie'
+      fullPath: '/grazie-acquisto-ambiziosa-2027-storie'
+      preLoaderRoute: typeof GrazieAcquistoAmbiziosa2027StorieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grazie-evergreen': {
+      id: '/grazie-evergreen'
+      path: '/grazie-evergreen'
+      fullPath: '/grazie-evergreen'
+      preLoaderRoute: typeof GrazieEvergreenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grazie-iscrizione-lista-attesa-ambiziosa-2027': {
@@ -401,10 +565,21 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccediRegistrazioniRoute: AccediRegistrazioniRoute,
+  Ambiziosa2027Route: Ambiziosa2027Route,
+  Ambiziosa2027ProvaRoute: Ambiziosa2027ProvaRoute,
+  Ambiziosa2027StorieRoute: Ambiziosa2027StorieRoute,
   BRoute: BRoute,
   CandidatiAmbiziosaRoute: CandidatiAmbiziosaRoute,
   CheckoutRoute: CheckoutRoute,
   CheckoutVipRoute: CheckoutVipRoute,
+  GrazieAcquistoAmbiziosa2027Route: GrazieAcquistoAmbiziosa2027Route,
+  GrazieAcquistoAmbiziosa2027BigliettoRoute:
+    GrazieAcquistoAmbiziosa2027BigliettoRoute,
+  GrazieAcquistoAmbiziosa2027SeiDentroRoute:
+    GrazieAcquistoAmbiziosa2027SeiDentroRoute,
+  GrazieAcquistoAmbiziosa2027StorieRoute:
+    GrazieAcquistoAmbiziosa2027StorieRoute,
+  GrazieEvergreenRoute: GrazieEvergreenRoute,
   GrazieIscrizioneListaAttesaAmbiziosa2027Route:
     GrazieIscrizioneListaAttesaAmbiziosa2027Route,
   ListaAttesaAmbiziosaRoute: ListaAttesaAmbiziosaRoute,

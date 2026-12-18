@@ -96,13 +96,14 @@ function FilterBody() {
 <p><strong>Una strada che porta le persone fino a te</strong>, cioè il percorso di vendita, dal contenuto che vedono oggi all'offerta che magari compreranno fra due mesi.</p>
 <p><strong>Un piano per l'anno</strong>, dove decidi quanto vuoi incassare, con quali offerte e in quali mesi proporle.</p>
 <p>E per non fare tutto da sola ti serve anche sapere a chi passare un lavoro: il sabato vediamo pure questo.</p>
+<p>Di solito funziona così: fai contenuti, arriva un cliente, poi un altro, poi un altro ancora.<br />A un certo punto ti fermi e dici: "E adesso cosa faccio?".<br /><strong>Una struttura piccola non ti fa andare oltre</strong>, perché non riesce ad accogliere altri clienti.<br />Ecco perché conviene costruirla adesso, anche se oggi ne hai pochi.</p>
 <p>Senza queste tre cose puoi anche pubblicare tutti i giorni, però alla fine corri dalla mattina alla sera e piano piano ti senti soffocare.<br />E oltre ai soldi ci perdi <strong>la tua vena imprenditoriale</strong>: quando non hai mai tempo né spazio in testa, non riesci più a capire cosa vuoi davvero e come vuoi evolvere.</p>
 <p>Se un giorno vorrai far diventare la tua attività un'azienda, quello è il passo dopo.<br />Prima ti serve una base che regga.</p>
 <p><strong>Ambiziosa 2027 è l'evento dal vivo di due giorni a Genova in cui lavoriamo proprio su QUESTA parte.</strong></p>
 <p>Il sabato ti mostreremo come si costruisce e gli appunti li prenderai sul workbook, perché la domenica ti serviranno subito.</p>
 <p>La domenica ci metteremo all'opera al computer, in un laboratorio pratico in gruppo su un progetto preparato dal mio team, che <strong>correggerà tutto quello che costruite</strong>.<br />Un proiettore, le slide e tanto lavoro (tipo università).</p>
 <p><strong>È pensato per chi è freelance e ha una visione più grande di quello che fattura oggi.</strong><br />Va bene anche se non hai ancora clienti stabili, perché magari sono pochi o un mese ci sono e quello dopo no.</p>
-<p>Che tu sia consulente, coach, estetista, insegnante di yoga o architetta, conta di più <strong>dove vuoi arrivare</strong> che quanto fatturi adesso.</p>
+<p>Che tu sia consulente, coach, make up artist, estetista, insegnante di yoga o architetta, conta di più <strong>dove vuoi arrivare</strong> che quanto fatturi adesso.</p>
 <p>Se invece parti da zero, cioè non hai ancora venduto niente, per ora aspetta, perché prima di pensare alla struttura ti servono i primi clienti.</p>
     </>
   );
@@ -663,7 +664,7 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
     ],
   },
   {
-    title: "Le offerte, i funnel e i lanci della tua azienda",
+    title: "Le offerte, il percorso di vendita e i lanci della tua attività",
     body: (
       <>
 <p>Magari questo mese i clienti li hai, ma sei sicura di trovarli anche fra due mesi?</p>

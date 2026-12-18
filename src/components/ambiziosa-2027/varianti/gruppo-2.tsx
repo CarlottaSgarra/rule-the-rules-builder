@@ -12,6 +12,8 @@ import {
   PlayCircle,
   useInView,
   useReducedMotion,
+  WHATSAPP_DOMANDE,
+  IconaWhatsAppPiccola,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import carlottaPorto from "@/assets/carlotta-porto.webp";
@@ -480,6 +482,27 @@ export function ForWhoChecklist() {
               <CheckRow key={t} text={t} delay={0} yes={false} />
             ))}
           </ul>
+        </Appear>
+        <Appear className="mt-14 text-center">
+          <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
+            Non sai se Ambiziosa fa per te? <span className={GOLD}>Chiedilo a me</span>
+          </h3>
+          <p className={`mx-auto mt-4 max-w-2xl ${P_LIGHT}`}>
+            Scrivimi su WhatsApp, anche con un vocale.
+            <br />
+            Raccontami che lavoro fai e a che punto sei, così vediamo insieme se Ambiziosa ti serve adesso.
+          </p>
+          <a
+            href={WHATSAPP_DOMANDE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex min-h-12 items-center justify-center gap-3 rounded-full border-2 border-foreground px-6 py-3 font-condensed text-sm uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-foreground hover:text-background"
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white">
+              <IconaWhatsAppPiccola />
+            </span>
+            Scrivimi su WhatsApp
+          </a>
         </Appear>
       </div>
     </section>

@@ -16,6 +16,8 @@ import {
   TICKET_LINKS,
   type VariantSection,
   POSTI_DISPONIBILI,
+  WHATSAPP_DOMANDE,
+  IconaWhatsAppPiccola,
 } from "@/components/ambiziosa-2027/kit";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import carlottaChiusura from "@/assets/ambiziosa-carlotta-muro-web.jpg";
@@ -243,6 +245,20 @@ function TicketsOutro() {
           Leggi le domande frequenti
         </a>
       </p>
+      <p className="mt-3 text-center text-[15px] leading-relaxed text-foreground/80 sm:text-[17px]">
+        Oppure{" "}
+        <a
+          href={WHATSAPP_DOMANDE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 font-medium text-foreground underline decoration-[#25D366] decoration-2 underline-offset-4"
+        >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white">
+            <IconaWhatsAppPiccola />
+          </span>
+          scrivimi su WhatsApp
+        </a>
+      </p>
     </Appear>
   );
 }
@@ -332,11 +348,12 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "I miei numeri sono ancora piccoli: non è un passo troppo grande?",
+    q: "Fatturo ancora poco: ha senso che venga?",
     a: (
       <>
+        <p>Sì, se hai già venduto qualcosa e hai una visione più grande di quello che fatturi oggi.</p>
         <p>
-          Anzi, è proprio adesso che i numeri sono piccoli che ti conviene capire dove vuoi andare,{" "}
+          Anzi, ti conviene capire dove vuoi andare proprio adesso che i numeri sono piccoli,{" "}
           <strong>perché cambiare strada dopo costa molta più fatica</strong> (e anche parecchi più
           soldi).
         </p>
@@ -446,9 +463,20 @@ const FAQS: Faq[] = [
     q: "Non voglio creare un'azienda: Ambiziosa fa per me lo stesso?",
     a: (
       <>
-<p>Sì, perché <strong>la struttura ti serve anche se lavori da sola</strong>.</p>
-<p>Ti servono offerte chiare, un modo per farti trovare e un piano per l'anno, senza dipendenti e senza uffici.</p>
+<p>Sì, perché più che sull'azienda lavoriamo su <strong>una struttura che ti permetta di accogliere più clienti</strong>.</p>
+<p>Ti servono offerte chiare, un modo per farti trovare e un piano per l'anno, anche se lavori da sola, senza dipendenti e senza uffici.</p>
+<p>E ti servono adesso, anche se i clienti oggi sono pochi.</p>
 <p>L'azienda è un passo che magari farai più avanti, se ne avrai voglia.</p>
+      </>
+    ),
+  },
+  {
+    q: "Ho già investito tanto e non ho ancora recuperato quello che ho speso: ha senso spendere ancora?",
+    a: (
+      <>
+<p>Ti capisco, quando hai già speso tanto è normale andarci piano.</p>
+<p>Se hai già venduto qualcosa, ma ti mancano <strong>un'offerta chiara, un modo per farti trovare o un piano per l'anno</strong>, ad Ambiziosa lavoriamo proprio su questo.</p>
+<p>Se hai ancora il dubbio, scrivimi su WhatsApp prima di prendere il biglietto e raccontami cosa hai già provato.</p>
       </>
     ),
   },
@@ -457,7 +485,7 @@ const FAQS: Faq[] = [
 // Gruppi della variante 21A: indici delle domande in FAQS.
 const FAQ_GROUPS: { label: string; items: number[] }[] = [
   { label: "Logistica", items: [0, 1, 9, 10, 11] },
-  { label: "Fa per me?", items: [2, 5, 16, 6, 7, 8] },
+  { label: "Fa per me?", items: [2, 5, 16, 17, 6, 7, 8] },
   { label: "Il biglietto", items: [3, 4, 12, 13] },
 ];
 

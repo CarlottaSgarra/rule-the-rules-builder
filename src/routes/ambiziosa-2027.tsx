@@ -314,7 +314,7 @@ function Hero() {
               Due giorni dal vivo, con me e il mio team, per costruire la struttura della tua{" "}
               <span className="text-primary">visione imprenditoriale</span>.
             </h1>
-            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">A Genova vedi come si costruiscono offerte chiare, un percorso di vendita e un piano per l'anno: sono i pezzi che ti servono per <strong>trovare clienti in modo più prevedibile nel 2027</strong>.<br />La domenica ci lavori in gruppo, su un progetto preparato dal mio team.</p>
+            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-ink/90">A Genova vedi come si costruiscono offerte chiare, un percorso di vendita e un piano per l'anno: sono i pezzi che ti servono per <strong>trovare clienti in modo più prevedibile nel 2027 e avere una struttura pronta quando saranno di più</strong>.<br />La domenica ci lavori in gruppo, su un progetto preparato dal mio team.</p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">Ti porto <strong>i miei sbagli e quello che ho capito</strong> quando anch'io avevo mesi da 5.000 euro e poi mesi da 800, così ti risparmi un bel pezzo della strada che ho fatto io.</p>
           </Appear>
           <Appear className="mt-8">
