@@ -25,6 +25,7 @@ import proof3 from "@/assets/social-proof-3.jpg";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
 import fotoVito from "@/assets/vito-longo.webp";
 import fotoAndrea from "@/assets/andrea-bonomo.webp";
+import fotoMatteo from "@/assets/matteo-pesce.webp";
 
 /* Varianti delle sezioni 16, 17, 18, 19, 21 e 22. Copy identico a src/routes/ambiziosa-2027.tsx:
    cambia solo l'impaginazione. */
@@ -311,8 +312,8 @@ const FAQS: Faq[] = [
         <p>Facciamo due conti insieme.</p>
         <p>
           Con il biglietto Piuma, che da questa pagina costa 197 € fino al 31 dicembre,{" "}
-          <strong>hai un sabato intero di formazione con me, Sharon, Vito e Andrea</strong>:
-          identità, contenuti, ads, offerte, percorso di vendita, team e previsionale.
+          <strong>hai un sabato intero di formazione con me, Sharon, Vito, Matteo e Andrea</strong>:
+          identità, contenuti, ads, fisco, offerte, percorso di vendita, team e previsionale.
         </p>
         <p>
           Poi hai la domenica di laboratorio, in cui il mio team corregge pezzo per pezzo il lavoro
@@ -547,6 +548,7 @@ const MASTERMIND_TEAM: { name: string; photo?: string; pos?: string }[] = [
   { name: "Sharon", photo: sharonSpeaking, pos: "35% 40%" },
   { name: "Vito", photo: fotoVito, pos: "50% 35%" },
   { name: "Andrea", photo: fotoAndrea, pos: "50% 35%" },
+  { name: "Matteo", photo: fotoMatteo, pos: "50% 35%" },
 ];
 
 function FigurinaTu() {
@@ -591,10 +593,10 @@ export function VipA() {
           <span className="h-12 w-px bg-primary/50" aria-hidden />
           <div className="relative w-full max-w-3xl">
             <span
-              className="absolute left-[12.5%] right-[12.5%] top-0 hidden h-px bg-primary/50 sm:block"
+              className="absolute left-[10%] right-[10%] top-0 hidden h-px bg-primary/50 sm:block"
               aria-hidden
             />
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-6 sm:grid sm:grid-cols-4 sm:gap-0">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-6 sm:grid sm:grid-cols-5 sm:gap-0">
               {MASTERMIND_TEAM.map((p) => (
                 <li key={p.name} className="flex flex-col items-center">
                   <span className="hidden h-6 w-px bg-primary/50 sm:block" aria-hidden />

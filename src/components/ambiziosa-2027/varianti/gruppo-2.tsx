@@ -20,6 +20,7 @@ import carlottaPorto from "@/assets/carlotta-porto.webp";
 import sharonSpeaking from "@/assets/sharon-speaking.jpg";
 import fotoVito from "@/assets/vito-longo.webp";
 import fotoAndrea from "@/assets/andrea-bonomo.webp";
+import fotoMatteo from "@/assets/matteo-pesce.webp";
 import proof1 from "@/assets/social-proof-1.jpg";
 import proof5 from "@/assets/social-proof-5.jpg";
 import proof7 from "@/assets/social-proof-7.jpg";
@@ -194,6 +195,14 @@ const TEAM: {
     line: "La mattina spiega come far arrivare persone nuove con le ads, il pomeriggio come collegarle al tuo percorso di vendita.",
     bio: "Esperto di ads: segue campagne, creatività e budget delle sponsorizzate. Ti aiuta a far arrivare il tuo messaggio alle persone giuste, anche a quelle che ancora non ti conoscono.",
     photo: fotoVito,
+    photoPos: "50% 35%",
+  },
+  {
+    name: "Matteo Pesce",
+    role: "Commercialista",
+    line: "Chiarisce quando conviene passare da freelance a società, cosa cambia e quanto si paga di tasse.",
+    bio: "Commercialista: la figura che mette più paura alle imprenditrici, ma in realtà quella più preziosa in qualsiasi team. Ti aiuta a capire quanto ti resta davvero in tasca e quando conviene passare a società.",
+    photo: fotoMatteo,
     photoPos: "50% 35%",
   },
   {

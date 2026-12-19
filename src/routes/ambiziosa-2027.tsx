@@ -570,7 +570,7 @@ function RiquadroFoto({
 
 function TwoDays() {
   return (
-    <section id="programma" className="scroll-mt-28 bg-card px-5 py-16 sm:py-20">
+    <section className="bg-card px-5 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Appear>
           <h2 className="mx-auto max-w-3xl text-center font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
@@ -599,7 +599,7 @@ function TwoDays() {
                   Il sabato ti facciamo vedere come si costruisce la struttura, un pezzo alla volta.
                 </p>
                 <p>
-                  La mattina si parte da te, con identità, contenuti, organico e ads.<br />Il pomeriggio passiamo alle offerte, al percorso di vendita e alle ads collegate a quel percorso e alla fine chiudo io con il team e il previsionale.
+                  La mattina si parte da te, con identità, contenuti, organico, ads e fisco.<br />Il pomeriggio passiamo alle offerte, al percorso di vendita e alle ads collegate a quel percorso e alla fine chiudo io con il team e il previsionale.
                 </p>
                 <p>
                   Gli appunti li prendi <strong>direttamente sul workbook</strong>, che tanto la
@@ -944,8 +944,11 @@ function Ambiziosa2027() {
         <AfterA />
         <FilterA />
         <DueAnime />
-        <BuildB />
-        <TwoDays />
+        {/* L'ancora del programma parte dal titolo del sabato e copre anche i due giorni. */}
+        <div id="programma" className="scroll-mt-28">
+          <BuildB />
+          <TwoDays />
+        </div>
         <QuattroLeve />
         <HostTimeline />
         <div id="team" className="scroll-mt-28">

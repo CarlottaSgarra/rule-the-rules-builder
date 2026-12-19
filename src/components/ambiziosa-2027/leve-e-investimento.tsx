@@ -18,7 +18,7 @@ const LEVE: { titolo: string; righe: string[] }[] = [
     titolo: "A correggervi è chi fa questo lavoro ogni giorno insieme a me",
     righe: [
       "Di solito sul palco c'è un relatore che ti spiega la teoria e poi se ne va.",
-      "Qui con me salgono Sharon, Vito e Andrea, cioè le persone che ogni giorno seguono i miei contenuti, le ads, i percorsi di vendita e i lanci.",
+      "Qui con me salgono Sharon, Vito, Matteo e Andrea, cioè le persone che ogni giorno seguono i miei contenuti, le ads, le tasse, i percorsi di vendita e i lanci.",
       "La domenica poi passeranno da ogni gruppo e ognuno correggerà la sua parte.",
       "Insomma, vedi con i tuoi occhi chi fa cosa e come ci dividiamo il lavoro.",
     ],

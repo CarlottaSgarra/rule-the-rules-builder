@@ -22,6 +22,7 @@ import fotoAngelo from "@/assets/ambiziosa-angelo.jpg";
 import fotoDomenica from "@/assets/domenica-lavoro-gruppo.webp";
 import fotoVito from "@/assets/vito-longo.webp";
 import fotoAndrea from "@/assets/andrea-bonomo.webp";
+import fotoMatteo from "@/assets/matteo-pesce.webp";
 import carlottaPointing from "@/assets/carlotta-pointing.jpg";
 import proof2 from "@/assets/social-proof-2.jpg";
 import avatarCarlotta from "@/assets/carlotta-call-avatar.jpg";
@@ -482,6 +483,11 @@ function Forfettario() {
           <p className={`mt-6 ${testo}`}>
             Per questo ad Ambiziosa ne parliamo adesso, anche se a quel tetto magari ti manca ancora tanto: <strong>le stesse cose che ti aiutano a trovare clienti oggi ti serviranno quando ci arrivi</strong>.
           </p>
+          <p className={`mt-4 ${testo}`}>
+            E il sabato Matteo, il nostro commercialista, ti spiega per bene{" "}
+            <strong>cosa succede con le tasse quando esci dal forfettario</strong> e quanto ti resta
+            davvero in tasca.
+          </p>
         </div>
       </div>
     </div>
@@ -535,9 +541,11 @@ type Relatore = { nome: string; ruolo: string; foto?: string };
 const R_CARLOTTA: Relatore = { nome: "Carlotta Sgarra", ruolo: "Fondatrice", foto: avatarCarlotta };
 const R_SHARON: Relatore = { nome: "Sharon Convertino", ruolo: "Contenuti e organico", foto: avatarSharon };
 const R_VITO: Relatore = { nome: "Vito Longo", ruolo: "Ads", foto: fotoVito };
+const R_MATTEO: Relatore = { nome: "Matteo Pesce", ruolo: "Commercialista", foto: fotoMatteo };
 const R_ANDREA: Relatore = { nome: "Andrea Bonomo", ruolo: "Percorso di vendita e lanci", foto: fotoAndrea };
 const RELATORI_TAPPE: Relatore[][] = [
   [R_CARLOTTA, R_SHARON, R_VITO],
+  [R_MATTEO],
   [R_CARLOTTA, R_ANDREA, R_VITO],
   [R_CARLOTTA],
 ];
@@ -661,6 +669,28 @@ const STAGES: { title: string; body: React.ReactNode; close?: string; domande: s
       "Come faccio a farmi distinguere nel mio campo?",
       "Cosa racconto di me senza sembrare uguale a tutte le altre?",
       "Quanto devo investire in ads all'inizio per vedere qualcosa?",
+    ],
+  },
+  {
+    title: "Quando passare a società e quanto pagherai di tasse",
+    body: (
+      <>
+        <p>Prima di pranzo sale sul palco il commercialista Matteo Pesce.</p>
+        <p>
+          Ti spiegherà quando conviene passare da freelance a società, cosa cambia e quanto si paga
+          di tasse (so che è un argomento noioso, ma è il pezzo che a me nessuno aveva raccontato).
+        </p>
+        <p>
+          Ti dirà anche <strong>quanto ti resta davvero in tasca</strong> se passi a società, così
+          fai due conti con calma e capisci se per te è il momento giusto.
+        </p>
+      </>
+    ),
+    close: "Fidati, è l'intervento che ti farà tirare un bel sospiro di sollievo.",
+    domande: [
+      "Sono forfettaria: cosa succede quando supero il tetto?",
+      "Quando mi conviene aprire una società?",
+      "Su 100 euro che incasso, quanti me ne restano davvero?",
     ],
   },
   {
