@@ -7,7 +7,6 @@ import {
   Copy,
   ExternalLink,
   Footprints,
-  ImageIcon,
   KeyRound,
   Mail,
   MapPin,
@@ -20,6 +19,12 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { CONTATTO_EMAIL } from "@/components/ambiziosa-2027/grazie-acquisto-kit";
+import nologoCamera from "@/assets/ambiziosa-hotel-nologo-camera.webp";
+import nologoReception from "@/assets/ambiziosa-hotel-nologo-reception.webp";
+import metropoliCamera from "@/assets/ambiziosa-hotel-metropoli-camera.webp";
+import metropoliSala from "@/assets/ambiziosa-hotel-metropoli-sala.webp";
+import cityCamera from "@/assets/ambiziosa-hotel-city-camera.webp";
+import cityIngresso from "@/assets/ambiziosa-hotel-city-ingresso.webp";
 
 // Hotel convenzionati per chi ha il biglietto di Ambiziosa 2027.
 // Dati dall'email degli hotel inoltrata da Carlotta il 16/12/2026.
@@ -63,8 +68,8 @@ type Hotel = {
   mapsQuery: string;
   sito: string;
   tassa: string;
-  // SEGNAPOSTO: foto dell'hotel, dal sito ufficiale. In attesa dell'ok all'uso (i diritti sono dell'hotel).
-  foto: { src: string; alt: string } | null;
+  // Foto prese dai siti ufficiali degli hotel, con l'ok di Andrea del 19/12/2026.
+  foto: { src: string; alt: string }[];
   camere: { tipo: string; nota?: string; una: string; due: string | null }[];
 };
 
@@ -84,7 +89,10 @@ const HOTEL: Hotel[] = [
     mapsQuery: "Hotel Nologo, Viale Sauli 5, Genova",
     sito: "https://www.hotelnologo.it/",
     tassa: "2,50€",
-    foto: null,
+    foto: [
+      { src: nologoCamera, alt: "Camera matrimoniale del BW Hotel Nologo" },
+      { src: nologoReception, alt: "La reception del BW Hotel Nologo" },
+    ],
     camere: [
       { tipo: "Standard", nota: "letto da 140 cm", una: "70€", due: null },
       { tipo: "Comfort", una: "85€", due: "105€" },
@@ -105,7 +113,10 @@ const HOTEL: Hotel[] = [
     mapsQuery: "Best Western Hotel Metropoli, Piazza Fontane Marose, Genova",
     sito: "https://www.hotelmetropoli.it/",
     tassa: "3€",
-    foto: null,
+    foto: [
+      { src: metropoliCamera, alt: "Camera matrimoniale del BW Hotel Metropoli" },
+      { src: metropoliSala, alt: "La sala comune del BW Hotel Metropoli" },
+    ],
     camere: [
       { tipo: "Comfort", nota: "letto da 140 cm", una: "110€", due: null },
       { tipo: "Comfort", nota: "matrimoniale o due letti", una: "110€", due: "125€" },
@@ -126,7 +137,10 @@ const HOTEL: Hotel[] = [
     mapsQuery: "Best Western Plus City Hotel, Via San Sebastiano 6, Genova",
     sito: "https://www.hotelcitygenova.it/",
     tassa: "4€",
-    foto: null,
+    foto: [
+      { src: cityCamera, alt: "Camera del BW Plus City Hotel" },
+      { src: cityIngresso, alt: "L'ingresso del BW Plus City Hotel" },
+    ],
     camere: [
       { tipo: "Comfort", una: "120€", due: "135€" },
       { tipo: "Deluxe", una: "140€", due: "155€" },
@@ -260,20 +274,18 @@ function SchedaHotel({ h }: { h: Hotel }) {
       id={h.slug}
       className="scroll-mt-6 overflow-hidden rounded-3xl border border-border bg-card/60 text-left lg:grid lg:grid-cols-[2fr_3fr]"
     >
-      {h.foto ? (
-        <img
-          src={h.foto.src}
-          alt={h.foto.alt}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[3/2] w-full object-cover lg:aspect-auto lg:h-full"
-        />
-      ) : (
-        <div className="flex aspect-[5/2] w-full flex-col items-center justify-center gap-2 bg-muted text-muted-foreground lg:aspect-auto lg:h-full">
-          <ImageIcon className="size-8" aria-hidden />
-          <span className="font-condensed text-xs uppercase tracking-[0.2em]">Foto in arrivo</span>
-        </div>
-      )}
+      <div className="grid gap-1 lg:grid-rows-2">
+        {h.foto.map((f, i) => (
+          <img
+            key={f.src}
+            src={f.src}
+            alt={f.alt}
+            loading="lazy"
+            decoding="async"
+            className={`${i === 0 ? "aspect-[3/2]" : "aspect-[2/1]"} w-full object-cover lg:aspect-auto lg:h-full lg:min-h-0`}
+          />
+        ))}
+      </div>
 
       <div className="p-5 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
