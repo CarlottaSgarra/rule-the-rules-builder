@@ -448,22 +448,20 @@ function HotelAmbiziosa2027() {
               , con la colazione già inclusa.
             </p>
 
-            <div className="mx-auto mt-8 max-w-xl rounded-3xl bg-secondary p-6 text-left text-secondary-foreground sm:p-7">
-              <div className="flex items-center gap-3">
-                <IconaOro>
-                  <CalendarClock className="size-5" />
-                </IconaOro>
-                <p className="font-display text-xl leading-tight sm:text-2xl">
-                  Prenota entro venerdì{"\u00a0"}8 gennaio 2027
+            <div className="mx-auto mt-8 flex max-w-xl items-start gap-4 rounded-3xl bg-secondary p-6 text-left text-secondary-foreground sm:p-7">
+              <IconaOro>
+                <CalendarClock className="size-5" />
+              </IconaOro>
+              <div className="space-y-2 text-base leading-relaxed text-[var(--ink-muted)]">
+                <p>
+                  <strong className="font-semibold text-secondary-foreground">
+                    Lunedì 11 gennaio le camere rimaste libere non saranno più riservate a noi.
+                  </strong>
+                </p>
+                <p>
+                  L'ufficio prenotazioni degli hotel risponde dal lunedì al venerdì fino alle 17.
                 </p>
               </div>
-              <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
-                Lunedì 11 gennaio le camere rimaste libere non saranno più riservate a noi.
-              </p>
-              <p className="mt-2 text-base leading-relaxed text-[var(--ink-muted)]">
-                L'ufficio prenotazioni degli hotel risponde dal lunedì al venerdì fino alle 17,
-                quindi l'8 è l'ultimo giorno utile per scrivere.
-              </p>
             </div>
 
             <nav
