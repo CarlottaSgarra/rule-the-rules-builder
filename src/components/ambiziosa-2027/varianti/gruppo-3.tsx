@@ -439,11 +439,19 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "Dove posso dormire?",
+    q: "Dove posso dormire? Ci sono hotel convenzionati?",
     a: (
-      <p>
-        La zona più comoda è quella della stazione di Brignole, a due passi dalla location.<br />Nel gruppo WhatsApp di chi ha il biglietto ci si organizza anche per dividere la stanza.
-      </p>
+      <>
+        <p>
+          Sì, <strong>ci sono hotel convenzionati a Genova</strong> per chi partecipa all'evento.
+        </p>
+        <p>Dopo l'acquisto ricevi le informazioni per prenotare.</p>
+        <p>La zona più comoda è quella della stazione di Brignole, a due passi dalla location.</p>
+        <p>
+          Se vuoi dividere la stanza, ti organizzi con le altre partecipanti nel gruppo WhatsApp di
+          chi ha il biglietto.
+        </p>
+      </>
     ),
   },
   {
