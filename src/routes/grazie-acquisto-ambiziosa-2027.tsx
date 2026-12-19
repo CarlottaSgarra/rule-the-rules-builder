@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  BedDouble,
   CalendarPlus,
   CheckCircle2,
   Clock,
@@ -265,6 +266,25 @@ function GrazieAcquistoAmbiziosa() {
                   className="inline-block text-sm text-foreground underline underline-offset-2"
                 >
                   Apri su Google Maps
+                </a>
+              </InfoCard>
+            </Reveal>
+
+            <Reveal delay={60}>
+              <InfoCard icon={<BedDouble className="size-5" />} title="Dove dormire">
+                <p>
+                  Ci sono tre hotel in centro con il{" "}
+                  <strong className="font-semibold text-foreground">prezzo riservato a chi viene ad Ambiziosa</strong>,
+                  da 70€ a notte con la colazione inclusa.
+                </p>
+                <a
+                  href="/hotel-ambiziosa-2027"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-xl px-5 font-condensed text-sm font-bold uppercase tracking-[0.04em] text-primary-foreground"
+                  style={{ backgroundImage: "var(--gradient-gold)" }}
+                >
+                  Guarda gli hotel
                 </a>
               </InfoCard>
             </Reveal>

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   BedDouble,
-  CalendarClock,
   Check,
   Copy,
   ExternalLink,
@@ -459,22 +458,6 @@ function HotelAmbiziosa2027() {
               </strong>
               , con la colazione già inclusa.
             </p>
-
-            <div className="mx-auto mt-8 flex max-w-xl items-start gap-4 rounded-3xl bg-secondary p-6 text-left text-secondary-foreground sm:p-7">
-              <IconaOro>
-                <CalendarClock className="size-5" />
-              </IconaOro>
-              <div className="space-y-2 text-base leading-relaxed text-[var(--ink-muted)]">
-                <p>
-                  <strong className="font-semibold text-secondary-foreground">
-                    Lunedì 11 gennaio le camere rimaste libere non saranno più riservate a noi.
-                  </strong>
-                </p>
-                <p>
-                  L'ufficio prenotazioni degli hotel risponde dal lunedì al venerdì fino alle 17.
-                </p>
-              </div>
-            </div>
 
             <nav
               aria-label="Vai all'hotel"
