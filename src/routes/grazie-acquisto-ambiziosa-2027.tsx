@@ -278,7 +278,7 @@ function GrazieAcquistoAmbiziosa() {
                   da 70€ a notte con la colazione inclusa.
                 </p>
                 <a
-                  href="/hotel-ambiziosa-2027"
+                  href="https://ambiziosa.carlottasgarra.it/hotel-convenzionati-ambiziosa-2027"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-xl px-5 font-condensed text-sm font-bold uppercase tracking-[0.04em] text-primary-foreground"
