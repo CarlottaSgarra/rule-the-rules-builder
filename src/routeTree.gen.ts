@@ -24,6 +24,7 @@ import { Route as GrazieAcquistoAmbiziosa2027SeiDentroRouteImport } from './rout
 import { Route as GrazieAcquistoAmbiziosa2027StorieRouteImport } from './routes/grazie-acquisto-ambiziosa-2027-storie'
 import { Route as GrazieEvergreenRouteImport } from './routes/grazie-evergreen'
 import { Route as GrazieIscrizioneListaAttesaAmbiziosa2027RouteImport } from './routes/grazie-iscrizione-lista-attesa-ambiziosa-2027'
+import { Route as HotelAmbiziosa2027RouteImport } from './routes/hotel-ambiziosa-2027'
 import { Route as ListaAttesaAmbiziosaRouteImport } from './routes/lista-attesa-ambiziosa'
 import { Route as RegistrazioniRouteImport } from './routes/registrazioni'
 import { Route as RuleTheRulesOptinEvergreenRouteImport } from './routes/rule-the-rules-optin-evergreen'
@@ -116,6 +117,11 @@ const GrazieIscrizioneListaAttesaAmbiziosa2027Route =
     path: '/grazie-iscrizione-lista-attesa-ambiziosa-2027',
     getParentRoute: () => rootRouteImport,
   } as any)
+const HotelAmbiziosa2027Route = HotelAmbiziosa2027RouteImport.update({
+  id: '/hotel-ambiziosa-2027',
+  path: '/hotel-ambiziosa-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListaAttesaAmbiziosaRoute = ListaAttesaAmbiziosaRouteImport.update({
   id: '/lista-attesa-ambiziosa',
   path: '/lista-attesa-ambiziosa',
@@ -190,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/grazie-acquisto-ambiziosa-2027-storie': typeof GrazieAcquistoAmbiziosa2027StorieRoute
   '/grazie-evergreen': typeof GrazieEvergreenRoute
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
+  '/hotel-ambiziosa-2027': typeof HotelAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
   '/registrazioni': typeof RegistrazioniRoute
   '/rule-the-rules-optin-evergreen': typeof RuleTheRulesOptinEvergreenRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/grazie-acquisto-ambiziosa-2027-storie': typeof GrazieAcquistoAmbiziosa2027StorieRoute
   '/grazie-evergreen': typeof GrazieEvergreenRoute
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
+  '/hotel-ambiziosa-2027': typeof HotelAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
   '/registrazioni': typeof RegistrazioniRoute
   '/rule-the-rules-optin-evergreen': typeof RuleTheRulesOptinEvergreenRoute
@@ -247,6 +255,7 @@ export interface FileRoutesById {
   '/grazie-acquisto-ambiziosa-2027-storie': typeof GrazieAcquistoAmbiziosa2027StorieRoute
   '/grazie-evergreen': typeof GrazieEvergreenRoute
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
+  '/hotel-ambiziosa-2027': typeof HotelAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
   '/registrazioni': typeof RegistrazioniRoute
   '/rule-the-rules-optin-evergreen': typeof RuleTheRulesOptinEvergreenRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/grazie-acquisto-ambiziosa-2027-storie'
     | '/grazie-evergreen'
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
+    | '/hotel-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
     | '/registrazioni'
     | '/rule-the-rules-optin-evergreen'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/grazie-acquisto-ambiziosa-2027-storie'
     | '/grazie-evergreen'
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
+    | '/hotel-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
     | '/registrazioni'
     | '/rule-the-rules-optin-evergreen'
@@ -333,6 +344,7 @@ export interface FileRouteTypes {
     | '/grazie-acquisto-ambiziosa-2027-storie'
     | '/grazie-evergreen'
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
+    | '/hotel-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
     | '/registrazioni'
     | '/rule-the-rules-optin-evergreen'
@@ -362,6 +374,7 @@ export interface RootRouteChildren {
   GrazieAcquistoAmbiziosa2027StorieRoute: typeof GrazieAcquistoAmbiziosa2027StorieRoute
   GrazieEvergreenRoute: typeof GrazieEvergreenRoute
   GrazieIscrizioneListaAttesaAmbiziosa2027Route: typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
+  HotelAmbiziosa2027Route: typeof HotelAmbiziosa2027Route
   ListaAttesaAmbiziosaRoute: typeof ListaAttesaAmbiziosaRoute
   RegistrazioniRoute: typeof RegistrazioniRoute
   RuleTheRulesOptinEvergreenRoute: typeof RuleTheRulesOptinEvergreenRoute
@@ -482,6 +495,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GrazieIscrizioneListaAttesaAmbiziosa2027RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hotel-ambiziosa-2027': {
+      id: '/hotel-ambiziosa-2027'
+      path: '/hotel-ambiziosa-2027'
+      fullPath: '/hotel-ambiziosa-2027'
+      preLoaderRoute: typeof HotelAmbiziosa2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lista-attesa-ambiziosa': {
       id: '/lista-attesa-ambiziosa'
       path: '/lista-attesa-ambiziosa'
@@ -582,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   GrazieEvergreenRoute: GrazieEvergreenRoute,
   GrazieIscrizioneListaAttesaAmbiziosa2027Route:
     GrazieIscrizioneListaAttesaAmbiziosa2027Route,
+  HotelAmbiziosa2027Route: HotelAmbiziosa2027Route,
   ListaAttesaAmbiziosaRoute: ListaAttesaAmbiziosaRoute,
   RegistrazioniRoute: RegistrazioniRoute,
   RuleTheRulesOptinEvergreenRoute: RuleTheRulesOptinEvergreenRoute,
