@@ -36,7 +36,7 @@ import { StorieInstagram } from "@/components/ambiziosa-2027/storie-instagram";
 import { InvestimentoNumeriPiccoli, QuattroLeve } from "@/components/ambiziosa-2027/leve-e-investimento";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
-import { ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Mail, Menu, X } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
 import carlottaTalking from "@/assets/carlotta-talking.jpg";
 import fotoLaboratorio from "@/assets/social-proof-10.jpg";
@@ -103,6 +103,135 @@ function IconaWhatsApp({ className = "" }: { className?: string }) {
 
 /* ---------------------------------------------------------------- 1. Header fisso */
 
+// Voci del menu nel nastro, nell'ordine della pagina: id della sezione ed etichetta.
+const VOCI_MENU = [
+  { id: "programma", label: "Programma" },
+  { id: "team", label: "Il team" },
+  { id: "recensioni", label: "Recensioni" },
+  { id: "dove", label: "Dove siamo" },
+  { id: "biglietti", label: "Biglietti" },
+  { id: "domande", label: "Domande" },
+];
+
+// Altezza di arrivo sotto la barra fissa: uguale allo scroll-mt-28 delle sezioni.
+const SPAZIO_BARRA = 112;
+
+// Nastro scuro sotto la barra: menu al centro e posti a destra. Sotto i 1024px il menu sta
+// dietro il pulsante a sinistra.
+function NastroMenu() {
+  const reduced = useReducedMotion();
+  const [attiva, setAttiva] = useState<string | null>(null);
+  const [aperto, setAperto] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Voce attiva: la sezione che sta sotto la barra.
+  useEffect(() => {
+    const onScroll = () => {
+      const linea = SPAZIO_BARRA + window.innerHeight * 0.25;
+      const voce = VOCI_MENU.find(({ id }) => {
+        const box = document.getElementById(id)?.getBoundingClientRect();
+        return !!box && box.top <= linea && box.bottom > linea;
+      });
+      setAttiva(voce?.id ?? null);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!aperto) return;
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setAperto(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAperto(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [aperto]);
+
+  // Scorre senza toccare l'indirizzo, così ?accesso= resta dov'è.
+  const vai = (e: React.MouseEvent, id: string) => {
+    const el = document.getElementById(id);
+    if (!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    setAperto(false);
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  };
+
+  return (
+    <div ref={ref} className="relative bg-secondary">
+      <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-3 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+        <button
+          type="button"
+          onClick={() => setAperto((o) => !o)}
+          aria-expanded={aperto}
+          aria-controls="menu-sezioni"
+          className="-ml-2 flex h-11 shrink-0 items-center gap-1.5 px-2 font-condensed text-[11px] uppercase tracking-[0.1em] text-ink lg:hidden"
+        >
+          {aperto ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
+          Menu
+        </button>
+        <nav aria-label="Sezioni della pagina" className="hidden lg:block xl:col-start-2">
+          <ul className="-ml-3 flex items-center xl:ml-0">
+            {VOCI_MENU.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={(e) => vai(e, id)}
+                  aria-current={attiva === id ? "location" : undefined}
+                  className={`block whitespace-nowrap px-3 py-2 font-condensed text-[13px] uppercase tracking-[0.1em] underline-offset-[6px] transition-colors hover:text-primary ${
+                    attiva === id ? "text-primary underline decoration-2" : "text-ink"
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p className="whitespace-nowrap text-right font-condensed text-[10px] uppercase tracking-[0.05em] text-primary sm:text-xs sm:tracking-[0.08em] xl:col-start-3">
+          <span className="max-sm:hidden">Ancora </span>
+          {POSTI_DISPONIBILI} posti disponibili · Early ticket fino al 31 dicembre
+        </p>
+      </div>
+      {aperto ? (
+        <nav
+          id="menu-sezioni"
+          aria-label="Sezioni della pagina"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-8rem)] overflow-y-auto border-b-2 border-primary bg-secondary px-4 pb-3 shadow-2xl sm:px-6 lg:hidden"
+        >
+          <ul>
+            {VOCI_MENU.map(({ id, label }) => (
+              <li key={id} className="border-t border-ink/15">
+                <a
+                  href={`#${id}`}
+                  onClick={(e) => vai(e, id)}
+                  aria-current={attiva === id ? "location" : undefined}
+                  className={`flex min-h-12 items-center font-condensed text-base uppercase tracking-[0.1em] ${
+                    attiva === id ? "text-primary" : "text-ink"
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+    </div>
+  );
+}
+
 function Header() {
   const [pastHero, setPastHero] = useState(false);
   const [atFaq, setAtFaq] = useState(false);
@@ -133,7 +262,7 @@ function Header() {
 
   return (
     <>
-      {/* Barra a tutta larghezza con filo oro: logo con data e luogo, domanda e bottone; sotto il nastro early ticket. */}
+      {/* Barra a tutta larghezza con filo oro: logo con data e luogo, domanda e bottone; sotto il nastro con menu ed early ticket. */}
       <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-primary bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#top" className="flex min-w-0 items-center gap-3 py-2 sm:gap-5">
@@ -187,12 +316,7 @@ function Header() {
             </GoldButton>
           </div>
         </div>
-        <div className="overflow-hidden bg-secondary py-1.5">
-          <p className="whitespace-nowrap text-center font-condensed text-[10px] uppercase tracking-[0.2em] text-primary sm:text-xs">
-            <span className="max-sm:hidden">Ancora </span>
-            {POSTI_DISPONIBILI} posti disponibili · Early ticket fino al 31 dicembre
-          </p>
-        </div>
+        <NastroMenu />
       </header>
 
       {/* Da telefono "Hai una domanda?" diventa un tondo in basso a sinistra: toccandolo si apre il fumetto con WhatsApp ed email. */}
@@ -824,14 +948,20 @@ function Ambiziosa2027() {
         <TwoDays />
         <QuattroLeve />
         <HostTimeline />
-        <TeamCast />
+        <div id="team" className="scroll-mt-28">
+          <TeamCast />
+        </div>
         <ForWhoChecklist />
-        <VideoPolaroid />
+        <div id="recensioni" className="scroll-mt-28">
+          <VideoPolaroid />
+        </div>
         <PercheCentoPosti />
         <NetFullBleed />
         <SpeedDate />
         <VipA />
-        <LocationA />
+        <div id="dove" className="scroll-mt-28">
+          <LocationA />
+        </div>
         <InvestimentoNumeriPiccoli />
         <TicketsD riservati={riservati} />
         <FaqA />
