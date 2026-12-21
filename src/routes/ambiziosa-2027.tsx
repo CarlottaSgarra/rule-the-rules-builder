@@ -5,6 +5,7 @@ import {
   GoldButton,
   P_LIGHT,
   Ph,
+  PRESENTATION_VIDEO_EMBED,
   useInView,
   useIsDesktop,
   useReducedMotion,
@@ -32,7 +33,6 @@ import {
   VipA,
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
-import { StorieInstagram } from "@/components/ambiziosa-2027/storie-instagram";
 import { InvestimentoNumeriPiccoli, QuattroLeve } from "@/components/ambiziosa-2027/leve-e-investimento";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
@@ -404,6 +404,42 @@ function DomandaMobile({ visible }: { visible: boolean }) {
         {open ? <X className="h-5 w-5" aria-hidden /> : "?"}
       </button>
     </div>
+  );
+}
+
+/* ---------------------------------------------------------------- 2. Video di presentazione */
+
+function VideoPresentazione() {
+  // Al posto delle storie Instagram (21/12/2026): testo a sinistra, video a destra su desktop; su telefono il video sta sotto.
+  if (!PRESENTATION_VIDEO_EMBED) return null;
+  return (
+    <section className="bg-background px-5 pt-14 sm:pt-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+        <Appear className="text-center md:text-left">
+          <h2 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
+            Prima di tutto, <span className={GOLD}>guarda questo video</span>.
+          </h2>
+          <p className={`mt-4 ${P_LIGHT}`}>
+            Perché dovresti partecipare ad <strong>Ambiziosa 2027</strong>? Te lo spiego nel video che trovi{" "}
+            <span className="md:hidden">qui sotto</span>
+            <span className="hidden md:inline">qui a fianco</span>: dura meno di tre minuti.{" "}
+            <strong>Guardalo, mi raccomando.</strong>
+          </p>
+        </Appear>
+        <Appear>
+          <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-secondary shadow-2xl ring-4 ring-primary/60">
+            <iframe
+              src={PRESENTATION_VIDEO_EMBED}
+              title="Video di presentazione di Ambiziosa 2027"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+              allowFullScreen
+              loading="lazy"
+              className="absolute inset-0 h-full w-full"
+            />
+          </div>
+        </Appear>
+      </div>
+    </section>
   );
 }
 
@@ -940,7 +976,7 @@ function Ambiziosa2027() {
       <Header />
       <main>
         <Hero />
-        <StorieInstagram />
+        <VideoPresentazione />
         <AfterA />
         <FilterA />
         <DueAnime />

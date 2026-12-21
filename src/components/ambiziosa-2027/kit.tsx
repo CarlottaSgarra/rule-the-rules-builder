@@ -10,8 +10,9 @@ export const TICKET_LINKS = {
   premium: `${CHECKOUT_BASE}/checkout-armatura-ambiziosa-2027`,
 };
 
-// SEGNAPOSTO: URL dell'embed del video di presentazione (Vimeo o YouTube), quando c'è.
-export const PRESENTATION_VIDEO_EMBED: string | null = null;
+// Video di presentazione di Carlotta su Vimeo (2:57, dal 21/12/2026).
+export const PRESENTATION_VIDEO_EMBED: string | null =
+  "https://player.vimeo.com/video/1257079241?title=0&byline=0&portrait=0&dnt=1";
 
 // Piazza della Vittoria, in fondo a Viale Brigata Bisagno.
 export const HOTEL_PHOTO: string | null = fotoPiazzaVittoria;
