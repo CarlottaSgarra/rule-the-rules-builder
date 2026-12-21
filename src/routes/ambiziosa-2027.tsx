@@ -170,7 +170,7 @@ function NastroMenu() {
 
   return (
     <div ref={ref} className="relative bg-secondary">
-      <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-3 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-3 px-4 sm:px-6 min-[1100px]:justify-center">
         <button
           type="button"
           onClick={() => setAperto((o) => !o)}
@@ -181,8 +181,8 @@ function NastroMenu() {
           {aperto ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
           Menu
         </button>
-        <nav aria-label="Sezioni della pagina" className="hidden lg:block xl:col-start-2">
-          <ul className="-ml-3 flex items-center xl:ml-0">
+        <nav aria-label="Sezioni della pagina" className="hidden lg:block">
+          <ul className="flex items-center">
             {VOCI_MENU.map(({ id, label }) => (
               <li key={id}>
                 <a
@@ -199,7 +199,8 @@ function NastroMenu() {
             ))}
           </ul>
         </nav>
-        <p className="whitespace-nowrap text-right font-condensed text-[10px] uppercase tracking-[0.05em] text-primary sm:text-xs sm:tracking-[0.08em] xl:col-start-3">
+        {/* Da desktop i posti stanno nella pillola al centro della barra bianca: qui solo sotto i 1100 px. */}
+        <p className="whitespace-nowrap text-right font-condensed text-[10px] uppercase tracking-[0.05em] text-primary sm:text-xs sm:tracking-[0.08em] min-[1100px]:hidden">
           <span className="max-sm:hidden">Ancora </span>
           {POSTI_DISPONIBILI} posti disponibili · Early ticket fino al 31 dicembre
         </p>
@@ -273,6 +274,24 @@ function Header() {
             <span className="block whitespace-nowrap font-condensed text-[9px] uppercase leading-tight tracking-[0.06em] text-foreground/60 sm:text-[11px] sm:tracking-[0.1em]">
               <span className="block">6 e 7 febbraio</span>
               <span className="block">2027 · Genova</span>
+            </span>
+          </a>
+          {/* Pillola dei posti al centro della barra, da desktop. */}
+          <a
+            href="#biglietti"
+            className="hidden shrink-0 items-center gap-3 rounded-full border-2 border-primary/70 bg-primary/5 py-1.5 pl-4 pr-5 transition-colors hover:bg-primary/10 min-[1100px]:flex"
+          >
+            <span className="relative flex h-2.5 w-2.5" aria-hidden>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="whitespace-nowrap font-condensed text-[15px] uppercase tracking-[0.08em] text-foreground">
+                Ancora <strong className="text-primary">{POSTI_DISPONIBILI} posti</strong> disponibili
+              </span>
+              <span className="whitespace-nowrap font-condensed text-[10px] uppercase tracking-[0.14em] text-foreground/60">
+                Early ticket fino al 31 dicembre
+              </span>
             </span>
           </a>
           <div className="flex shrink-0 items-center gap-4">
