@@ -2,7 +2,7 @@
    - QuattroLeve: le 4 differenze rispetto agli altri eventi, in 4 riquadri, sopra "Chi ti guida".
    - InvestimentoNumeriPiccoli: risposta a "è un passo troppo grande per i miei numeri", subito prima dei biglietti.
    Testi in clienti/carlotta-sgarra/lanci/ambiziosa-2027/pagine/sales-page-2027/proposta-modifiche-obiezioni-sales-page-ambiziosa-2027.md */
-import { Appear, GOLD, P_DARK, P_LIGHT } from "@/components/ambiziosa-2027/kit";
+import { Appear, BookCta, GOLD, P_DARK, P_LIGHT } from "@/components/ambiziosa-2027/kit";
 
 const LEVE: { titolo: string; righe: string[] }[] = [
   {
@@ -74,6 +74,9 @@ export function QuattroLeve() {
             </Appear>
           ))}
         </div>
+        <Appear className="mt-12">
+          <BookCta dark />
+        </Appear>
       </div>
     </section>
   );
@@ -106,6 +109,9 @@ export function InvestimentoNumeriPiccoli() {
             <strong>E se ti è più comodo, puoi pagare il biglietto a rate con PayPal o con Klarna, allo stesso prezzo.</strong>
           </p>
         </div>
+      </Appear>
+      <Appear className="mt-12">
+        <BookCta />
       </Appear>
     </section>
   );

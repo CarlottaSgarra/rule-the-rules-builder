@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Appear,
   GOLD,
+  BookCta,
   GoldButton,
   P_LIGHT,
   Ph,
@@ -458,6 +459,9 @@ function VideoPresentazione() {
           </div>
         </Appear>
       </div>
+      <Appear className="mt-12">
+        <BookCta />
+      </Appear>
     </section>
   );
 }
@@ -722,6 +726,9 @@ function TwoDays() {
             computer e il telefono lo lascia in borsa :)
           </p>
         </Appear>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
       </div>
     </section>
   );
@@ -908,6 +915,9 @@ function SpeedDate() {
       {/* Foto delle partecipanti che scorrono da sinistra a destra */}
       <Appear className="mt-14">
         <FotoCheScorrono foto={FOTO_NETWORKING} />
+      </Appear>
+      <Appear className="mt-12 px-5">
+        <BookCta />
       </Appear>
     </section>
   );

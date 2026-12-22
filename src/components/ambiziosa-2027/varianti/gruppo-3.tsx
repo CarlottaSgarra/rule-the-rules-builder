@@ -1639,6 +1639,9 @@ export function LocationA() {
             foto della location a tutta sezione con cielo azzurro
           </Ph>
         ) : null}
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
       </div>
     </section>
   );
@@ -1748,6 +1751,9 @@ export function FaqA() {
             </Appear>
           ))}
         </div>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
       </div>
     </section>
   );
@@ -1861,6 +1867,9 @@ export function ClosingB() {
             <Signature dark={false} />
           </Appear>
         </div>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { VariantSection } from "@/components/ambiziosa-2027/kit";
 import {
   Appear,
+  BookCta,
   Eyebrow,
   GOLD,
   P_DARK,
@@ -167,6 +168,9 @@ export function HostTimeline() {
           </Appear>
         </div>
       </div>
+      <Appear className="mt-12">
+        <BookCta />
+      </Appear>
     </section>
   );
 }
@@ -282,6 +286,9 @@ export function TeamCast() {
             </Appear>
           ))}
         </ul>
+        <Appear className="mt-12">
+          <BookCta dark />
+        </Appear>
       </div>
     </section>
   );
@@ -478,6 +485,9 @@ export function ForWhoChecklist() {
               <CheckRow key={i} text={t} delay={i * 120} yes />
             ))}
           </ul>
+        </Appear>
+        <Appear className="mt-10">
+          <BookCta />
         </Appear>
         <Appear className="mt-14 rounded-[2rem] bg-card p-6 sm:p-10">
           <p className="text-center font-condensed text-xs uppercase tracking-[0.2em] text-foreground/60 sm:text-sm">
@@ -812,6 +822,9 @@ export function VideoPolaroid() {
       <p className="mt-4 px-5 text-center text-sm text-muted-foreground">
         Clicca su un video per guardarlo con l'audio.
       </p>
+      <Appear className="mt-10 px-5">
+        <BookCta />
+      </Appear>
       {aperto ? <VideoModal id={aperto} onClose={chiudi} /> : null}
     </section>
   );
@@ -1214,6 +1227,9 @@ export function NetFullBleed() {
             ))}
           </Appear>
         </div>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
       </div>
     </section>
   );
@@ -1505,6 +1521,9 @@ export function PercheCentoPosti() {
             riuscirebbe a passare da ogni tavolo e io non riuscirei a conoscervi una per una.<br />
             <strong>Per questo quando arriviamo a 100 le iscrizioni si chiudono.</strong>
           </p>
+        </Appear>
+        <Appear className="mt-12">
+          <BookCta />
         </Appear>
       </div>
     </section>

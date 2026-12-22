@@ -1078,6 +1078,9 @@ export function FilterA() {
           ))}
         </div>
       </Appear>
+      <Appear className="mt-12 px-5">
+        <BookCta />
+      </Appear>
       {/* Blocco "dentro ogni imprenditrice ci sono due parti" tolto il 03/12 su richiesta di Andrea. */}
     </section>
   );
@@ -1211,11 +1214,20 @@ export function AfterA() {
         <Appear className={`mx-auto max-w-3xl space-y-5 text-left ${P_LIGHT}`}>
           <AfterClose />
         </Appear>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
         <Appear>
           <Forfettario />
         </Appear>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
         <Appear>
           <SchemiFreelanceAzienda />
+        </Appear>
+        <Appear className="mt-12">
+          <BookCta />
         </Appear>
       </div>
     </section>
@@ -1553,6 +1565,9 @@ export function DueAnime() {
             smette di reggere tutto da sola e anche l'angelo torna ad avere il suo spazio.<br />Ed è proprio per questo che i biglietti si chiamano Piuma, Spada e Armatura.
           </p>
         </Appear>
+        <Appear className="mt-12">
+          <BookCta />
+        </Appear>
       </div>
     </section>
   );
@@ -1594,6 +1609,12 @@ export function BuildB() {
                 <RelatoriTappa relatori={RELATORI_TAPPE[i] ?? []} dark={dark} />
               </div>
             </Appear>
+            {/* Il sabato finisce con la quarta tappa: il bottone sta lì. */}
+            {i === STAGES.length - 1 ? (
+              <Appear className="mt-12">
+                <BookCta />
+              </Appear>
+            ) : null}
           </div>
         );
       })}
@@ -1655,6 +1676,9 @@ function Domenica() {
               ))}
             </ul>
           </div>
+        </Appear>
+        <Appear className="mt-12">
+          <BookCta />
         </Appear>
       </div>
     </div>
