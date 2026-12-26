@@ -192,6 +192,10 @@ const FAQ = [
     a: "Se compra con il prezzo riservato a lei, la commissione non c'è. Vale solo per i biglietti presi a prezzo pubblico dal tuo link.",
   },
   {
+    q: "Posso usare il link con le persone del mio team?",
+    a: "Il link non vale per le persone del tuo stesso team: se compra una di loro, la commissione non c'è. Puoi mandarlo a chi conosci fuori dal team e alla tua community.",
+  },
+  {
     q: "Ho comprato il biglietto a un prezzo riservato: posso avere il link anch'io?",
     a: "Sì, basta avere il biglietto di Ambiziosa 2027, qualunque sia.",
   },
@@ -877,7 +881,11 @@ function AmbassadorAmbiziosa2027() {
               La commissione vale per i biglietti comprati{" "}
               <strong className="font-semibold text-foreground">a prezzo pubblico</strong>, cioè
               quello che si vede sulla pagina di Ambiziosa. Restano fuori i prezzi riservati alla
-              lista d'attesa e alle vecchie clienti.
+              lista d'attesa e alle vecchie clienti.{" "}
+              <strong className="font-semibold text-foreground">
+                Il link non vale nemmeno per le persone del tuo stesso team
+              </strong>
+              : se compra una di loro, la commissione non c'è.
             </p>
           </Sezione>
 

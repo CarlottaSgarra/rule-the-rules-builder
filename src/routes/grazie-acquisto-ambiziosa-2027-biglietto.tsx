@@ -264,6 +264,26 @@ function VarianteBiglietto() {
             </Info>
           </div>
 
+          {/* Affiliazione: il link personale sta nell'email, la pagina non riceve il codice */}
+          <div className="mt-14 rounded-[28px] bg-[#282828] px-6 py-9 text-[#f4f2ee] sm:px-10 sm:py-11">
+            <h2 className="font-display text-3xl leading-tight sm:text-4xl">
+              Invita chi conosci <span className="text-[#c9a45c]">e ricevi il 15%</span>
+            </h2>
+            <div className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-[#f4f2ee]/85">
+              <p>Hai appena ricevuto anche il tuo link personale per Ambiziosa.</p>
+              <p>Puoi mandarlo alla tua community o alle persone che vorresti con te a Genova.</p>
+              <p>
+                Per ogni biglietto comprato da lì a prezzo pubblico,{" "}
+                <strong className="font-semibold text-[#f4f2ee]">a te va il 15% del prezzo</strong>, IVA esclusa.
+              </p>
+              <p>Il link non vale per le persone del tuo stesso team.</p>
+            </div>
+            <p className="mt-6 flex max-w-2xl items-start gap-3 border-t border-[#f4f2ee]/15 pt-6 text-base leading-relaxed">
+              <Mail className="mt-0.5 size-5 flex-none text-[#c9a45c]" />
+              <span>Trovi il link e tutte le informazioni nell'email che ti ho appena inviato.</span>
+            </p>
+          </div>
+
           <div className="mt-14">
             <BoxFattura />
           </div>
