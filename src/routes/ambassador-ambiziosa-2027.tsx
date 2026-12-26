@@ -927,14 +927,17 @@ function AmbassadorAmbiziosa2027() {
               Dove vedi le vendite <Oro>e come ti fai pagare?</Oro>
             </Titolo>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-              Vendite e commissioni passano da Systeme, la piattaforma che usiamo per i biglietti.
-              Per farti pagare ti serve un account lì: è gratuito e deve avere{" "}
+              Per vedere vendite e guadagni devi prima entrare su Systeme, la piattaforma che usiamo
+              per i biglietti. Ti serve quindi un account: è gratuito e deve avere{" "}
               <strong className="text-foreground">
                 la stessa email con cui hai preso il tuo biglietto
               </strong>
               .
             </p>
-            <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            <h3 className="mt-12 font-display text-2xl leading-tight text-foreground">
+              Prima di tutto, il tuo account
+            </h3>
+            <div className="mt-6 grid gap-5 lg:grid-cols-2">
               <CartaAccount
                 titolo="Non hai un account Systeme"
                 passi={[
@@ -970,7 +973,7 @@ function AmbassadorAmbiziosa2027() {
               />
             </div>
             <h3 className="mt-12 font-display text-2xl leading-tight text-foreground">
-              Da qui in poi è uguale per tutte
+              Una volta entrata, vedi le vendite e ti fai pagare
             </h3>
             <ol className="relative mt-8 space-y-8 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-0.5 before:bg-[#c9a45c]/50">
               {[
@@ -979,7 +982,7 @@ function AmbassadorAmbiziosa2027() {
                   t: "Controlla le tue vendite",
                   d: (
                     <>
-                      Entra nel tuo account e apri la{" "}
+                      Con l'account aperto, vai alla{" "}
                       <LinkSysteme href="https://systeme.io/dashboard/affiliate-dashboard">
                         pagina delle affiliazioni
                       </LinkSysteme>
