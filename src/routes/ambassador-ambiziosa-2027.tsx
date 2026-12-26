@@ -1429,7 +1429,7 @@ function AmbassadorAmbiziosa2027() {
           </Sezione>
         </main>
 
-        <SiteFooter showRefundGuarantee={false} />
+        <SiteFooter showDisclaimers={false} />
       </div>
     </div>
   );
