@@ -386,7 +386,7 @@ function ContenutoBarra({
           href={WHATSAPP_AMBASSADOR_HREF}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${BOTTONE} w-full border border-white/40 text-[#f4f2ee] hover:bg-white/10`}
+          className={`${BOTTONE} w-full bg-[#25D366] text-[#0b2415] hover:bg-[#3ddc79]`}
         >
           <MessageCircle className="size-4" /> Gruppo WhatsApp
         </a>
@@ -719,7 +719,7 @@ const SPEAKER = [
   { nome: "Carlotta", tema: "identità, offerte, team e previsionale", foto: fotoCarlotta },
   { nome: "Sharon", tema: "contenuti", foto: fotoSharon },
   { nome: "Vito", tema: "ads", foto: fotoVito },
-  { nome: "Matteo Pesce", tema: "commercialista", foto: fotoMatteo },
+  { nome: "Matteo", tema: "commercialista", foto: fotoMatteo },
   { nome: "Andrea", tema: "percorso di vendita", foto: fotoAndrea },
 ];
 
@@ -882,8 +882,7 @@ function AmbassadorAmbiziosa2027() {
                     href={WHATSAPP_AMBASSADOR_HREF}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${BOTTONE_ORO} mt-7 w-full sm:w-auto sm:px-10`}
-                    style={ORO}
+                    className={`${BOTTONE} mt-7 min-h-14 w-full bg-[#25D366] text-[#0b2415] hover:bg-[#3ddc79] sm:w-auto sm:px-10 sm:text-base`}
                   >
                     <MessageCircle className="size-5" /> Entra nel gruppo WhatsApp
                   </a>
@@ -1404,7 +1403,7 @@ function AmbassadorAmbiziosa2027() {
               <div className="p-7 sm:p-10">
                 <h2 className="font-display text-3xl leading-tight sm:text-4xl">
                   Ci vediamo a Genova,{" "}
-                  <span className="text-[#d9bb7a]">magari con qualcuno in più</span>
+                  <span className="text-[#d9bb7a]">pronte a strutturare il tuo business</span>
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
                   Se non sai da dove cominciare, scegli una persona sola e mandale il link con due
