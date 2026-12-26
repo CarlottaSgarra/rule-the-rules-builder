@@ -18,7 +18,6 @@ import {
   Laptop,
   Link2,
   Mail,
-  MailOpen,
   MapPin,
   Menu,
   MessageCircle,
@@ -484,6 +483,37 @@ function Tondo({ children }: { children: React.ReactNode }) {
   );
 }
 
+function LinkSysteme({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-semibold text-foreground underline underline-offset-4"
+    >
+      {children}
+    </a>
+  );
+}
+
+function CartaAccount({ titolo, passi }: { titolo: string; passi: React.ReactNode[] }) {
+  return (
+    <div className="rounded-3xl border border-border bg-card p-6 sm:p-7">
+      <h3 className="font-display text-2xl leading-tight text-foreground">{titolo}</h3>
+      <ol className="mt-5 space-y-4">
+        {passi.map((passo, i) => (
+          <li key={i} className="flex gap-3 text-base leading-relaxed text-foreground/80">
+            <span className="mt-0.5 flex size-6 flex-none items-center justify-center rounded-full bg-[#c9a45c]/25 text-sm font-semibold text-foreground">
+              {i + 1}
+            </span>
+            <span className="min-w-0">{passo}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Foto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
     <img
@@ -897,30 +927,81 @@ function AmbassadorAmbiziosa2027() {
               Dove vedi le vendite <Oro>e come ti fai pagare?</Oro>
             </Titolo>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-              Il tuo link è creato su Systeme, la piattaforma che usiamo per i biglietti. Lì hai un
-              account tuo, dove trovi il link, le vendite arrivate da te e le commissioni.
+              Vendite e commissioni passano da Systeme, la piattaforma che usiamo per i biglietti.
+              Per farti pagare ti serve un account lì: è gratuito e deve avere{" "}
+              <strong className="text-foreground">
+                la stessa email con cui hai preso il tuo biglietto
+              </strong>
+              .
             </p>
-            <ol className="relative mt-10 space-y-8 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-0.5 before:bg-[#c9a45c]/50">
+            <div className="mt-10 grid gap-5 lg:grid-cols-2">
+              <CartaAccount
+                titolo="Non hai un account Systeme"
+                passi={[
+                  <>
+                    Apri la pagina di registrazione:{" "}
+                    <LinkSysteme href="https://systeme.io/register">
+                      systeme.io/register
+                    </LinkSysteme>
+                    .
+                  </>,
+                  "Scrivi la stessa email con cui hai preso il biglietto di Ambiziosa.",
+                  "Segui i passaggi che ti chiede Systeme per completare la registrazione.",
+                  "Resta sul piano gratuito: per ricevere le commissioni non devi comprare niente.",
+                ]}
+              />
+              <CartaAccount
+                titolo="Hai già un account Systeme"
+                passi={[
+                  "Controlla con quale email l'hai creato: deve essere quella del biglietto.",
+                  <>
+                    Se è la stessa, entra da{" "}
+                    <LinkSysteme href="https://systeme.io/dashboard">
+                      systeme.io/dashboard
+                    </LinkSysteme>
+                    . Non devi crearne un altro.
+                  </>,
+                  <>
+                    Se è diversa, scrivici a <Contatto /> prima di condividere il link e ti diciamo
+                    come fare.
+                  </>,
+                  "Se su Systeme entri solo per seguire un corso, quello è un accesso da studente e non basta: segui i passaggi di chi non ha un account.",
+                ]}
+              />
+            </div>
+            <h3 className="mt-12 font-display text-2xl leading-tight text-foreground">
+              Da qui in poi è uguale per tutte
+            </h3>
+            <ol className="relative mt-8 space-y-8 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-0.5 before:bg-[#c9a45c]/50">
               {[
-                {
-                  i: <MailOpen className="size-6" />,
-                  t: "Apri il tuo account",
-                  d: "Nella stessa email in cui c'è il tuo link personale trovi anche la scritta «vendite e guadagni li vedi qui»: cliccala.",
-                },
                 {
                   i: <ChartColumn className="size-6" />,
                   t: "Controlla le tue vendite",
-                  d: "Quando una persona comprerà il biglietto dal tuo link, vedrai lì la vendita e la commissione.",
+                  d: (
+                    <>
+                      Entra nel tuo account e apri la{" "}
+                      <LinkSysteme href="https://systeme.io/dashboard/affiliate-dashboard">
+                        pagina delle affiliazioni
+                      </LinkSysteme>
+                      . Quando una persona compra il biglietto dal tuo link, lì vedi la vendita e la
+                      commissione.
+                    </>
+                  ),
                 },
                 {
                   i: <CreditCard className="size-6" />,
-                  t: "Inserisci i dati per farti pagare",
-                  d: "Dopo la prima vendita puoi scegliere PayPal oppure il tuo IBAN, nelle impostazioni del tuo account. Prima di allora Systeme non te lo chiede.",
+                  t: "Dopo la prima vendita, inserisci i dati per farti pagare",
+                  d: "Clicca sulla tua foto profilo, poi su «Impostazioni» e su «Pagamenti delle commissioni». Scegli PayPal oppure il bonifico, con IBAN, BIC e nome. Fino a quel momento Systeme non te lo fa fare.",
                 },
                 {
                   i: <Hourglass className="size-6" />,
                   t: "Aspetta 30 giorni",
                   d: "È il tempo che passa tra ogni acquisto e lo sblocco della tua commissione.",
+                },
+                {
+                  i: <Wallet className="size-6" />,
+                  t: "Ricevi il pagamento",
+                  d: "Il 10 del mese Systeme prepara il conto delle commissioni sbloccate e noi ti paghiamo con il metodo che hai scelto. Ecco perché è importante che i tuoi dati siano già lì.",
                 },
               ].map((p) => (
                 <li key={p.t} className="relative flex gap-5">
