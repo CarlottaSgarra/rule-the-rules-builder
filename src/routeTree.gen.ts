@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccediRegistrazioniRouteImport } from './routes/accedi-registrazioni'
+import { Route as AmbassadorAmbiziosa2027RouteImport } from './routes/ambassador-ambiziosa-2027'
 import { Route as Ambiziosa2027RouteImport } from './routes/ambiziosa-2027'
 import { Route as Ambiziosa2027ProvaRouteImport } from './routes/ambiziosa-2027-prova'
 import { Route as Ambiziosa2027StorieRouteImport } from './routes/ambiziosa-2027-storie'
@@ -45,6 +46,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccediRegistrazioniRoute = AccediRegistrazioniRouteImport.update({
   id: '/accedi-registrazioni',
   path: '/accedi-registrazioni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmbassadorAmbiziosa2027Route = AmbassadorAmbiziosa2027RouteImport.update({
+  id: '/ambassador-ambiziosa-2027',
+  path: '/ambassador-ambiziosa-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Ambiziosa2027Route = Ambiziosa2027RouteImport.update({
@@ -183,6 +189,7 @@ const VipRoute = VipRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accedi-registrazioni': typeof AccediRegistrazioniRoute
+  '/ambassador-ambiziosa-2027': typeof AmbassadorAmbiziosa2027Route
   '/ambiziosa-2027': typeof Ambiziosa2027Route
   '/ambiziosa-2027-prova': typeof Ambiziosa2027ProvaRoute
   '/ambiziosa-2027-storie': typeof Ambiziosa2027StorieRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accedi-registrazioni': typeof AccediRegistrazioniRoute
+  '/ambassador-ambiziosa-2027': typeof AmbassadorAmbiziosa2027Route
   '/ambiziosa-2027': typeof Ambiziosa2027Route
   '/ambiziosa-2027-prova': typeof Ambiziosa2027ProvaRoute
   '/ambiziosa-2027-storie': typeof Ambiziosa2027StorieRoute
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/accedi-registrazioni': typeof AccediRegistrazioniRoute
+  '/ambassador-ambiziosa-2027': typeof AmbassadorAmbiziosa2027Route
   '/ambiziosa-2027': typeof Ambiziosa2027Route
   '/ambiziosa-2027-prova': typeof Ambiziosa2027ProvaRoute
   '/ambiziosa-2027-storie': typeof Ambiziosa2027StorieRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/accedi-registrazioni'
+    | '/ambassador-ambiziosa-2027'
     | '/ambiziosa-2027'
     | '/ambiziosa-2027-prova'
     | '/ambiziosa-2027-storie'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/accedi-registrazioni'
+    | '/ambassador-ambiziosa-2027'
     | '/ambiziosa-2027'
     | '/ambiziosa-2027-prova'
     | '/ambiziosa-2027-storie'
@@ -331,6 +342,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/accedi-registrazioni'
+    | '/ambassador-ambiziosa-2027'
     | '/ambiziosa-2027'
     | '/ambiziosa-2027-prova'
     | '/ambiziosa-2027-storie'
@@ -361,6 +373,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccediRegistrazioniRoute: typeof AccediRegistrazioniRoute
+  AmbassadorAmbiziosa2027Route: typeof AmbassadorAmbiziosa2027Route
   Ambiziosa2027Route: typeof Ambiziosa2027Route
   Ambiziosa2027ProvaRoute: typeof Ambiziosa2027ProvaRoute
   Ambiziosa2027StorieRoute: typeof Ambiziosa2027StorieRoute
@@ -402,6 +415,13 @@ declare module '@tanstack/react-router' {
       path: '/accedi-registrazioni'
       fullPath: '/accedi-registrazioni'
       preLoaderRoute: typeof AccediRegistrazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambassador-ambiziosa-2027': {
+      id: '/ambassador-ambiziosa-2027'
+      path: '/ambassador-ambiziosa-2027'
+      fullPath: '/ambassador-ambiziosa-2027'
+      preLoaderRoute: typeof AmbassadorAmbiziosa2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ambiziosa-2027': {
@@ -585,6 +605,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccediRegistrazioniRoute: AccediRegistrazioniRoute,
+  AmbassadorAmbiziosa2027Route: AmbassadorAmbiziosa2027Route,
   Ambiziosa2027Route: Ambiziosa2027Route,
   Ambiziosa2027ProvaRoute: Ambiziosa2027ProvaRoute,
   Ambiziosa2027StorieRoute: Ambiziosa2027StorieRoute,
