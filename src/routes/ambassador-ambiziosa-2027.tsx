@@ -764,7 +764,7 @@ function AmbassadorAmbiziosa2027() {
                 >
                   Vai al tuo link
                 </a>
-                <p className="mt-3 text-sm text-foreground/70">Lo usi solo se ti va</p>
+                <p className="mt-3 text-sm text-foreground/70">Ricevi il 15% su ogni biglietto</p>
               </div>
               <div className="relative pb-8 pr-6 sm:pr-10">
                 <Foto
