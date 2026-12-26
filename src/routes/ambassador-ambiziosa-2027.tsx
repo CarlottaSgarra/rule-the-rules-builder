@@ -916,7 +916,7 @@ function AmbassadorAmbiziosa2027() {
                 {
                   i: <CreditCard className="size-6" />,
                   t: "Inserisci i dati per farti pagare",
-                  d: "Puoi scegliere PayPal oppure il tuo IBAN. Fallo adesso, così sono già a posto quando la prima commissione si sblocca.",
+                  d: "Dopo la prima vendita puoi scegliere PayPal oppure il tuo IBAN, nelle impostazioni del tuo account. Prima di allora Systeme non te lo chiede.",
                 },
                 {
                   i: <Hourglass className="size-6" />,
