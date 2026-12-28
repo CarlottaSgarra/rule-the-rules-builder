@@ -9,6 +9,35 @@ import { inviaQuiz } from "@/lib/ambiziosa-2027-quiz";
 
 const EVENTO = "apri-quiz-ambiziosa";
 
+// Dopo 10 secondi sulla pagina il quiz si apre da solo, una volta sola per dispositivo.
+const ATTESA_APERTURA = 10_000;
+const GIA_VISTO = "ambiziosa-2027-quiz-visto";
+
+function giaVisto(): boolean {
+  try {
+    return localStorage.getItem(GIA_VISTO) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function segnaVisto() {
+  try {
+    localStorage.setItem(GIA_VISTO, "1");
+  } catch {
+    // Memoria del browser bloccata: il quiz si riaprirà alla prossima visita.
+  }
+}
+
+// Non si interrompe chi ha aperto una storia o il menu, o ha avviato un video.
+function occupata(): boolean {
+  if (document.querySelector('dialog[open], [role="dialog"], [aria-expanded="true"]')) return true;
+  const f = document.activeElement;
+  if (f?.tagName !== "IFRAME") return false;
+  const r = f.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight;
+}
+
 export function apriQuiz() {
   // Toglie il fuoco dal bottone, altrimenti la tendina "Hai una domanda?" resta aperta.
   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -289,9 +318,20 @@ export function QuizAmbiziosa() {
       setPasso((p) => (p === 7 ? -1 : p));
       if (!dialogRef.current?.open) dialogRef.current?.showModal();
       setAperto(true);
+      window.clearTimeout(timer);
+      segnaVisto();
     };
+    const apriDaSolo = () => {
+      if (giaVisto()) return;
+      if (occupata()) timer = window.setTimeout(apriDaSolo, 2000);
+      else apri();
+    };
+    let timer = window.setTimeout(apriDaSolo, ATTESA_APERTURA);
     window.addEventListener(EVENTO, apri);
-    return () => window.removeEventListener(EVENTO, apri);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(EVENTO, apri);
+    };
   }, []);
 
   // Con il pop up aperto la pagina sotto non scorre.
