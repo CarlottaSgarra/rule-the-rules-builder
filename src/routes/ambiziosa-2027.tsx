@@ -947,20 +947,26 @@ function Footer() {
           </span>
         </p>
         <nav className="flex flex-wrap justify-center gap-x-2 gap-y-1 text-sm text-ink/75">
-          {/* SEGNAPOSTO: link legali ancora da collegare. */}
-          <a href="#" className="underline-offset-4 hover:underline">
+          {/* «Termini e condizioni» torna qui quando Carlotta riattiva il testo su Iubenda. */}
+          <a
+            href="https://www.iubenda.com/privacy-policy/47892266"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-4 hover:underline"
+          >
             Privacy policy
           </a>
           <span aria-hidden>·</span>
-          <a href="#" className="underline-offset-4 hover:underline">
+          <a
+            href="https://www.iubenda.com/privacy-policy/47892266/cookie-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-4 hover:underline"
+          >
             Cookie policy
           </a>
           <span aria-hidden>·</span>
-          <a href="#" className="underline-offset-4 hover:underline">
-            Termini e condizioni
-          </a>
-          <span aria-hidden>·</span>
-          <a href="#" className="underline-offset-4 hover:underline">
+          <a href="mailto:info@carlottasgarra.it" className="underline-offset-4 hover:underline">
             Contatti
           </a>
         </nav>
