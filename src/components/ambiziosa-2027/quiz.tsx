@@ -371,8 +371,8 @@ export function QuizAmbiziosa() {
 
   const domanda = DOMANDE[passo];
   const titolo =
-    "font-display text-[1.6rem] leading-[1.12] text-balance outline-none sm:text-[1.75rem]";
-  const testo = "text-base leading-relaxed text-foreground";
+    "font-display text-[1.4rem] leading-[1.12] text-balance outline-none sm:text-[1.75rem]";
+  const testo = "text-[0.9375rem] leading-normal text-foreground sm:text-base sm:leading-relaxed";
 
   return (
     <dialog
@@ -382,9 +382,9 @@ export function QuizAmbiziosa() {
       onClick={(e) => {
         if (e.target === e.currentTarget) chiudi();
       }}
-      className="fixed m-0 hidden w-full max-w-none flex-col overflow-hidden rounded-t-3xl bg-background p-0 text-foreground shadow-2xl backdrop:bg-[#282828]/80 open:flex max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[94dvh] sm:m-auto sm:max-h-[min(780px,calc(100dvh-2rem))] sm:w-[min(600px,calc(100vw-2rem))] sm:rounded-3xl"
+      className="fixed m-0 hidden w-full max-w-none flex-col overflow-hidden rounded-t-3xl bg-background p-0 text-foreground shadow-2xl backdrop:bg-[#282828]/80 open:flex max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[88dvh] sm:m-auto sm:max-h-[min(780px,calc(100dvh-2rem))] sm:w-[min(600px,calc(100vw-2rem))] sm:rounded-3xl"
     >
-      <div className="flex shrink-0 items-center gap-2 px-3 pt-3">
+      <div className="relative z-10 flex shrink-0 items-center gap-2 px-3 pt-2 sm:pt-3">
         <button
           type="button"
           onClick={() => setPasso((p) => p - 1)}
@@ -402,7 +402,7 @@ export function QuizAmbiziosa() {
         </button>
       </div>
       <div
-        className={`mx-6 mt-2 h-1 shrink-0 overflow-hidden rounded-full bg-card ${domanda ? "" : "invisible"}`}
+        className={`mx-6 mt-2 h-1 shrink-0 overflow-hidden rounded-full bg-card ${domanda ? "" : passo === 6 ? "invisible max-sm:hidden" : "invisible max-sm:-mt-9"}`}
         aria-hidden
       >
         <div
@@ -413,7 +413,7 @@ export function QuizAmbiziosa() {
 
       <div
         ref={corpoRef}
-        className="overflow-y-auto overscroll-contain px-5 pb-7 pt-5 sm:px-8 sm:pb-8 sm:pt-6"
+        className="overflow-y-auto overscroll-contain px-5 pb-5 pt-3 sm:px-8 sm:pb-8 sm:pt-6"
       >
         {passo === -1 ? (
           <div className="text-center">
@@ -423,7 +423,7 @@ export function QuizAmbiziosa() {
               width={128}
               height={128}
               loading="lazy"
-              className="mx-auto mb-4 h-32 w-32 rounded-full border-[3px] border-primary object-cover"
+              className="mx-auto mb-3 h-24 w-24 rounded-full sm:mb-4 sm:h-32 sm:w-32 border-[3px] border-primary object-cover"
             />
             <h2 id="quiz-titolo" ref={titoloRef} tabIndex={-1} className={titolo}>
               Ambiziosa fa per te?
@@ -435,7 +435,7 @@ export function QuizAmbiziosa() {
                 WhatsApp, per dirti cosa farei io al tuo posto.
               </p>
             </div>
-            <BottoneOro className="mb-3.5 mt-6" onClick={() => setPasso(0)}>
+            <BottoneOro className="mb-3 mt-5 sm:mb-3.5 sm:mt-6" onClick={() => setPasso(0)}>
               Inizia il quiz
             </BottoneOro>
             <p className="text-sm text-muted-foreground">
@@ -447,14 +447,14 @@ export function QuizAmbiziosa() {
             <h2 id="quiz-titolo" ref={titoloRef} tabIndex={-1} className={titolo}>
               {domanda.q}
             </h2>
-            <div className="mt-5 grid gap-2.5">
+            <div className="mt-4 grid gap-2 sm:mt-5 sm:gap-2.5">
               {domanda.r.map((o, k) => (
                 <button
                   key={o.t}
                   type="button"
                   aria-pressed={scelte[passo] === k}
                   onClick={() => scegli(k)}
-                  className={`min-h-14 cursor-pointer rounded-2xl border-[1.5px] px-[18px] py-3 text-left text-base leading-snug text-foreground transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                  className={`min-h-12 cursor-pointer rounded-2xl border-[1.5px] px-4 py-2.5 sm:min-h-14 sm:px-[18px] sm:py-3 text-left text-base leading-snug text-foreground transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                     scelte[passo] === k ? "border-primary bg-primary/20" : "border-border bg-white"
                   }`}
                 >
@@ -481,7 +481,7 @@ export function QuizAmbiziosa() {
               alt="Carlotta Sgarra"
               width={128}
               height={128}
-              className="mx-auto mb-4 h-32 w-32 rounded-full border-[3px] border-primary object-cover"
+              className="mx-auto mb-3 h-24 w-24 rounded-full sm:mb-4 sm:h-32 sm:w-32 border-[3px] border-primary object-cover"
             />
             <h2 id="quiz-titolo" ref={titoloRef} tabIndex={-1} className={titolo}>
               Grazie {nome}, ho ricevuto tutto!
