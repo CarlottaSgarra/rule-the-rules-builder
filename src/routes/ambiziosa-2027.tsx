@@ -16,7 +16,7 @@ import {
   WHATSAPP_DOMANDE,
   EMAIL_DOMANDE,
 } from "@/components/ambiziosa-2027/kit";
-import { AfterA, BuildB, DueAnime, FilterA } from "@/components/ambiziosa-2027/varianti/gruppo-1";
+import { AfterA, DueAnime, FilterA } from "@/components/ambiziosa-2027/varianti/gruppo-1";
 import {
   ForWhoChecklist,
   HostTimeline,
@@ -35,6 +35,7 @@ import {
 } from "@/components/ambiziosa-2027/varianti/gruppo-3";
 import { createFileRoute } from "@tanstack/react-router";
 import { InvestimentoNumeriPiccoli, QuattroLeve } from "@/components/ambiziosa-2027/leve-e-investimento";
+import { ProgrammaMenu } from "@/components/ambiziosa-2027/programma-menu";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight, Mail, Menu, X } from "lucide-react";
@@ -1009,9 +1010,9 @@ function Ambiziosa2027() {
         <AfterA />
         <FilterA />
         <DueAnime />
-        {/* L'ancora del programma parte dal titolo del sabato e copre anche i due giorni. */}
+        {/* L'ancora parte dal programma in stile menù e copre anche i due giorni. */}
         <div id="programma" className="scroll-mt-28">
-          <BuildB />
+          <ProgrammaMenu />
           <TwoDays />
         </div>
         <QuattroLeve />
