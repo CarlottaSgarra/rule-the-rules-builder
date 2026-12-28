@@ -57,7 +57,10 @@ function QuizAmbiziosa2027() {
             <span className="text-primary">se fa per te</span>?
           </h1>
           <div className="mx-auto mt-6 max-w-2xl space-y-3 lg:mx-0 lg:max-w-[29rem] text-[16px] leading-relaxed text-ink/90 sm:text-[18px]">
-            <p>Il 6 e 7 febbraio ci vediamo a Genova, due giorni dal vivo con me e il mio team.</p>
+            <p>
+              Il 6 e 7 febbraio ci vediamo a Genova per Ambiziosa 2027, due giorni dal vivo con me e
+              il mio team.
+            </p>
             <p>
               Il sabato ti facciamo vedere come si costruiscono offerte chiare, un percorso di
               vendita e un piano per l'anno.
@@ -65,10 +68,11 @@ function QuizAmbiziosa2027() {
               La domenica ci lavori in gruppo, su un progetto che abbiamo preparato noi.
             </p>
             <p>
-              Magari ti ispira, però hai ancora qualche dubbio.
+              Magari ti ispira e hai già visto la pagina dell'evento, però hai ancora qualche dubbio
+              (ci sta).
               <br />
-              Ecco perché ho preparato questo quiz: rispondi e ti dico sinceramente se ti serve
-              adesso o se ti conviene aspettare.
+              Ecco perché ho preparato questo quiz: rispondi e ti dico sinceramente se è giusto per
+              te adesso o se ti conviene aspettare.
             </p>
           </div>
         </div>
