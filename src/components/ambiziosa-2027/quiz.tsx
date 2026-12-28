@@ -472,7 +472,7 @@ export function QuizAmbiziosa({ inPagina = false }: { inPagina?: boolean }) {
 
       <div
         ref={corpoRef}
-        className="overflow-y-auto overscroll-contain px-5 pb-5 pt-3 sm:px-8 sm:pb-8 sm:pt-6"
+        className={`px-5 pb-5 pt-3 sm:px-8 sm:pb-8 sm:pt-6 ${inPagina ? "" : "overflow-y-auto overscroll-contain"}`}
       >
         {passo === -1 ? (
           <div className={`text-center ${inPagina ? "pt-3 sm:pt-2" : ""}`}>
@@ -569,7 +569,7 @@ export function QuizAmbiziosa({ inPagina = false }: { inPagina?: boolean }) {
     return (
       <div
         ref={riquadroRef}
-        className="mx-auto w-full max-w-[640px] scroll-mt-4 overflow-hidden rounded-3xl border-2 border-primary bg-background text-foreground shadow-2xl"
+        className="mx-auto w-full max-w-[640px] scroll-mt-4 overflow-clip rounded-3xl border-2 border-primary bg-background text-foreground shadow-2xl"
       >
         {interno}
       </div>
