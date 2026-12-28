@@ -27,6 +27,7 @@ import { Route as GrazieEvergreenRouteImport } from './routes/grazie-evergreen'
 import { Route as GrazieIscrizioneListaAttesaAmbiziosa2027RouteImport } from './routes/grazie-iscrizione-lista-attesa-ambiziosa-2027'
 import { Route as HotelAmbiziosa2027RouteImport } from './routes/hotel-ambiziosa-2027'
 import { Route as ListaAttesaAmbiziosaRouteImport } from './routes/lista-attesa-ambiziosa'
+import { Route as QuizAmbiziosa2027RouteImport } from './routes/quiz-ambiziosa-2027'
 import { Route as RegistrazioniRouteImport } from './routes/registrazioni'
 import { Route as RuleTheRulesOptinEvergreenRouteImport } from './routes/rule-the-rules-optin-evergreen'
 import { Route as RuleTheRulesOptinEvergreenBRouteImport } from './routes/rule-the-rules-optin-evergreen-b'
@@ -133,6 +134,11 @@ const ListaAttesaAmbiziosaRoute = ListaAttesaAmbiziosaRouteImport.update({
   path: '/lista-attesa-ambiziosa',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizAmbiziosa2027Route = QuizAmbiziosa2027RouteImport.update({
+  id: '/quiz-ambiziosa-2027',
+  path: '/quiz-ambiziosa-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegistrazioniRoute = RegistrazioniRouteImport.update({
   id: '/registrazioni',
   path: '/registrazioni',
@@ -205,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   '/hotel-ambiziosa-2027': typeof HotelAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
+  '/quiz-ambiziosa-2027': typeof QuizAmbiziosa2027Route
   '/registrazioni': typeof RegistrazioniRoute
   '/rule-the-rules-optin-evergreen': typeof RuleTheRulesOptinEvergreenRoute
   '/rule-the-rules-optin-evergreen-b': typeof RuleTheRulesOptinEvergreenBRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   '/hotel-ambiziosa-2027': typeof HotelAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
+  '/quiz-ambiziosa-2027': typeof QuizAmbiziosa2027Route
   '/registrazioni': typeof RegistrazioniRoute
   '/rule-the-rules-optin-evergreen': typeof RuleTheRulesOptinEvergreenRoute
   '/rule-the-rules-optin-evergreen-b': typeof RuleTheRulesOptinEvergreenBRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/grazie-iscrizione-lista-attesa-ambiziosa-2027': typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   '/hotel-ambiziosa-2027': typeof HotelAmbiziosa2027Route
   '/lista-attesa-ambiziosa': typeof ListaAttesaAmbiziosaRoute
+  '/quiz-ambiziosa-2027': typeof QuizAmbiziosa2027Route
   '/registrazioni': typeof RegistrazioniRoute
   '/rule-the-rules-optin-evergreen': typeof RuleTheRulesOptinEvergreenRoute
   '/rule-the-rules-optin-evergreen-b': typeof RuleTheRulesOptinEvergreenBRoute
@@ -298,6 +307,7 @@ export interface FileRouteTypes {
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
     | '/hotel-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
+    | '/quiz-ambiziosa-2027'
     | '/registrazioni'
     | '/rule-the-rules-optin-evergreen'
     | '/rule-the-rules-optin-evergreen-b'
@@ -328,6 +338,7 @@ export interface FileRouteTypes {
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
     | '/hotel-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
+    | '/quiz-ambiziosa-2027'
     | '/registrazioni'
     | '/rule-the-rules-optin-evergreen'
     | '/rule-the-rules-optin-evergreen-b'
@@ -358,6 +369,7 @@ export interface FileRouteTypes {
     | '/grazie-iscrizione-lista-attesa-ambiziosa-2027'
     | '/hotel-ambiziosa-2027'
     | '/lista-attesa-ambiziosa'
+    | '/quiz-ambiziosa-2027'
     | '/registrazioni'
     | '/rule-the-rules-optin-evergreen'
     | '/rule-the-rules-optin-evergreen-b'
@@ -389,6 +401,7 @@ export interface RootRouteChildren {
   GrazieIscrizioneListaAttesaAmbiziosa2027Route: typeof GrazieIscrizioneListaAttesaAmbiziosa2027Route
   HotelAmbiziosa2027Route: typeof HotelAmbiziosa2027Route
   ListaAttesaAmbiziosaRoute: typeof ListaAttesaAmbiziosaRoute
+  QuizAmbiziosa2027Route: typeof QuizAmbiziosa2027Route
   RegistrazioniRoute: typeof RegistrazioniRoute
   RuleTheRulesOptinEvergreenRoute: typeof RuleTheRulesOptinEvergreenRoute
   RuleTheRulesOptinEvergreenBRoute: typeof RuleTheRulesOptinEvergreenBRoute
@@ -529,6 +542,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListaAttesaAmbiziosaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz-ambiziosa-2027': {
+      id: '/quiz-ambiziosa-2027'
+      path: '/quiz-ambiziosa-2027'
+      fullPath: '/quiz-ambiziosa-2027'
+      preLoaderRoute: typeof QuizAmbiziosa2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/registrazioni': {
       id: '/registrazioni'
       path: '/registrazioni'
@@ -625,6 +645,7 @@ const rootRouteChildren: RootRouteChildren = {
     GrazieIscrizioneListaAttesaAmbiziosa2027Route,
   HotelAmbiziosa2027Route: HotelAmbiziosa2027Route,
   ListaAttesaAmbiziosaRoute: ListaAttesaAmbiziosaRoute,
+  QuizAmbiziosa2027Route: QuizAmbiziosa2027Route,
   RegistrazioniRoute: RegistrazioniRoute,
   RuleTheRulesOptinEvergreenRoute: RuleTheRulesOptinEvergreenRoute,
   RuleTheRulesOptinEvergreenBRoute: RuleTheRulesOptinEvergreenBRoute,

@@ -1,7 +1,9 @@
 /* Quiz "Ambiziosa fa per te?" della sales page Ambiziosa 2027 (28/12/2026).
    Pop up con 6 domande, 3 finali e il modulo per ricevere l'audio personale di Carlotta.
    Testi: "Ambiziosa 2027 Quiz fa per te Carlotta.md".
-   Si apre da tre punti: programma, biglietti e menu "Hai una domanda?". */
+   Si apre da tre punti: programma, biglietti e menu "Hai una domanda?".
+   Con inPagina il quiz sta fermo dentro la pagina /quiz-ambiziosa-2027, senza pop up,
+   e i link finali portano alla sales page. */
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, X } from "lucide-react";
 import fotoCarlotta from "@/assets/ambiziosa-quiz-carlotta.jpg";
@@ -302,8 +304,23 @@ const CAMPO =
 const TONDO =
   "flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-card";
 
-export function QuizAmbiziosa() {
+// Sales page pubblica, aperta dai link finali della pagina del quiz. Il codice su Systeme passa
+// l'ancora all'iframe solo se nell'indirizzo c'è almeno un parametro: utm_source serve anche a quello.
+// I parametri di chi arriva (?accesso=, utm) restano.
+const PAGINA_VENDITA = "https://ambiziosa.carlottasgarra.it/iscriviti-ambiziosa-2027";
+
+function vaiAllaPaginaDiVendita(ancora = "") {
+  const url = new URL(PAGINA_VENDITA);
+  url.search = window.location.search;
+  if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", "pagina-quiz");
+  url.hash = ancora;
+  window.open(url.toString(), "_top");
+}
+
+export function QuizAmbiziosa({ inPagina = false }: { inPagina?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const riquadroRef = useRef<HTMLDivElement>(null);
+  const passoPrima = useRef(-1);
   const corpoRef = useRef<HTMLDivElement>(null);
   const titoloRef = useRef<HTMLHeadingElement>(null);
   const attesa = useRef<number | undefined>(undefined);
@@ -313,6 +330,7 @@ export function QuizAmbiziosa() {
   const [nome, setNome] = useState("");
 
   useEffect(() => {
+    if (inPagina) return;
     const apri = () => {
       // Chi aveva già finito e riapre riparte da capo; chi era a metà riprende da dove era.
       setPasso((p) => (p === 7 ? -1 : p));
@@ -332,7 +350,17 @@ export function QuizAmbiziosa() {
       window.clearTimeout(timer);
       window.removeEventListener(EVENTO, apri);
     };
-  }, []);
+  }, [inPagina]);
+
+  // Nella pagina, a ogni passo si torna in cima al riquadro. Chi ha iniziato qui non si ritrova
+  // il pop up che si apre da solo sulla sales page.
+  useEffect(() => {
+    if (!inPagina || passoPrima.current === passo) return;
+    passoPrima.current = passo;
+    segnaVisto();
+    titoloRef.current?.focus({ preventScroll: true });
+    riquadroRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
+  }, [passo, inPagina]);
 
   // Con il pop up aperto la pagina sotto non scorre.
   useEffect(() => {
@@ -388,6 +416,10 @@ export function QuizAmbiziosa() {
     }, 220);
   };
   const aiBiglietti = () => {
+    if (inPagina) {
+      vaiAllaPaginaDiVendita("biglietti");
+      return;
+    }
     chiudi();
     // Dopo la chiusura, quando la pagina può di nuovo scorrere.
     window.setTimeout(
@@ -401,17 +433,11 @@ export function QuizAmbiziosa() {
     "font-display text-[1.4rem] leading-[1.12] text-balance outline-none sm:text-[1.75rem]";
   const testo = "text-[0.9375rem] leading-normal text-foreground sm:text-base sm:leading-relaxed";
 
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="quiz-titolo"
-      onClose={() => setAperto(false)}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) chiudi();
-      }}
-      className="fixed m-0 hidden w-full max-w-none flex-col overflow-hidden rounded-t-3xl bg-background p-0 text-foreground shadow-2xl backdrop:bg-[#282828]/80 open:flex max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[88dvh] sm:m-auto sm:max-h-[min(780px,calc(100dvh-2rem))] sm:w-[min(600px,calc(100vw-2rem))] sm:rounded-3xl"
-    >
-      <div className="relative z-10 flex shrink-0 items-center gap-2 px-3 pt-2 sm:pt-3">
+  const interno = (
+    <>
+      <div
+        className={`relative z-10 flex shrink-0 items-center gap-2 px-3 pt-2 sm:pt-3 ${inPagina && !domanda && passo !== 6 ? "hidden" : ""}`}
+      >
         <button
           type="button"
           onClick={() => setPasso((p) => p - 1)}
@@ -424,12 +450,18 @@ export function QuizAmbiziosa() {
         <span className="flex-1 text-center text-sm text-muted-foreground">
           {domanda ? `Domanda ${passo + 1} di 6` : ""}
         </span>
-        <button type="button" onClick={chiudi} aria-label="Chiudi" title="Chiudi" className={TONDO}>
+        <button
+          type="button"
+          onClick={chiudi}
+          aria-label="Chiudi"
+          title="Chiudi"
+          className={`${TONDO} ${inPagina ? "invisible" : ""}`}
+        >
           <X className="h-[22px] w-[22px]" aria-hidden />
         </button>
       </div>
       <div
-        className={`mx-6 mt-2 h-1 shrink-0 overflow-hidden rounded-full bg-card ${domanda ? "" : passo === 6 ? "invisible max-sm:hidden" : "invisible max-sm:-mt-9"}`}
+        className={`mx-6 mt-2 h-1 shrink-0 overflow-hidden rounded-full bg-card ${domanda ? "" : inPagina ? "hidden" : passo === 6 ? "invisible max-sm:hidden" : "invisible max-sm:-mt-9"}`}
         aria-hidden
       >
         <div
@@ -443,7 +475,7 @@ export function QuizAmbiziosa() {
         className="overflow-y-auto overscroll-contain px-5 pb-5 pt-3 sm:px-8 sm:pb-8 sm:pt-6"
       >
         {passo === -1 ? (
-          <div className="text-center">
+          <div className={`text-center ${inPagina ? "pt-3 sm:pt-2" : ""}`}>
             <img
               src={fotoCarlotta}
               alt="Carlotta Sgarra"
@@ -502,7 +534,7 @@ export function QuizAmbiziosa() {
             onBiglietti={aiBiglietti}
           />
         ) : (
-          <div className="text-center">
+          <div className={`text-center ${inPagina ? "pt-3 sm:pt-2" : ""}`}>
             <img
               src={fotoCarlotta}
               alt="Carlotta Sgarra"
@@ -517,13 +549,43 @@ export function QuizAmbiziosa() {
               <p>Adesso leggo le tue risposte e poi ti registro l'audio.</p>
               <p>Ti arriverà su WhatsApp, al numero che mi hai lasciato.</p>
             </div>
-            <BottoneOro className="mb-3.5 mt-6" onClick={chiudi}>
-              Torna alla pagina
-            </BottoneOro>
+            {inPagina ? (
+              <BottoneOro className="mb-3.5 mt-6" onClick={() => vaiAllaPaginaDiVendita()}>
+                Vai alla pagina di Ambiziosa
+              </BottoneOro>
+            ) : (
+              <BottoneOro className="mb-3.5 mt-6" onClick={chiudi}>
+                Torna alla pagina
+              </BottoneOro>
+            )}
             <p>Carlotta 🌷</p>
           </div>
         )}
       </div>
+    </>
+  );
+
+  if (inPagina)
+    return (
+      <div
+        ref={riquadroRef}
+        className="mx-auto w-full max-w-[640px] scroll-mt-4 overflow-hidden rounded-3xl border-2 border-primary bg-background text-foreground shadow-2xl"
+      >
+        {interno}
+      </div>
+    );
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="quiz-titolo"
+      onClose={() => setAperto(false)}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) chiudi();
+      }}
+      className="fixed m-0 hidden w-full max-w-none flex-col overflow-hidden rounded-t-3xl bg-background p-0 text-foreground shadow-2xl backdrop:bg-[#282828]/80 open:flex max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[88dvh] sm:m-auto sm:max-h-[min(780px,calc(100dvh-2rem))] sm:w-[min(600px,calc(100vw-2rem))] sm:rounded-3xl"
+    >
+      {interno}
     </dialog>
   );
 }
