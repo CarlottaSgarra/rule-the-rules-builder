@@ -12,7 +12,7 @@ const MATTINA_1: Voce[] = [
     nota: "Carlotta Sgarra",
     righe: [
       "Cosa vuol dire avere un'identità e come si cresce senza perdere se stesse.",
-      "Farai l'esercizio identitario e Carlotta ti racconterà com'è passata da freelance ad azienda.",
+      "Farai l'esercizio identitario e ti racconterò com'è stato passare da freelance ad azienda.",
     ],
   },
   {
@@ -74,7 +74,7 @@ const POMERIGGIO: Voce[] = [
 ];
 
 const DOMENICA: string[] = [
-  "Il team prepara dei progetti aziendali vicini alle professioni di chi partecipa.",
+  "La domenica lavorerai con il tuo gruppo su un progetto di business creato dal mio team, vicino alle professioni di chi partecipa.",
   "Ogni gruppo ne riceve uno e lo risolve da cima a fondo, con il workbook e con il team che corregge.",
   "Si lavora in gruppi da 4 a 6 persone, con professioni diverse e mai due concorrenti nello stesso gruppo.",
   "Allenarti su un progetto che non è il tuo ti aiuta a vedere tutto con lucidità, così il lunedì sarai pronta a rifarlo sul tuo business.",
@@ -272,7 +272,7 @@ export function ProgrammaMenu() {
                   Con il biglietto Armatura
                 </h4>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-[#d8d4cc]">
-                  Lavorerai anche sul tuo business, oltre che sul progetto del gruppo.
+                  Lavorerai sul tuo business nel mastermind successivo, circa un mese dopo l'evento.
                 </p>
               </div>
             </div>

@@ -702,9 +702,8 @@ function TwoDays() {
                 <strong>quello più convincente vince un premio</strong>.
               </p>
               <p>
-                Saremo circa <strong>5 gruppi da 20</strong>: prima un'ora e mezza per riempire
-                insieme il workbook, poi la correzione del team e alla fine il pitch sul palco, un
-                quarto d'ora a gruppo.
+                Lavorerete in <strong>gruppi da 4 a 6 persone</strong>: prima un'ora e mezza per riempire
+                insieme il workbook, poi la correzione del team e alla fine il pitch sul palco.
               </p>
               <div className="space-y-3 rounded-2xl bg-ink/10 p-5">
                 <p>
