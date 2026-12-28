@@ -351,6 +351,33 @@ export function QuizAmbiziosa() {
     titoloRef.current?.focus({ preventScroll: true });
   }, [passo, aperto]);
 
+  // Su iPhone, quando nel pop up non c'è altro da scorrere, il dito trascinerebbe la pagina di
+  // Systeme che ci contiene e sotto comparirebbe il suo sfondo bianco.
+  useEffect(() => {
+    if (!aperto) return;
+    let y = 0;
+    const inizio = (e: TouchEvent) => {
+      y = e.touches[0]?.clientY ?? y;
+    };
+    const muovi = (e: TouchEvent) => {
+      if (e.touches.length > 1) return; // zoom con due dita
+      const ora = e.touches[0]?.clientY ?? y;
+      const giu = ora < y;
+      y = ora;
+      const c = corpoRef.current;
+      const scorre =
+        c?.contains(e.target as Node) &&
+        (giu ? c.scrollTop + c.clientHeight < c.scrollHeight - 1 : c.scrollTop > 0);
+      if (!scorre && e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("touchstart", inizio, { passive: true });
+    document.addEventListener("touchmove", muovi, { passive: false });
+    return () => {
+      document.removeEventListener("touchstart", inizio);
+      document.removeEventListener("touchmove", muovi);
+    };
+  }, [aperto]);
+
   const chiudi = () => dialogRef.current?.close();
   const scegli = (k: number) => {
     if (attesa.current) return;
