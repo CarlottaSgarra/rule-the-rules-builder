@@ -1,3 +1,4 @@
+import { SchedaQuiz } from "@/components/ambiziosa-2027/quiz";
 import { useState } from "react";
 import type { PrezziRiservati } from "@/lib/ambiziosa-2027-prezzi.server";
 import { BannerPrezziRiservati } from "@/components/ambiziosa-2027/prezzi-riservati";
@@ -157,6 +158,7 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
           <p>Puoi pagare anche a rate.</p>
         </div>
       </div>
+      <SchedaQuiz />
     </Appear>
   );
 }

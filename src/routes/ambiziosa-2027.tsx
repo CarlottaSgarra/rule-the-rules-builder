@@ -37,6 +37,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InvestimentoNumeriPiccoli, QuattroLeve } from "@/components/ambiziosa-2027/leve-e-investimento";
 import { ProgrammaMenu } from "@/components/ambiziosa-2027/programma-menu";
 import { PrezziRiservatiPopup } from "@/components/ambiziosa-2027/prezzi-riservati";
+import { QuizAmbiziosa, VoceMenuQuiz } from "@/components/ambiziosa-2027/quiz";
 import { prezziDaAccesso } from "@/lib/ambiziosa-2027-accesso";
 import { ChevronLeft, ChevronRight, Mail, Menu, X } from "lucide-react";
 import carlottaStage from "@/assets/carlotta-presenting.jpg";
@@ -308,6 +309,7 @@ function Header() {
               </a>
               <div className="invisible absolute right-0 top-full z-50 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <div className="w-72 rounded-2xl border border-primary/40 bg-secondary p-2 shadow-2xl">
+                  <VoceMenuQuiz />
                   <a
                     href={WHATSAPP_DOMANDE}
                     target="_blank"
@@ -387,6 +389,7 @@ function DomandaMobile({ visible }: { visible: boolean }) {
           <p className="px-4 pb-1 pt-3 font-condensed text-[11px] uppercase tracking-[0.16em] text-primary">
             Hai una domanda?
           </p>
+          <VoceMenuQuiz onApri={() => setOpen(false)} />
           <a
             href={WHATSAPP_DOMANDE}
             target="_blank"
@@ -1037,6 +1040,7 @@ function Ambiziosa2027() {
       </main>
       <Footer />
       {riservati ? null : <PrezziRiservatiPopup />}
+      <QuizAmbiziosa />
     </div>
   );
 }

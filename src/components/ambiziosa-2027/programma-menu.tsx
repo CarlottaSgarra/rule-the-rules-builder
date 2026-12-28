@@ -1,4 +1,5 @@
 import { Appear, GoldButton } from "@/components/ambiziosa-2027/kit";
+import { LinkQuiz } from "@/components/ambiziosa-2027/quiz";
 
 // Il programma dei due giorni in stile menù (28/12/2026): testo di Carlotta del 26/12,
 // grafica approvata da Andrea. Il PDF ha lo stesso testo: se cambia qui, va rifatto anche quello.
@@ -178,6 +179,7 @@ export function ProgrammaMenu() {
             Due giorni per costruire la struttura del tuo progetto: il sabato impari, la domenica lo
             metti in pratica insieme alle altre.
           </p>
+          <LinkQuiz />
         </Appear>
 
         <Appear>
