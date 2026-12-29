@@ -613,7 +613,7 @@ function RiquadroLink({ link }: { link: string | null }) {
             <ol className="mt-5 space-y-3">
               {[
                 "Apri l'email e clicca sul bottone del tuo link personale.",
-                "Tornerai su questa pagina e qui troverai il link già pronto da copiare.",
+                "Torna su questa pagina e qui trovi il link già pronto da copiare.",
               ].map((t, i) => (
                 <li key={t} className="flex items-center gap-4 rounded-2xl bg-white/[0.07] p-4">
                   <span className="font-display text-3xl leading-none text-[#c9a45c]">{i + 1}</span>
@@ -779,7 +779,8 @@ function AmbassadorAmbiziosa2027() {
                   Per chi ha il biglietto di Ambiziosa 2027
                 </p>
                 <h1 className="mt-4 font-display text-4xl leading-[1.1] text-foreground sm:text-5xl">
-                  Vuoi portare una collega con te <Oro>ad Ambiziosa 2027?</Oro>
+                  Parla alla tua community di <Oro>Ambiziosa 2027</Oro> e ricevi una commissione sui
+                  biglietti che vendi
                 </h1>
                 <p className="mt-5 text-lg leading-relaxed text-foreground/80">
                   Il biglietto ce l'hai già e il 6 e 7 febbraio ci vediamo a Genova. Magari mentre
