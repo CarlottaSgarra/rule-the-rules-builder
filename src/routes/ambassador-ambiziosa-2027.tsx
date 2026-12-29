@@ -612,7 +612,7 @@ function RiquadroLink({ link }: { link: string | null }) {
             </p>
             <ol className="mt-5 space-y-3">
               {[
-                "Apri l'email e clicca sul bottone del tuo link personale.",
+                "Apri l'email e clicca su «pagina delle ambassador».",
                 "Torna su questa pagina e qui trovi il link già pronto da copiare.",
               ].map((t, i) => (
                 <li key={t} className="flex items-center gap-4 rounded-2xl bg-white/[0.07] p-4">
