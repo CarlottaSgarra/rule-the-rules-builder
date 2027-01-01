@@ -11,8 +11,8 @@ type Biglietto = "standard" | "vip" | "premium";
 // Piuma pieno 297, Spada pieno 367, Armatura invariata 857.
 const PIENO: Record<Biglietto, number> = { standard: 297, vip: 367, premium: 857 };
 
-// Prezzo early bird pubblico (fino al 31 dicembre): è la base degli sconti di lista e clienti (Andrea, 14/12/2026).
-const EARLY: Record<Biglietto, number> = { standard: 197, vip: 257, premium: 771 };
+// Prezzo pubblico di gennaio (fino al 31 gennaio 2027): è la base degli sconti di lista e clienti (Andrea, 1/01/2027).
+const EARLY: Record<Biglietto, number> = { standard: 227, vip: 297, premium: 771 };
 
 // Tag su Systeme per ogni gruppo, letti dall'account di Carlotta e confermati da Andrea il 02/12/2026
 // (si confrontano senza maiuscole). Conta come cliente chiunque abbia comprato qualcosa.
@@ -45,8 +45,8 @@ const TAG_GRUPPO: Record<Gruppo, string[]> = {
 // Gruppi che si possono sbloccare scrivendo l'email nel popup della pagina: solo la lista d'attesa.
 const SBLOCCABILI_DA_EMAIL: Gruppo[] = ["lista"];
 
-// Sconti (Andrea, 14/12/2026): base di calcolo = prezzo early bird, arrotondato all'euro per eccesso.
-// Lista d'attesa: -20% (Piuma 158 €, Spada 206 €). Clienti e partecipanti 2026: -50% (Piuma 99 €, Spada 129 €).
+// Sconti (Andrea, 14/12/2026): base di calcolo = prezzo pubblico di gennaio, arrotondato all'euro per eccesso.
+// Lista d'attesa: -20% (Piuma 182 €, Spada 238 €). Clienti e partecipanti 2026: -50% (Piuma 114 €, Spada 149 €).
 // L'Armatura resta invariata: 657 € per tutti e due i gruppi (deciso da Andrea il 04/12/2026).
 const SCONTO: Record<Gruppo, number> = { lista: 0.2, clienti: 0.5 };
 const ARMATURA_RISERVATA = 657;

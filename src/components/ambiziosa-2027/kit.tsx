@@ -20,7 +20,7 @@ export const HOTEL_PHOTO: string | null = fotoPiazzaVittoria;
 // Posti ancora liberi sui 100 totali: si aggiorna a mano qui e cambia in tutta la pagina.
 export const POSTI_DISPONIBILI = 82;
 
-export const MICROCOPY = `Ancora ${POSTI_DISPONIBILI} posti disponibili su 100 · early ticket fino al 31 dicembre`;
+export const MICROCOPY = `Ancora ${POSTI_DISPONIBILI} posti disponibili su 100 · prezzo di gennaio fino al 31 gennaio`;
 
 /* ---------------------------------------------------------------- Utilità */
 

@@ -1196,7 +1196,7 @@ function AmbassadorAmbiziosa2027() {
               </Telefono>
               <Telefono
                 titolo="Conto alla rovescia"
-                nota="Lo sticker per il 31 dicembre, quando finisce l'early bird, poi quello per il 6 febbraio."
+                nota="Lo sticker per il 31 gennaio, quando finisce il prezzo di gennaio, poi quello per il 6 febbraio."
               >
                 <div className={STICKER}>
                   <Hourglass className="mx-auto size-7 text-[var(--gold-text)]" />
@@ -1416,7 +1416,7 @@ function AmbassadorAmbiziosa2027() {
                   {
                     i: <Ticket className="size-6" />,
                     t: "I prezzi",
-                    d: "L'early bird vale fino al 31 dicembre, poi il prezzo sale. Si può pagare a rate con PayPal o Klarna.",
+                    d: "Il prezzo di gennaio vale fino al 31 gennaio, poi torna il prezzo pieno. Si può pagare a rate con PayPal o Klarna.",
                   },
                 ].map((x) => (
                   <div key={x.t}>

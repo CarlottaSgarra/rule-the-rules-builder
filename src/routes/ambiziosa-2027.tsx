@@ -205,7 +205,7 @@ function NastroMenu() {
         {/* Da desktop i posti stanno nella pillola al centro della barra bianca: qui solo sotto i 1100 px. */}
         <p className="whitespace-nowrap text-right font-condensed text-[10px] uppercase tracking-[0.05em] text-primary sm:text-xs sm:tracking-[0.08em] min-[1100px]:hidden">
           <span className="max-sm:hidden">Ancora </span>
-          {POSTI_DISPONIBILI} posti disponibili · Early ticket fino al 31 dicembre
+          {POSTI_DISPONIBILI} posti disponibili · Prezzo di gennaio fino al 31 gennaio
         </p>
       </div>
       {aperto ? (
@@ -293,7 +293,7 @@ function Header() {
                 Ancora <strong className="text-primary">{POSTI_DISPONIBILI} posti</strong> disponibili
               </span>
               <span className="whitespace-nowrap font-condensed text-[10px] uppercase tracking-[0.14em] text-foreground/60">
-                Early ticket fino al 31 dicembre
+                Prezzo di gennaio fino al 31 gennaio
               </span>
             </span>
           </a>

@@ -91,7 +91,7 @@ const TICKETS: Ticket[] = [
     n: "01",
     name: "Biglietto Piuma",
     full: "297 €",
-    price: "197 €",
+    price: "227 €",
     features: [
       "I due giorni di Ambiziosa: la formazione del sabato e il laboratorio della domenica con la correzione del team",
       "Il workbook per gli appunti del sabato e il lavoro della domenica",
@@ -104,7 +104,7 @@ const TICKETS: Ticket[] = [
     n: "02",
     name: "Biglietto Spada",
     full: "367 €",
-    price: "257 €",
+    price: "297 €",
     features: [
       "Tutto quello che c'è nel biglietto Piuma",
       "Un posto nelle prime file il sabato",
@@ -150,11 +150,11 @@ function TicketsIntro({ align = "center" }: { align?: "center" | "left" }) {
       </h2>
       <div className={`mt-8 flex flex-col gap-3 ${c ? "items-center text-center" : "items-start"}`}>
         <span className="rounded-3xl bg-secondary px-5 py-2 font-condensed text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink sm:text-xs">
-          Ancora {POSTI_DISPONIBILI} posti disponibili · Early ticket fino al 31 dicembre 2026
+          Ancora {POSTI_DISPONIBILI} posti disponibili · Prezzo di gennaio fino al 31 gennaio 2027
         </span>
         <div className="space-y-3 text-xs italic leading-relaxed text-foreground/70 sm:text-sm">
-          <p>Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.</p>
-          <p>A gennaio il prezzo sale e a febbraio torna il prezzo pieno.</p>
+          <p>Il prezzo di gennaio vale per le prenotazioni fatte fino al 31 gennaio.</p>
+          <p>A febbraio torna il prezzo pieno.</p>
           <p>Puoi pagare anche a rate.</p>
         </div>
       </div>
@@ -308,12 +308,12 @@ const FAQS: Faq[] = [
     ),
   },
   {
-    q: "197 € sono tanti per due giorni?",
+    q: "227 € sono tanti per due giorni?",
     a: (
       <>
         <p>Facciamo due conti insieme.</p>
         <p>
-          Con il biglietto Piuma, che da questa pagina costa 197 € fino al 31 dicembre,{" "}
+          Con il biglietto Piuma, che da questa pagina costa 227 € fino al 31 gennaio,{" "}
           <strong>hai un sabato intero di formazione con me, Sharon, Vito, Matteo e Andrea</strong>:
           identità, contenuti, ads, fisco, offerte, percorso di vendita, team e previsionale.
         </p>
@@ -1187,7 +1187,7 @@ function TicketsC() {
                   {t.price}
                 </p>
                 <p className="mt-3 font-condensed text-[11px] uppercase tracking-[0.16em] text-ink/60 sm:text-xs">
-                  IVA inclusa · Early ticket fino al 31 dicembre 2026
+                  IVA inclusa · Prezzo di gennaio fino al 31 gennaio 2027
                 </p>
               </div>
               <p className="mt-6 text-center text-sm text-ink/70">
@@ -1201,9 +1201,9 @@ function TicketsC() {
             </div>
           </article>
           <div className="mt-8 space-y-2 text-center text-xs italic leading-relaxed text-ink/65 sm:text-sm">
-            <p>Il prezzo early ticket vale per le prenotazioni fatte fino al 31 dicembre.</p>
+            <p>Il prezzo di gennaio vale per le prenotazioni fatte fino al 31 gennaio.</p>
             <p>
-              Da gennaio torna il prezzo pieno e più ci avviciniamo a febbraio, più il prezzo sale.
+              A febbraio torna il prezzo pieno.
             </p>
             <p>Puoi pagare con PayPal, anche a rate con PayPal o con Klarna.</p>
           </div>

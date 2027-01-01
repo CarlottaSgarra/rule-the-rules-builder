@@ -183,7 +183,7 @@ function Header() {
         </div>
         <div className="overflow-hidden bg-secondary py-1.5">
           <p className="whitespace-nowrap text-center font-condensed text-[10px] uppercase tracking-[0.2em] text-primary sm:text-xs">
-            100 posti disponibili · Early ticket fino al 31 dicembre
+            100 posti disponibili · Prezzo di gennaio fino al 31 gennaio
           </p>
         </div>
       </header>

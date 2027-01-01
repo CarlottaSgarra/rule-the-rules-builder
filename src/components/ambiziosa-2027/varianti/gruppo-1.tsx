@@ -36,7 +36,7 @@ import proof13 from "@/assets/social-proof-13.jpg";
 
 /* ================================================================ Copy condiviso */
 
-const EARLY = "Early ticket fino al 31 dicembre";
+const EARLY = "Prezzo di gennaio fino al 31 gennaio";
 
 function HeroTitle({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
@@ -835,7 +835,7 @@ function HeaderB() {
               ?
             </a>
             <p className="min-w-0 flex-1 font-condensed text-[10px] uppercase leading-tight tracking-[0.12em] text-ink/80 sm:text-xs">
-              Early ticket fino al 31 dicembre
+              Prezzo di gennaio fino al 31 gennaio
             </p>
             <GoldButton className="!px-4 !py-3 !text-[11px] sm:!px-6 sm:!text-xs">
               Prenota
